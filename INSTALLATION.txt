@@ -1,0 +1,6 @@
+﻿sudo apt -y install composer
+sudo apt -y install php7.0-zip
+sudo apt -y install php-mbstring
+composer global require "phpunit/php-code-coverage":"2.0.*@dev"
+sudo apt-get install php-xml
+# composer global require "phpunit/phpunit=4.1.*"
