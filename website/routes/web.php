@@ -17,3 +17,7 @@ Route::get('/', function () {
 
 Route::get('user/{id}', 'UserController@show');
 
+
+Auth::routes();
+
+Route::get('/home', 'HomeController@index')->name('home');
