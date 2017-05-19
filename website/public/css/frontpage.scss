@@ -1,0 +1,51 @@
+@import "vars";
+
+#main-hero {
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    background-image: $primary-blue-gradient;
+    color: #fff;
+    padding-bottom: $offset-regular;
+}
+
+#main-hero .input-field {
+    min-width: 300px;
+}
+
+#main-hero-wrapper {
+    flex-direction: column;
+}
+
+#main-hero-content {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: $max-desktop-text-width;
+    padding: $offset-regular;
+}
+
+#main-hero-content div {
+    padding-right: $offset-regular;
+}
+
+#main-hero-content img {
+    max-width: 300px;
+}
+
+.fp-section {
+    max-width: $max-desktop-text-width;
+    padding: $offset-regular;
+    padding-top: 1em;
+    padding-bottom: 1em;
+}
+
+.dark {
+    color: #fff;
+    background-color: #333;
+}
+
+.light {
+    color: #333;
+    background-color: #fff;
+}
+

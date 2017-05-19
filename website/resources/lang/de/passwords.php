@@ -13,10 +13,10 @@ return [
     |
     */
 
-    'password' => 'Passwords must be at least six characters and match the confirmation.',
-    'reset' => 'Your password has been reset!',
-    'sent' => 'We have e-mailed your password reset link!',
-    'token' => 'This password reset token is invalid.',
+    'password' => 'Passwörter müssen mindestens 6 Zeichen enthalten.',
+    'reset' => 'Ihr Passwort wurde zurückgesetzt!',
+    'sent' => 'Wir haben Ihnen einen Link per E-Mail geschickt, über den Sie Ihr Passwort zurücksetzen können.',
+    'token' => 'Dieses Passwort-Reset-Token ist nicht gültig.',
     'user' => "We can't find a user with that e-mail address.",
 
 ];

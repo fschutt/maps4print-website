@@ -1,0 +1,40 @@
+/// COLORS
+$primary-color: #333;
+$white: #fff;
+$light-grey: #555;
+$light-blue: rgb(100, 181, 246);
+$middle-blue: rgb(21, 101, 192);
+$dark-blue: rgb(13, 71, 161);
+
+/// GRADIENTS
+$primary-blue-gradient: radial-gradient(ellipse farthest-side at 100% 500px , $light-blue 20%, $middle-blue 75%, $dark-blue 100%);
+
+
+/// FONTS
+$font-cursive:    'Patua One', cursive;
+$font-sans-serif: 'Roboto', sans-serif;
+
+$heading-very-large-text-size: 3em; /* 48px */
+$heading-large-text-size: 2em; /* 32px */
+$heading-medium-text-size: 1.5em; /* 24px */
+$heading-small-text-size: 1.25em; /* 20px */
+$heading-very-small-text-size: 1em; /* 16px */
+
+$text-normal-size: 1.2em; /* 16px */
+
+/// LAYOUT WIDTHS
+$max-desktop-text-width: 1080px;
+$max-tablet-text-width: 768px;
+$max-phone-text-width: 400px;
+
+/// MIXINS
+@mixin border-radius($radius) {
+    -webkit-border-radius: $radius;
+    -moz-border-radius: $radius;
+    -ms-border-radius: $radius;
+    border-radius: $radius;
+}
+
+/// OTHERS
+$offset-regular: 20px;
+$nav-bar-height-default: 54px;

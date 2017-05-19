@@ -1,0 +1,47 @@
+/* 48px */
+/* 32px */
+/* 24px */
+/* 20px */
+/* 16px */
+/* 16px */
+#main-hero {
+  display: flex;
+  justify-content: center;
+  flex-direction: row;
+  background-image: radial-gradient(ellipse farthest-side at 100% 500px, #64b5f6 20%, #1565c0 75%, #0d47a1 100%);
+  color: #fff;
+  padding-bottom: 20px; }
+
+#main-hero .input-field {
+  min-width: 300px; }
+
+#main-hero-wrapper {
+  flex-direction: column; }
+
+#main-hero-content {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 1080px;
+  padding: 20px; }
+
+#main-hero-content div {
+  padding-right: 20px; }
+
+#main-hero-content img {
+  max-width: 300px; }
+
+.fp-section {
+  max-width: 1080px;
+  padding: 20px;
+  padding-top: 1em;
+  padding-bottom: 1em; }
+
+.dark {
+  color: #fff;
+  background-color: #333; }
+
+.light {
+  color: #333;
+  background-color: #fff; }
+
+/*# sourceMappingURL=frontpage.css.map */
