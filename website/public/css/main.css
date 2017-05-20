@@ -4,16 +4,27 @@
 /* 20px */
 /* 16px */
 /* 16px */
-html, body, main, div {
+* {
   margin: 0px;
   padding: 0px; }
 
+*, ::before, ::after {
+  box-sizing: inherit; }
+
 html {
-  height: 100%; }
+  box-sizing: border-box;
+  display: flex;
+  justify-content: stretch;
+  flex-direction: column;
+  height: 100%;
+  width: 100%; }
 
 body {
+  height: 100%;
+  width: 100%;
   min-height: 100%;
   display: flex;
+  justify-content: stretch;
   flex-direction: column; }
 
 textarea:focus, input:focus, textarea, input {
@@ -23,18 +34,20 @@ textarea:focus, input:focus, textarea, input {
 
 .body_wrapper {
   flex: 1;
+  width: 100%;
   flex-direction: column;
-  align-items: center; }
-  .body_wrapper p {
-    max-width: 1080px; }
+  display: flex; }
+
+a {
+  cursor: pointer; }
 
 header {
   display: flex;
+  height: 94px;
   justify-content: space-between;
   align-items: space-between;
   flex-wrap: nowrap;
-  max-width: 1080px;
-  padding: 0px 20px; }
+  max-width: 1080px; }
   header nav {
     display: flex;
     flex-direction: row;
@@ -44,16 +57,20 @@ header {
     align-items: center;
     min-height: 54px;
     line-height: 54px;
-    margin: 20px 0px; }
+    overflow: visible; }
     header nav a {
       color: #fff;
       text-decoration: none;
       margin-left: 10px;
-      padding: 5px; }
+      padding: 2.5px 8px;
+      white-space: nowrap; }
       header nav a:hover {
         background-color: #fff;
-        color: #64b5f6; }
+        color: #0d47a1; }
 
+@media only screen and (max-width: 837px) {
+  header nav {
+    display: none; } }
 footer {
   background-color: blue; }
 
@@ -67,22 +84,22 @@ h1 {
   font-size: 3em; }
 
 h2 {
-  font-size: 2em; }
+  font-size: 2.5em; }
 
 h3 {
-  font-size: 1.5em; }
+  font-size: 1.875em; }
 
 h4 {
-  font-size: 1.25em; }
+  font-size: 1.5em; }
 
 h5 {
-  font-size: 1em; }
+  font-size: 1.2em; }
 
 p, a {
   font-family: "Roboto", sans-serif;
   text-shadow: 0 0 0 black;
   padding: 0px;
-  line-height: 1.2em;
+  line-height: 32px;
   font-size: 1.2em; }
 
 .flex {
@@ -95,26 +112,78 @@ p, a {
   height: 40px;
   line-height: 40px;
   color: #555; }
-  .input-field :focus {
+  .input-field:focus {
     background-color: transparent;
     color: #fff; }
-  .input-field ::-webkit-input-placeholder {
-    /* Chrome/Opera/Safari */
-    color: pink; }
-  .input-field ::-moz-placeholder {
-    /* Firefox 19+ */
-    color: pink; }
-  .input-field :-ms-input-placeholder {
-    /* IE 10+ */
-    color: pink; }
-  .input-field :-moz-placeholder {
-    /* Firefox 18- */
-    color: pink; }
+    .input-field:focus::-webkit-input-placeholder, .input-field:focus::-moz-placeholder, .input-field:focus:-ms-input-placeholder, .input-field:focus:-moz-placeholder {
+      color: #fff; }
 
 .round-corners-all {
   -webkit-border-radius: 5px;
   -moz-border-radius: 5px;
   -ms-border-radius: 5px;
   border-radius: 5px; }
+
+.hero-shadow {
+  -webkit-box-shadow: 0px 28px 42px -15px rgba(0, 0, 0, 0.71);
+  -moz-box-shadow: 0px 28px 42px -15px rgba(0, 0, 0, 0.71);
+  box-shadow: 0px 28px 42px -15px rgba(0, 0, 0, 0.71); }
+
+.search {
+  -webkit-touch-callout: none;
+  /* iOS Safari */
+  -webkit-user-select: none;
+  /* Safari */
+  -khtml-user-select: none;
+  /* Konqueror HTML */
+  -moz-user-select: none;
+  /* Firefox */
+  -ms-user-select: none;
+  /* Internet Explorer/Edge */
+  user-select: none;
+  /* Non-prefixed version, currently
+     supported by Chrome and Opera */
+  cursor: pointer;
+  min-width: 84px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2em;
+  margin-left: 10px;
+  background-color: #fff;
+  border: 1px solid #64b5f6;
+  color: #64b5f6; }
+  .search:hover {
+    border: 1px solid #0d47a1;
+    color: #0d47a1; }
+  .search:active {
+    background-color: #0d47a1;
+    color: #fff;
+    border: 1px solid #0d47a1; }
+  .search.on-dark-bg {
+    border: 1px solid transparent;
+    color: #0d47a1; }
+    .search.on-dark-bg:hover {
+      background-color: transparent;
+      color: #fff;
+      border: 1px solid #fff; }
+    .search.on-dark-bg:active {
+      background-color: rgba(0, 0, 0, 0.5);
+      color: #fff;
+      border: 1px solid #fff; }
+
+.word-break {
+  /* These are technically the same, but use both */
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  -ms-word-break: break-all;
+  /* This is the dangerous one in WebKit, as it breaks things wherever */
+  /* Instead use this non-standard one: */
+  word-break: break-word;
+  /* Adds a hyphen where the word breaks, if supported (No Blink) */
+  -ms-hyphens: auto;
+  -moz-hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphens: auto; }
 
 /*# sourceMappingURL=main.css.map */

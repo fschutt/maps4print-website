@@ -5,35 +5,11 @@
    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
    xmlns:svg="http://www.w3.org/2000/svg"
    xmlns="http://www.w3.org/2000/svg"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    version="1.1"
    id="svg4396"
-   viewBox="0 0 547.32567 117.48132"
-   height="33.155838mm"
-   width="154.46747mm"
-   inkscape:version="0.91 r"
-   sodipodi:docname="logo.svg">
-  <sodipodi:namedview
-     pagecolor="#ffffff"
-     bordercolor="#666666"
-     borderopacity="1"
-     objecttolerance="10"
-     gridtolerance="10"
-     guidetolerance="10"
-     inkscape:pageopacity="0"
-     inkscape:pageshadow="2"
-     inkscape:window-width="640"
-     inkscape:window-height="480"
-     id="namedview14"
-     showgrid="false"
-     inkscape:zoom="0.73448044"
-     inkscape:cx="249.83647"
-     inkscape:cy="58.740658"
-     inkscape:window-x="0"
-     inkscape:window-y="0"
-     inkscape:window-maximized="0"
-     inkscape:current-layer="svg4396" />
+   viewBox="0 0 198.45901 42.598448"
+   height="42.59845"
+   width="198.45901">
   <title
      id="title4964">Maps4Print Logo</title>
   <defs
@@ -51,7 +27,7 @@
     </rdf:RDF>
   </metadata>
   <g
-     transform="scale(0.9929681,1.0070817)"
+     transform="matrix(0.36004791,0,0,0.36516547,4.9999999e-6,-1.7592545e-6)"
      style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:82.80874634px;line-height:125%;font-family:'PT Sans';-inkscape-font-specification:'PT Sans Bold';letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
      id="text4203-3">
     <path
@@ -96,25 +72,23 @@
        id="path3371" />
   </g>
   <path
-     style="fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:9.04204464;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
-     d="m 16.605045,4.5210238 84.076725,0 0,43.5184252 -84.076725,0 z"
+     style="fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:3.2786243;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+     d="m 6.0209555,1.6393102 30.4860235,0 0,15.7796808 -30.4860235,0 z"
      id="rect4207-5" />
   <path
-     inkscape:connector-curvature="0"
      style="fill:#ffffff;fill-opacity:1;stroke:#2e3436;stroke-width:0;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0"
-     d="m 0,28.52358 117.28676,0 0,29.32171 0,29.32169 -14.66084,0 -14.66085,-28.97673 -29.32169,0 -29.32169,0 -14.66085,28.97673 -14.66084,0 z"
+     d="m 4.9999999e-6,10.342582 42.5279050000001,0 0,10.631984 0,10.631976 -5.315986,0 -5.31599,-10.506895 -10.631977,0 -10.631976,0 -5.3159897,10.506895 -5.3159863000001,0 z"
      id="path4210-3" />
   <path
      style="fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:0;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0"
-     d="m 105.1842,41.520626 a 4.4387178,4.4387178 0 0 1 -4.43872,4.438718 4.4387178,4.4387178 0 0 1 -4.438714,-4.438718 4.4387178,4.4387178 0 0 1 4.438714,-4.438718 4.4387178,4.4387178 0 0 1 4.43872,4.438718 z"
+     d="m 38.13955,15.055281 a 1.6094687,1.6094687 0 0 1 -1.60947,1.609468 1.6094687,1.6094687 0 0 1 -1.609467,-1.609468 1.6094687,1.6094687 0 0 1 1.609467,-1.609469 1.6094687,1.6094687 0 0 1 1.60947,1.609469 z"
      id="circle4212-5" />
   <path
      style="fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:33.70086288;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0"
-     d="m 55.981571,12.911984 36.104946,0 0,9.640047 -36.104946,0 z"
+     d="m 20.298792,4.6818535 13.091569,0 0,3.495458 -13.091569,0 z"
      id="rect4214-6" />
   <path
-     inkscape:connector-curvature="0"
      id="path4216-2"
-     d="m 34.1595,67.76741 12.24194,-3.54648 12.24194,4.05035 12.24194,-4.05035 12.24194,3.54648 20.45934,41.88275 -22.47161,-8.18196 -22.47161,8.21754 -22.47161,-8.21754 -22.47161,8.18196 z"
-     style="fill:#ffffff;fill-opacity:0;fill-rule:evenodd;stroke:#ffffff;stroke-width:8.76291084;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" />
+     d="m 12.38616,24.572303 4.438899,-1.285945 4.438898,1.468647 4.438899,-1.468647 4.438899,1.285945 7.418509,15.186586 -8.148153,-2.966759 -8.148154,2.97966 -8.148153,-2.97966 -8.148153,2.966759 z"
+     style="fill:#ffffff;fill-opacity:0;fill-rule:evenodd;stroke:#ffffff;stroke-width:3.17741108;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" />
 </svg>

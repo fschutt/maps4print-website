@@ -5,36 +5,85 @@
 /* 16px */
 /* 16px */
 #main-hero {
+  width: 100%;
+  padding: 0px 20px;
   display: flex;
-  justify-content: center;
-  flex-direction: row;
+  align-items: center;
+  flex-direction: column;
   background-image: radial-gradient(ellipse farthest-side at 100% 500px, #64b5f6 20%, #1565c0 75%, #0d47a1 100%);
   color: #fff;
-  padding-bottom: 20px; }
-
-#main-hero .input-field {
-  min-width: 300px; }
+  padding-bottom: 40px;
+  margin-bottom: 40px; }
 
 #main-hero-wrapper {
-  flex-direction: column; }
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0px;
+  max-width: 1080px; }
 
 #main-hero-content {
+  width: 100%;
   display: flex;
-  flex-wrap: wrap;
-  max-width: 1080px;
-  padding: 20px; }
+  flex-direction: row;
+  justify-content: space-between;
+  margin-top: 40px; }
+  #main-hero-content > div {
+    flex-shrink: 2;
+    min-width: 300px; }
+    #main-hero-content > div h1 {
+      margin-bottom: 20px; }
+    #main-hero-content > div h1, #main-hero-content > div p {
+      /* anti-aliasing */
+      text-shadow: 0 0 0 #010101; }
+    #main-hero-content > div form {
+      margin: 20px 0px;
+      display: flex;
+      flex-wrap: nowrap;
+      flex-direction: row; }
+      #main-hero-content > div form input {
+        flex: 1;
+        min-width: 0px;
+        max-width: 300px; }
 
-#main-hero-content div {
-  padding-right: 20px; }
+span {
+  flex-shrink: 1;
+  width: auto; }
+  span > img {
+    max-width: 500px; }
 
-#main-hero-content img {
-  max-width: 300px; }
+.margin-right {
+  margin-right: 40px; }
 
 .fp-section {
-  max-width: 1080px;
-  padding: 20px;
-  padding-top: 1em;
-  padding-bottom: 1em; }
+  height: auto;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  padding: 40px 0px;
+  flex-direction: column; }
+  .fp-section > div {
+    /* These are technically the same, but use both */
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    -ms-word-break: break-all;
+    /* This is the dangerous one in WebKit, as it breaks things wherever */
+    /* Instead use this non-standard one: */
+    word-break: break-word;
+    /* Adds a hyphen where the word breaks, if supported (No Blink) */
+    -ms-hyphens: auto;
+    -moz-hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    max-width: 1080px; }
+    .fp-section > div > div {
+      display: flex;
+      flex-direction: column; }
+      .fp-section > div > div > section {
+        margin-bottom: 20px; }
 
 .dark {
   color: #fff;
@@ -43,5 +92,59 @@
 .light {
   color: #333;
   background-color: #fff; }
+
+.centered {
+  display: flex;
+  justify-content: center; }
+
+@media only screen and (min-width: 837px) and (max-width: 1080px) {
+  span img {
+    max-width: 400px; }
+
+  .fp-section > div {
+    margin: 0px 20px; }
+
+  .margin-right {
+    margin-right: 0px; } }
+@media only screen and (max-width: 837px) {
+  h1 {
+    font-size: 2.5em; }
+
+  h2 {
+    font-size: 1.875em; }
+
+  h3 {
+    font-size: 1.5em; }
+
+  h4 {
+    font-size: 1.2em; }
+
+  h5 {
+    font-size: 1em; }
+
+  span {
+    margin-left: 0px; }
+    span > img {
+      max-width: 100%; }
+
+  .margin-right {
+    margin-right: 0px; }
+
+  #main-hero-content {
+    flex-direction: column; }
+
+  #main-hero-wrapper {
+    width: 100%;
+    min-width: 200px;
+    max-width: 1120px;
+    padding: 0px;
+    margin: 0px;
+    display: flex; }
+
+  .fp-section > div {
+    margin: 0px 20px;
+    flex-direction: column; }
+    .fp-section > div > div {
+      margin: 20px 0px; } }
 
 /*# sourceMappingURL=frontpage.css.map */

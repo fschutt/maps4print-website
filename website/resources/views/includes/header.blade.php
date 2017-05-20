@@ -1,6 +1,14 @@
 <header>
 
-    <img id="brand-logo">Logo</img>
+    <!--
+        @if (Route::has('login'))
+            <div class="top-right links">
+
+            </div>
+        @endif
+    -->
+
+    {{ HTML::image('img/logo-white.svg', 'Maps4Print Logo', array('id' => 'brand-logo', 'title' => 'Maps4Print Logo')) }}
 
     <nav>
         <a href="{{ url('/') }}">Startseite</a>

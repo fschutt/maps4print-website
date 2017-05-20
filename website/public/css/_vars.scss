@@ -1,6 +1,7 @@
 /// COLORS
 $primary-color: #333;
 $white: #fff;
+$black: #000;
 $light-grey: #555;
 $light-blue: rgb(100, 181, 246);
 $middle-blue: rgb(21, 101, 192);
@@ -15,10 +16,10 @@ $font-cursive:    'Patua One', cursive;
 $font-sans-serif: 'Roboto', sans-serif;
 
 $heading-very-large-text-size: 3em; /* 48px */
-$heading-large-text-size: 2em; /* 32px */
-$heading-medium-text-size: 1.5em; /* 24px */
-$heading-small-text-size: 1.25em; /* 20px */
-$heading-very-small-text-size: 1em; /* 16px */
+$heading-large-text-size: 2.5em; /* 32px */
+$heading-medium-text-size: 1.875em; /* 24px */
+$heading-small-text-size: 1.5em; /* 20px */
+$heading-very-small-text-size: 1.2em; /* 16px */
 
 $text-normal-size: 1.2em; /* 16px */
 
@@ -35,6 +36,39 @@ $max-phone-text-width: 400px;
     border-radius: $radius;
 }
 
+@mixin noselect {
+      -webkit-touch-callout: none; /* iOS Safari */
+        -webkit-user-select: none; /* Safari */
+         -khtml-user-select: none; /* Konqueror HTML */
+           -moz-user-select: none; /* Firefox */
+            -ms-user-select: none; /* Internet Explorer/Edge */
+                user-select: none; /* Non-prefixed version, currently
+                                      supported by Chrome and Opera */
+}
+
+@mixin wordwrap {
+  /* These are technically the same, but use both */
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+
+  -ms-word-break: break-all;
+  /* This is the dangerous one in WebKit, as it breaks things wherever */
+  // word-break: break-all;
+  /* Instead use this non-standard one: */
+  word-break: break-word;
+
+  /* Adds a hyphen where the word breaks, if supported (No Blink) */
+  -ms-hyphens: auto;
+  -moz-hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
 /// OTHERS
 $offset-regular: 20px;
 $nav-bar-height-default: 54px;
+$line-height: 32px;
+
+$break-sm: 320px;
+$break-md: 500px;
+$break-lg: 837px;

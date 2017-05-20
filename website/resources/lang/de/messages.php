@@ -10,7 +10,7 @@ return [
     'app_lang'              => 'de',
 
     /* Front page*/
-    'hero_title_heading'    => 'Karten für groß und klein',
+    'hero_title_heading'    => 'Karten für Groß und Klein',
     'hero_title_desc'       => 'Maps4Print ist ein Online-Kartografiedienst, der Ihnen die
                                 Suche nach der richtigen Karte abnimmt. Ob Übersichtskarten,
                                 Landkarten, Atlanten - hier finden Sie garantiert die richtige Karte.',
@@ -32,8 +32,7 @@ return [
                                 Schriften im Hintergrund.',
     's2_img_alt'            => 'Beispiel einer Karte - klicken zum vergrößern',
 
-    's3_easy_map'           => 'Gestalten Sie ganz einfach Ihre individuelle Karte - wir kümmern uns 
-                                um den Rest',
+    's3_easy_map'           => 'Gestalten Sie ganz einfach Ihre Karte - wir kümmern uns um den Rest',
     's3_fast_delivery'      => 'Wir sind Kartografen alter Schule. Aber Karten per Hand zu erstellen 
                                 dauert lange und ist teuer. Darum haben wir Werkzeuge zur automatischen 
                                 Kartografie entwickelt. So können Sie Ihre Karte schon in einer halben 
@@ -65,7 +64,7 @@ return [
     's6_labeling_service'   => 'Einfache Adressensuche',
     's6_adress_search_text' => 'Möchten Sie bestimmte Adressen in Ihrer Karte darstellen? Unser 
                                 einfacher Adressenfinder hilft Ihnen dabei. Laden Sie Ihre Adressen 
-                                hoch oder nutzen Si unsere Tools um schnell ihre Punkte festzulegen.',
+                                hoch oder nutzen Sie unsere Tools um schnell ihre Punkte festzulegen.',
     'fp_footer_text'        => 'Ihre Karte wartet auf Sie.',
     'fp_footer_action_btn'  => 'Zum Karteneditor',
 ];
