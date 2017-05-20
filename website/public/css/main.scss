@@ -92,10 +92,6 @@ header {
     }
 }
 
-footer {
-    background-color: blue;
-}
-
 h1, h2, h3, h4, h5, h6 {
     font-family: $font-cursive;
     font-weight: 100;
@@ -179,7 +175,7 @@ p, a {
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: $text-normal-size;
+    font-size: 1em;
     margin-left: $offset-regular / 2;
 
     background-color: $white;
@@ -202,6 +198,25 @@ p, a {
         border: 1px solid transparent;
         color: $dark-blue;
 
+        &.inverse {
+
+            border: 1px solid $white;
+            color: $white;
+            background-color: transparent;
+
+            &:hover {
+                background-color: rgba(0, 0, 0, 0.5);
+                color: $white;
+                border: 1px solid $white;
+            }
+
+            &:active {
+                background-color: rgba(0, 0, 0, 0.75);
+                color: $white;
+                border: 1px solid $white;
+            }
+        }
+
         &:hover {
             background-color: transparent;
             color: $white;
@@ -219,4 +234,44 @@ p, a {
 /// Breaks the text if needed
 .word-break {
     @include wordwrap;
+}
+
+footer {
+
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    @include primary-blue-gradient(0px);
+    color: #fff;
+
+    #footer-content {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        justify-content: center;
+
+        &>section {
+            padding: 0px $offset-regular;
+            display: flex;
+            flex-direction: column;
+
+            a {
+                color: $white;
+                text-decoration: none;
+                margin-left: $offset-regular / 2;
+                padding: 2.5px 8px;
+                white-space: nowrap;
+
+                &:hover {
+                    background-color: $white;
+                    color: $dark-blue;
+                }
+            }
+        }
+
+        padding-bottom: $offset-regular * 2;
+    }
+
 }

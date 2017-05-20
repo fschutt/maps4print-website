@@ -119,8 +119,8 @@
                             <p>@lang('messages.s4_see_our_quality')</p>
                         </section>
                         <section>
-                            <h3>@lang('messages.s4_service_heading')</h3>
-                            <p>@lang('messages.s4_service_desc')</p>
+                            <h3>@lang('messages.s5_cartograph_service')</h3>
+                            <p>@lang('messages.s5_service_text')</p>
                         </section>
                     </div>
                     <span>
@@ -134,8 +134,8 @@
             <div class="fp-section light">
                 <div>
                     <div>
-                        <h3>@lang('messages.s5_cartograph_service')</h3>
-                        <p>@lang('messages.s5_service_text')</p>
+                        <h3>@lang('messages.s6_labeling_service')</h3>
+                        <p>@lang('messages.s6_adress_search_text')</p>
                     </div>
                 </div>
             </div>
@@ -145,22 +145,25 @@
             <div class="fp-section light">
                 <div>
                     <div>
-                        <h3>@lang('messages.s6_labeling_service')</h3>
-                        <p>@lang('messages.s6_adress_search_text')</p>
+                        <h3>@lang('messages.s4_service_heading')</h3>
+                        <p>@lang('messages.s4_service_desc')</p>
                     </div>
                 </div>
             </div>
             <!-- End Section 6 -->            
         </main>
 
-        <!-- Footer-->
+                <!-- Footer-->
         <footer>
             <div id="fp-footer">
-                <h3>@lang('messages.fp_footer_text')</h3>
-                <div class="button-lg round-corners-all">
+                <h2>@lang('messages.fp_footer_text')</h2>
+                <div class="search inverse on-dark-bg round-corners-all">
                     <p>@lang('messages.fp_footer_action_btn')</p>
                 </div>
             </div>
+
+            @include('includes.footer')
+
         </footer>
         <!-- End Footer -->
 

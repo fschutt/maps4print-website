@@ -8,7 +8,9 @@ $middle-blue: rgb(21, 101, 192);
 $dark-blue: rgb(13, 71, 161);
 
 /// GRADIENTS
-$primary-blue-gradient: radial-gradient(ellipse farthest-side at 100% 500px , $light-blue 20%, $middle-blue 75%, $dark-blue 100%);
+@mixin primary-blue-gradient($offset) {
+  background-image: radial-gradient(ellipse farthest-side at 100% $offset , $light-blue 20%, $middle-blue 75%, $dark-blue 100%)
+}
 
 
 /// FONTS

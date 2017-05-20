@@ -6,7 +6,7 @@
     display: flex;
     align-items: center;
     flex-direction: column;
-    background-image: $primary-blue-gradient;
+    @include primary-blue-gradient(500px);
     color: #fff;
     padding-bottom: $offset-regular * 2;
     margin-bottom: $offset-regular * 2;
@@ -111,6 +111,25 @@ span {
 .centered {
     display: flex;
     justify-content: center;
+}
+
+
+footer #fp-footer{
+    h2 {
+        margin: ($offset-regular * 2) 0px;
+    }
+
+    div {
+        margin: 0px;
+        padding-top: $offset-regular;
+        padding-bottom: $offset-regular;
+        text-transform: uppercase;
+        font-weight: bold;
+        font-size: $heading-very-small-text-size;
+        margin-bottom: $offset-regular * 2;
+    }
+
+    max-width: $max-desktop-text-width;
 }
 
 @media only screen and (min-width: $break-lg) and (max-width: $max-desktop-text-width) {

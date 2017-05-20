@@ -97,6 +97,19 @@ span {
   display: flex;
   justify-content: center; }
 
+footer #fp-footer {
+  max-width: 1080px; }
+  footer #fp-footer h2 {
+    margin: 40px 0px; }
+  footer #fp-footer div {
+    margin: 0px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 1.2em;
+    margin-bottom: 40px; }
+
 @media only screen and (min-width: 837px) and (max-width: 1080px) {
   span img {
     max-width: 400px; }
