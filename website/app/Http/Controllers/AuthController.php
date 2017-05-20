@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-class HomeController extends Controller
+class AuthController extends Controller
 {
     /**
      * Create a new controller instance.
@@ -21,8 +21,18 @@ class HomeController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function show_account()
     {
-        return view('home');
+        return view('auth.account');
+    }
+
+    /**
+     * Show the application dashboard.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function show_orders()
+    {
+        return view('auth.orders');
     }
 }

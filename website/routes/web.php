@@ -13,22 +13,25 @@ Route::get('/', function () {
         App::setLocale('en');
     }*/
 
-    return view('welcome'); 
+    return view('main'); 
 });
 
-/// Map editor
-Route::get('/editor', function () { return view('welcome'); });
-/// Services page
-Route::get('/services', function () { return view('welcome'); });
-/// Contact page
-Route::get('/contact', function () { return view('welcome'); });
-/// Terms of service
-Route::get('/terms_of_service', function () { return view('welcome'); });
-/// Privacy & legal
-Route::get('/privacy', function () { return view('welcome'); });
+/// Simple accessible pages
 
-/// Login / register pages
-Auth::routes();
+Route::group(['middleware' => 'web'], function() {
+
+    Route::get('/editor', function () { return view('editor'); });
+    Route::get('/services', function () { return view('services'); });
+    Route::get('/contact', function () { return view('contact'); });
+    Route::get('/terms_of_service', function () { return view('terms_of_service'); });
+    Route::get('/privacy', function () { return view('privacy'); });
+
+    // Routes that need authentication
+    Route::auth();
+    Route::get('/account', 'AuthController@show_account');
+    Route::get('/orders', 'AuthController@show_orders');
+});
+
 
 // todo (with authentication):
     // my account page
