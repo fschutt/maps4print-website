@@ -1,6 +1,11 @@
 @import "vars";
 
+main {
+    margin-bottom: 2 * $offset-regular;
+}
+
 #main-hero {
+    flex-shrink: 0;
     width: 100%;
     padding: 0px $offset-regular;
     display: flex;
@@ -38,7 +43,7 @@
 
         h1, p {
             /* anti-aliasing */
-            text-shadow: 0 0 0 rgba(1, 1, 1, 1);
+            text-shadow: 0 0 0 rgba(0, 0, 0, 1);
         }
 
         form {
@@ -69,9 +74,9 @@ span {
 }
 
 .fp-section {
-    height: auto;
+
+    flex-shrink: 0;
     display: flex;
-    width: 100%;
     align-items: center;
 
     padding: ($offset-regular * 2) 0px;

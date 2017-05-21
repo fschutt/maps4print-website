@@ -24,12 +24,9 @@
         </div>
     </div>
 
-    <div class="flex">
-        <div class="body-wrapper flex">
+    <main class="flex">
             @yield('content')
-        </div>
-    </div>
-
+    </main>
 
     <!-- Footer-->
     <footer>

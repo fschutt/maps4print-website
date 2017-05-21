@@ -4,7 +4,11 @@
 /* 20px */
 /* 16px */
 /* 16px */
+main {
+  margin-bottom: 40px; }
+
 #main-hero {
+  flex-shrink: 0;
   width: 100%;
   padding: 0px 20px;
   display: flex;
@@ -34,7 +38,7 @@
       margin-bottom: 20px; }
     #main-hero-content > div h1, #main-hero-content > div p {
       /* anti-aliasing */
-      text-shadow: 0 0 0 #010101; }
+      text-shadow: 0 0 0 black; }
     #main-hero-content > div form {
       margin: 20px 0px;
       display: flex;
@@ -55,9 +59,8 @@ span {
   margin-right: 40px; }
 
 .fp-section {
-  height: auto;
+  flex-shrink: 0;
   display: flex;
-  width: 100%;
   align-items: center;
   padding: 40px 0px;
   flex-direction: column; }

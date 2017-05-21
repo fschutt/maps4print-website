@@ -6,40 +6,46 @@
 /* 16px */
 * {
   margin: 0px;
-  padding: 0px; }
+  padding: 0px;
+  -webkit-font-smoothing: antialiased;
+  -moz-appearance: none;
+  -webkit-appearance: none; }
 
 *, ::before, ::after {
   box-sizing: inherit; }
 
 html {
   box-sizing: border-box;
-  display: flex;
-  justify-content: stretch;
-  flex-direction: column;
   height: 100%;
   width: 100%; }
 
 body {
   height: 100%;
   width: 100%;
-  min-height: 100%;
   display: flex;
-  justify-content: stretch;
-  flex-direction: column; }
+  flex-direction: column;
+  height: 100vh;
+  /* IE 10-11 bug */ }
+  body > div, body > footer {
+    flex-shrink: 0;
+    /* Chrome flex-shrink bug */ }
+
+main {
+  display: flex;
+  flex: 1 0 auto;
+  /* IE 10-100 bug */
+  flex-shrink: 0;
+  width: 100%;
+  flex-direction: column;
+  overflow-y: hidden; }
+
+a {
+  cursor: pointer; }
 
 textarea:focus, input:focus, textarea, input {
   outline: none;
   -webkit-box-shadow: none;
   box-shadow: none; }
-
-.body_wrapper {
-  flex: 1;
-  width: 100%;
-  flex-direction: column;
-  display: flex; }
-
-a {
-  cursor: pointer; }
 
 header {
   display: flex;
@@ -100,7 +106,8 @@ p, a {
   font-size: 1.2em; }
 
 .flex {
-  display: flex; }
+  display: flex;
+  flex-shrink: 0; }
 
 .input-field {
   background-color: #fff;
@@ -108,13 +115,28 @@ p, a {
   padding-left: 20px;
   height: 40px;
   line-height: 40px;
-  color: #555; }
+  color: #555;
+  font-size: 1em; }
   .input-field:focus {
     background-color: transparent;
     color: #fff; }
-    .input-field:focus::-webkit-input-placeholder, .input-field:focus::-moz-placeholder, .input-field:focus:-ms-input-placeholder, .input-field:focus:-moz-placeholder {
-      color: #fff; }
 
+input::placeholder {
+  color: #555;
+  font-size: 1em; }
+
+input:focus::placeholder {
+  color: #fff; }
+
+/*
+::-webkit-input-placeholder, 
+::-moz-placeholder, 
+:-ms-input-placeholder,
+:-moz-placeholder,
+::placeholder {
+  color: red;
+  // font-size: 16px !important;
+}*/
 .round-corners-all {
   -webkit-border-radius: 5px;
   -moz-border-radius: 5px;
@@ -133,8 +155,7 @@ p, a {
   align-items: center;
   flex-direction: column;
   background-image: radial-gradient(ellipse farthest-side at 100% 500px, #64b5f6 20%, #1565c0 75%, #0d47a1 100%);
-  color: #fff;
-  margin-bottom: 40px; }
+  color: #fff; }
   #header > div {
     width: 100%;
     display: flex;
@@ -212,6 +233,7 @@ p, a {
   hyphens: auto; }
 
 footer {
+  flex-shrink: 0;
   width: 100%;
   display: flex;
   justify-content: center;

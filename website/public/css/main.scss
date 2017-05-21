@@ -4,6 +4,9 @@
 * { 
     margin: 0px;
     padding: 0px;
+    -webkit-font-smoothing: antialiased;
+    -moz-appearance: none;
+    -webkit-appearance: none;
 }
 
 *, ::before, ::after { 
@@ -12,9 +15,6 @@
 
 html {
     box-sizing: border-box; 
-    display: flex;
-    justify-content: stretch;
-    flex-direction: column;
     height: 100%;
     width: 100%;
 }
@@ -22,27 +22,32 @@ html {
 body {
   height: 100%;
   width: 100%;
-  min-height: 100%;
   display: flex;
-  justify-content: stretch;
   flex-direction: column;
+  height: 100vh; /* IE 10-11 bug */
+
+  &>div, &>footer {
+    flex-shrink: 0; /* Chrome flex-shrink bug */
+  }
+}
+
+main {
+    display: flex;
+    flex: 1 0 auto; /* IE 10-100 bug */
+    flex-shrink: 0;
+    width: 100%;
+    flex-direction: column;
+    overflow-y: hidden;
+}
+
+a {
+    cursor: pointer;
 }
 
 textarea:focus, input:focus, textarea, input{
     outline: none;
     -webkit-box-shadow: none;
     box-shadow: none;
-}
-
-.body_wrapper {
-    flex: 1;
-    width: 100%;
-    flex-direction: column;
-    display: flex;
-}
-
-a {
-    cursor: pointer;
 }
 
 /// Header navigation bar
@@ -129,6 +134,7 @@ p, a {
 
 .flex {
     display: flex;
+    flex-shrink: 0;
 }
 
 .input-field {
@@ -136,25 +142,38 @@ p, a {
     $input-field-size: 40px;
 
     background-color: $white;
-    border: 1px solid #fff;
+    border: 1px solid $white;
     padding-left: $input-field-size / 2;
     height: $input-field-size;
     line-height: $input-field-size;
     color: $light-grey;
+    font-size: 1em;
 
     &:focus {
         background-color: transparent;
         color: $white;
-
-        &::-webkit-input-placeholder, 
-        &::-moz-placeholder, 
-        &:-ms-input-placeholder,
-        &:-moz-placeholder {
-          color: $white;
-        }
     }
 
 }
+
+input::placeholder {
+  color: $light-grey;
+  font-size: 1em;
+}
+
+input:focus::placeholder {
+    color: $white;
+}
+
+/*
+::-webkit-input-placeholder, 
+::-moz-placeholder, 
+:-ms-input-placeholder,
+:-moz-placeholder,
+::placeholder {
+  color: red;
+  // font-size: 16px !important;
+}*/
 
 .round-corners-all {
     @include border-radius(5px);
@@ -176,7 +195,6 @@ p, a {
     flex-direction: column;
     @include primary-blue-gradient(500px);
     color: #fff;
-    margin-bottom: $offset-regular * 2;
 
     &>div {
         width: 100%;
@@ -259,7 +277,7 @@ p, a {
 }
 
 footer {
-
+    flex-shrink: 0;
     width: 100%;
     display: flex;
     justify-content: center;

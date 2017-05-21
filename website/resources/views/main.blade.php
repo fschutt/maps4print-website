@@ -49,7 +49,7 @@
     </div>
     <!-- End Main hero section -->
 
-    <main class="flex body_wrapper">
+    <main class="flex">
 
         <!-- Section 1 -->
         <div class="fp-section light">
@@ -154,7 +154,7 @@
     </main>
 
     <!-- Footer-->
-    <footer>
+    <footer class="flex">
         <div id="fp-footer">
             <h2>@lang('messages.fp_footer_text')</h2>
             <div class="search inverse on-dark-bg round-corners-all">
