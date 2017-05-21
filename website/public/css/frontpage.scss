@@ -9,7 +9,6 @@
     @include primary-blue-gradient(500px);
     color: #fff;
     padding-bottom: $offset-regular * 2;
-    margin-bottom: $offset-regular * 2;
 }
 
 #main-hero-wrapper {
@@ -26,7 +25,7 @@
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    margin-top: $offset-regular * 2;
+    margin-top: $offset-regular * 3;
 
     &>div {
 

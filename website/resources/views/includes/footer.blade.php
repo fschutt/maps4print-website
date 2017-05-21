@@ -14,8 +14,8 @@
         @if (Auth::check())
         <a href="{{ url('/account') }}">Mein Account</a>
         @else
-        <a href="{{ url('/login') }}">Login</a>
-        <a href="{{ url('/register') }}">Register</a>
+        <a href="{{ url('/login') }}">Anmelden</a>
+        <a href="{{ url('/register') }}">Registrieren</a>
         @endif
     </section>
 </nav>

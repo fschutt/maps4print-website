@@ -166,6 +166,28 @@ p, a {
     box-shadow: 0px 28px 42px -15px rgba(0,0,0,0.71);
 }
 
+/// The "normal header on most sites"
+#header {
+
+    width: 100%;
+    padding: 0px $offset-regular;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    @include primary-blue-gradient(500px);
+    color: #fff;
+    margin-bottom: $offset-regular * 2;
+
+    &>div {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        padding: 0px;
+        max-width: $max-desktop-text-width;
+    }
+}
+
+/// Should be called input field
 .search {
 
     @include noselect;
@@ -271,7 +293,7 @@ footer {
             }
         }
 
-        padding-bottom: $offset-regular * 2;
+        padding: ($offset-regular * 2) 0px;
     }
 
 }
