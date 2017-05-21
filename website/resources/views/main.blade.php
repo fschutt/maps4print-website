@@ -53,8 +53,13 @@
                         </div>
                     </form>
                 </div>
-                <span>
-                    {{ HTML::image('img/test.png', 'OSM Karte', array('title' => 'OSM Karte', 'class' => 'hero-shadow')) }}
+                <span id="hero-map">
+                    {{ HTML::image('http://media.istockphoto.com/photos/map-of-europe-picture-id506318566?s=2048x2048', 
+                    'OSM Karte', array('title' => 'OSM Karte', 
+                    'class' => 'hero-shadow')) }}
+                    <span id="pdf-logo">
+                        {{ HTML::image('img/adobe-pdf-vector-x3-2003.svg', 'PDF') }}
+                    </span>
                 </span>
             </div>
         </div>

@@ -49,6 +49,13 @@ main {
         min-width: 0px;
         max-width: 300px; }
 
+#hero-map {
+  position: relative; }
+  #hero-map #pdf-logo {
+    position: absolute;
+    left: -50px;
+    bottom: -20px; }
+
 span {
   flex-shrink: 1;
   width: auto; }
@@ -153,6 +160,13 @@ footer #fp-footer {
     margin-left: 0px; }
     span > img {
       max-width: 100%; }
+
+  #hero-map {
+    position: relative; }
+    #hero-map #pdf-logo {
+      position: absolute;
+      left: 20px;
+      bottom: -30px; }
 
   .margin-right {
     margin-right: 0px; }

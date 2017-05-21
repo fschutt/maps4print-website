@@ -1,9 +1,10 @@
 <header>
 
+    <a href="{{ url('/') }}">
     {{ HTML::image('img/logo-white.svg', 'Maps4Print Logo', 
        array('id' => 'brand-logo', 
-       'title' => 'Maps4Print Logo',
-       'href' => url('/') )) }}
+       'title' => 'Maps4Print Logo')) }}
+    </a>
 
     <nav>
         @if(Request::path() !== '/')

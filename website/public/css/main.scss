@@ -56,12 +56,13 @@ header {
     display: flex;
     height: 94px;
     justify-content: space-between;
-    align-items: space-between;
+    // align-items: space-between;
     flex-wrap: nowrap;
     max-width: $max-desktop-text-width;
 
-    img #logo {
-
+    &>a {
+        display: flex;
+        flex-direction: row;
     }
 
     nav {
@@ -76,7 +77,7 @@ header {
         line-height: $nav-bar-height-default;
         overflow: visible;
 
-        a {
+        &>a {
             color: $white;
             text-decoration: none;
             margin-left: $offset-regular / 2;

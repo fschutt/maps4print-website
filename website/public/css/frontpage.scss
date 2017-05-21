@@ -47,6 +47,7 @@ main {
         }
 
         form {
+
             margin: $offset-regular 0px;
             display: flex;
             flex-wrap: nowrap;
@@ -58,6 +59,16 @@ main {
                 max-width: 300px;
             }
         }
+    }
+}
+
+#hero-map {
+    position: relative;
+
+    #pdf-logo {
+        position: absolute;
+        left: -50px;
+        bottom: -20px;
     }
 }
 
@@ -200,6 +211,17 @@ footer #fp-footer{
             max-width: 100%;
         }
     }
+
+    #hero-map {
+        position: relative;
+
+        #pdf-logo {
+            position: absolute;
+            left: 20px;
+            bottom: -30px;
+        }
+    }
+
 
     .margin-right {
         margin-right: 0px;
