@@ -5,6 +5,18 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    <meta charset='UTF-8'>
+
+    <meta name='keywords' content="@lang('messages.app_keywords')" />
+    <meta name='description' content="@lang('messages.app_desc')" />
+    <meta http-equiv="language" content="@lang('messages.app_lang')" />
+
+    <meta name='HandheldFriendly' content='True' />
+    <meta http-equiv="Content-Type" content="text/html" />
+    <meta name="reply-to" content="support@maps4print.com" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name='date' content='May 21, 2017' />
+
     <title>@lang('messages.app_title')</title>
 
     <!-- Fonts -->
@@ -95,14 +107,14 @@
                     </section>
                 </div>
                 <span>
-                    {{ HTML::image('img/test.png', 'OSM Karte', array('title' => 'OSM Karte')) }}
+                    {{ HTML::image('http://media.istockphoto.com/photos/map-of-united-kingdom-picture-id522776896?s=2048x2048', 'OSM Karte', array('title' => 'OSM Karte')) }}
                 </span>
             </div>
         </div>
         <!-- End Section 3 -->
 
         <!-- Intermediate standout-->
-        <div class="fp-section centered light">
+        <div class="fp-section standout light">
             <div>
                 <div>
                     <h2>@lang('messages.s4_all_kinds_of_maps')</h2>
@@ -124,7 +136,7 @@
                     </section>
                 </div>
                 <span>
-                    {{ HTML::image('img/test.png', 'OSM Karte', array('title' => 'OSM Karte')) }}
+                    {{ HTML::image('https://image.shutterstock.com/z/stock-photo-logo-design-brand-designer-sketch-graphic-drawing-creative-creativity-draw-studying-work-tablet-530963695.jpg', 'OSM Karte', array('title' => 'OSM Karte')) }}
                 </span>
             </div>
         </div>
@@ -157,9 +169,11 @@
     <footer class="flex">
         <div id="fp-footer">
             <h2>@lang('messages.fp_footer_text')</h2>
-            <div class="search inverse on-dark-bg round-corners-all">
-                <p>@lang('messages.fp_footer_action_btn')</p>
-            </div>
+            <a href="{{ url('/editor') }}">
+                <div class="search inverse on-dark-bg round-corners-all">
+                    <p>@lang('messages.fp_footer_action_btn')</p>
+                </div>
+            </a>
         </div>
 
         @include('includes.footer')

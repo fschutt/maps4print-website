@@ -5,7 +5,7 @@
 /* 16px */
 /* 16px */
 main {
-  margin-bottom: 40px; }
+  margin-bottom: 80px; }
 
 #main-hero {
   flex-shrink: 0;
@@ -64,6 +64,10 @@ span {
   align-items: center;
   padding: 40px 0px;
   flex-direction: column; }
+  .fp-section.standout {
+    margin-top: 100px;
+    margin-bottom: 40px;
+    padding: 0px; }
   .fp-section > div {
     /* These are technically the same, but use both */
     overflow-wrap: break-word;
@@ -100,10 +104,18 @@ span {
   justify-content: center; }
 
 footer #fp-footer {
-  max-width: 1080px; }
+  padding-top: 80px;
+  text-align: center;
+  max-width: 1080px;
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch; }
+  footer #fp-footer a {
+    text-decoration: none; }
   footer #fp-footer h2 {
     margin: 40px 0px; }
   footer #fp-footer div {
+    width: 100%;
     margin: 0px;
     padding-top: 20px;
     padding-bottom: 20px;
@@ -156,10 +168,24 @@ footer #fp-footer {
     margin: 0px;
     display: flex; }
 
-  .fp-section > div {
-    margin: 0px 20px;
-    flex-direction: column; }
-    .fp-section > div > div {
-      margin: 20px 0px; } }
+  .fp-section {
+    padding: 20px 0px; }
+    .fp-section.standout {
+      margin-top: 40px;
+      margin-bottom: 10px; }
+    .fp-section > div {
+      margin: 0px 10px;
+      flex-direction: column; }
+      .fp-section > div > span {
+        margin-bottom: 20px;
+        margin-top: 20px; }
+      .fp-section > div > div {
+        margin: 0px; }
+
+  footer #fp-footer {
+    padding: 20px 10px; }
+    footer #fp-footer div {
+      margin-bottom: 10px;
+      font-size: 1em; } }
 
 /*# sourceMappingURL=frontpage.css.map */

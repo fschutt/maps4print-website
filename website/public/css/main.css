@@ -65,13 +65,13 @@ header {
     line-height: 54px;
     overflow: visible; }
     header nav a {
-      color: #fff;
+      color: #ffffff;
       text-decoration: none;
       margin-left: 10px;
       padding: 2.5px 10px;
       white-space: nowrap; }
       header nav a:hover {
-        background-color: #fff;
+        background-color: #ffffff;
         color: #0d47a1; }
 
 @media only screen and (max-width: 837px) {
@@ -110,23 +110,23 @@ p, a {
   flex-shrink: 0; }
 
 .input-field {
-  background-color: #fff;
-  border: 1px solid #fff;
+  background-color: #ffffff;
+  border: 1px solid #ffffff;
   padding-left: 20px;
   height: 40px;
   line-height: 40px;
-  color: #555;
+  color: #555555;
   font-size: 1em; }
   .input-field:focus {
     background-color: transparent;
-    color: #fff; }
+    color: #ffffff; }
 
 input::placeholder {
-  color: #555;
+  color: #555555;
   font-size: 1em; }
 
 input:focus::placeholder {
-  color: #fff; }
+  color: #ffffff; }
 
 /*
 ::-webkit-input-placeholder, 
@@ -184,7 +184,7 @@ input:focus::placeholder {
   align-items: center;
   font-size: 1em;
   margin-left: 10px;
-  background-color: #fff;
+  background-color: #ffffff;
   border: 1px solid #64b5f6;
   color: #64b5f6; }
   .search:hover {
@@ -192,31 +192,31 @@ input:focus::placeholder {
     color: #0d47a1; }
   .search:active {
     background-color: #0d47a1;
-    color: #fff;
+    color: #ffffff;
     border: 1px solid #0d47a1; }
   .search.on-dark-bg {
     border: 1px solid transparent;
     color: #0d47a1; }
     .search.on-dark-bg.inverse {
-      border: 1px solid #fff;
-      color: #fff;
+      border: 1px solid #ffffff;
+      color: #ffffff;
       background-color: transparent; }
       .search.on-dark-bg.inverse:hover {
         background-color: rgba(0, 0, 0, 0.5);
-        color: #fff;
-        border: 1px solid #fff; }
+        color: #ffffff;
+        border: 1px solid #ffffff; }
       .search.on-dark-bg.inverse:active {
         background-color: rgba(0, 0, 0, 0.75);
-        color: #fff;
-        border: 1px solid #fff; }
+        color: #ffffff;
+        border: 1px solid #ffffff; }
     .search.on-dark-bg:hover {
       background-color: transparent;
-      color: #fff;
-      border: 1px solid #fff; }
+      color: #ffffff;
+      border: 1px solid #ffffff; }
     .search.on-dark-bg:active {
       background-color: rgba(0, 0, 0, 0.5);
-      color: #fff;
-      border: 1px solid #fff; }
+      color: #ffffff;
+      border: 1px solid #ffffff; }
 
 .word-break {
   /* These are technically the same, but use both */
@@ -236,7 +236,7 @@ footer {
   flex-shrink: 0;
   width: 100%;
   display: flex;
-  justify-content: center;
+  justify-content: stretch;
   align-items: center;
   flex-direction: column;
   background-image: radial-gradient(ellipse farthest-side at 100% 0px, #64b5f6 20%, #1565c0 75%, #0d47a1 100%);
@@ -252,13 +252,13 @@ footer {
       display: flex;
       flex-direction: column; }
       footer #footer-content > section a {
-        color: #fff;
+        color: #ffffff;
         text-decoration: none;
         margin-left: 10px;
         padding: 2.5px 10px;
         white-space: nowrap; }
         footer #footer-content > section a:hover {
-          background-color: #fff;
+          background-color: #ffffff;
           color: #0d47a1; }
 
 /*# sourceMappingURL=main.css.map */

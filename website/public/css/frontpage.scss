@@ -1,7 +1,7 @@
 @import "vars";
 
 main {
-    margin-bottom: 2 * $offset-regular;
+    margin-bottom: 4 * $offset-regular;
 }
 
 #main-hero {
@@ -82,6 +82,12 @@ span {
     padding: ($offset-regular * 2) 0px;
     flex-direction: column;
 
+    &.standout {
+        margin-top: $offset-regular * 5;
+        margin-bottom: $offset-regular * 2;
+        padding: 0px;
+    }
+
     &>div {
 
         @include wordwrap;
@@ -119,11 +125,25 @@ span {
 
 
 footer #fp-footer{
+
+    padding-top: 4 * $offset-regular;
+    text-align: center;
+    max-width: $max-desktop-text-width;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: stretch;
+
+    a {
+        text-decoration: none;
+    }
+    
     h2 {
         margin: ($offset-regular * 2) 0px;
     }
 
     div {
+        width: 100%;
         margin: 0px;
         padding-top: $offset-regular;
         padding-bottom: $offset-regular;
@@ -132,8 +152,6 @@ footer #fp-footer{
         font-size: $heading-very-small-text-size;
         margin-bottom: $offset-regular * 2;
     }
-
-    max-width: $max-desktop-text-width;
 }
 
 @media only screen and (min-width: $break-lg) and (max-width: $max-desktop-text-width) {
@@ -141,8 +159,12 @@ footer #fp-footer{
         max-width: 400px;
     }
 
-    .fp-section > div {
-        margin: 0px $offset-regular;
+
+    .fp-section {
+
+        &>div {
+            margin: 0px $offset-regular;
+        }
     }
 
     .margin-right {
@@ -196,12 +218,37 @@ footer #fp-footer{
         display: flex;
     }
 
-    .fp-section > div {
-        margin: 0px $offset-regular;
-        flex-direction: column;
+    .fp-section {
+
+        padding: $offset-regular 0px;
+
+        &.standout {
+            margin-top: $offset-regular * 2;
+            margin-bottom: $offset-regular / 2;
+        }
 
         &>div {
-            margin: $offset-regular 0px;
+            margin: 0px ($offset-regular / 2);
+            flex-direction: column;
+
+            &>span {
+                margin-bottom: $offset-regular;
+                margin-top: $offset-regular;
+            }
+
+            &>div {
+                margin: 0px;
+            }
+        }
+    }
+
+    footer #fp-footer{
+
+        padding: $offset-regular ($offset-regular / 2);
+
+        div {
+            margin-bottom: ($offset-regular / 2);
+            font-size: 1em;
         }
     }
 }

@@ -280,7 +280,7 @@ footer {
     flex-shrink: 0;
     width: 100%;
     display: flex;
-    justify-content: center;
+    justify-content: stretch;
     align-items: center;
     flex-direction: column;
     @include primary-blue-gradient(0px);
@@ -314,4 +314,12 @@ footer {
         padding: ($offset-regular * 2) 0px;
     }
 
+}
+
+@media only screen and (max-width: $break-lg) {
+    footer {
+        #footer-content {
+
+        }
+    }
 }
