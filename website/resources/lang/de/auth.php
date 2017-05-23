@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'failed' => 'Passwort oder Nutzername stimmt nicht. Bitte erneut versuchen.',
-    'throttle' => 'Zu viele Login-Versuche. Bitte versuchen Sie es in :seconds erneut.',
+    'failed' => 'Passwort oder Nutzername stimmen nicht überein. Bitte erneut versuchen.',
+    'throttle' => 'Zu viele Login-Versuche. Bitte versuchen Sie es in :seconds Sekunden erneut.',
 
 ];
