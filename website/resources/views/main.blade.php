@@ -25,14 +25,15 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 
     <!-- Styles -->
-    {!! Html::style('css/main.css') !!}
-    {!! Html::style('css/frontpage.css') !!}
+    <link rel="stylesheet" type="text/css" href="{{ URL::asset('css/main.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ URL::asset('css/frontpage.css') }}">
     
-    <!-- DEBUG ONLY! -->
-    {!! HTML::script('js/cssrefresh.js'); !!}
     <!--[if lt IE 10]>
-        {!! HTML::script('js/flexibility.js'); !!}
+        <script type="text/javascript" src="{{ URL::asset('js/flexibility.js') }}"></script>    
     <![endif]-->
+
+    <!-- DEBUG ONLY! -->
+    <!-- <script type="text/javascript" src="{{ URL::asset('js/cssrefresh.js') }}"></script>  -->  
 </head>
 
 <body>
@@ -45,7 +46,6 @@
                 <div class="margin-right">
                     <h1>@lang('messages.hero_title_heading')</h1>
                     <p>@lang('messages.hero_title_desc')</p>
-
                     <form>
                         <input type="text" class="input-field round-corners-all" placeholder= "@lang('messages.hero_search_text')" />
                         <div class="button-sm search on-dark-bg round-corners-all">
@@ -54,11 +54,11 @@
                     </form>
                 </div>
                 <span id="hero-map">
-                    {{ HTML::image('http://media.istockphoto.com/photos/map-of-europe-picture-id506318566?s=2048x2048', 
-                    'OSM Karte', array('title' => 'OSM Karte', 
-                    'class' => 'hero-shadow')) }}
+                    <img src="http://media.istockphoto.com/photos/map-of-europe-picture-id506318566?s=2048x2048"
+                         alt="OSM Karte", title="OSM Karte", class="hero-shadow">
                     <span id="pdf-logo">
-                        {{ HTML::image('img/adobe-pdf-vector-x3-2003.svg', 'PDF') }}
+                        <img src="{{ URL::asset('img/adobe-pdf-vector-x3-2003.svg') }}"
+                         alt="PDF Logo", title="PDF Logo">
                     </span>
                 </span>
             </div>
@@ -76,7 +76,8 @@
                     <p>@lang('messages.s1_free_license_descr')</p>
                 </div>
                 <span>
-                    {{ HTML::image('img/test.png', 'OSM Karte', array('title' => 'OSM Karte')) }}
+                    <img src="{{ URL::asset('img/test.png') }}"
+                    alt="OSM Karte", title="OSM Karte">
                 </span>
             </div>
 
@@ -87,7 +88,8 @@
         <div class="fp-section light">
             <div>
                 <span class="margin-right">
-                    {{ HTML::image('img/test.png', 'OSM Karte', array('title' => 'OSM Karte')) }}
+                    <img src="{{ URL::asset('img/test.png') }}"
+                    alt="OSM Karte", title="OSM Karte">
                 </span>
                 <div>
                     <h3>@lang('messages.s3_easy_map')</h3>
@@ -112,7 +114,8 @@
                     </section>
                 </div>
                 <span>
-                    {{ HTML::image('http://media.istockphoto.com/photos/map-of-united-kingdom-picture-id522776896?s=2048x2048', 'OSM Karte', array('title' => 'OSM Karte')) }}
+                    <img src="http://media.istockphoto.com/photos/map-of-united-kingdom-picture-id522776896?s=2048x2048"
+                         alt="OSM Karte", title="OSM Karte">
                 </span>
             </div>
         </div>
@@ -141,7 +144,8 @@
                     </section>
                 </div>
                 <span>
-                    {{ HTML::image('https://image.shutterstock.com/z/stock-photo-logo-design-brand-designer-sketch-graphic-drawing-creative-creativity-draw-studying-work-tablet-530963695.jpg', 'OSM Karte', array('title' => 'OSM Karte')) }}
+                    <img src="https://image.shutterstock.com/z/stock-photo-logo-design-brand-designer-sketch-graphic-drawing-creative-creativity-draw-studying-work-tablet-530963695.jpg"
+                         alt="Cartography", title="Cartography">
                 </span>
             </div>
         </div>

@@ -89,7 +89,6 @@ span {
     flex-shrink: 0;
     display: flex;
     align-items: center;
-
     padding: ($offset-regular * 2) 0px;
     flex-direction: column;
 
@@ -105,6 +104,7 @@ span {
         display: flex;
         flex-direction: row;
         justify-content: space-between;
+        width: 100%;
 
         &>div {
             display: flex;
@@ -242,15 +242,16 @@ footer #fp-footer{
 
     .fp-section {
 
-        padding: $offset-regular 0px;
+        padding: $offset-regular ($offset-regular / 2);
 
         &.standout {
+            text-align: center;
             margin-top: $offset-regular * 2;
             margin-bottom: $offset-regular / 2;
         }
 
         &>div {
-            margin: 0px ($offset-regular / 2);
+            margin: 0px;
             flex-direction: column;
 
             &>span {

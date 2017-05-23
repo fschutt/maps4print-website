@@ -72,7 +72,7 @@ header {
       margin-left: 10px;
       padding: 2.5px 10px;
       white-space: nowrap; }
-      header nav > a:hover {
+      header nav > a:hover, header nav > a.active {
         background-color: #ffffff;
         color: #0d47a1; }
 
@@ -100,7 +100,7 @@ h4 {
 h5 {
   font-size: 1.2em; }
 
-p, a {
+p, a, strong, label, input {
   font-family: "Roboto", sans-serif;
   text-shadow: 0 0 0 black;
   padding: 0px;
@@ -234,6 +234,9 @@ input:focus::placeholder {
   -webkit-hyphens: auto;
   hyphens: auto; }
 
+.clickable {
+  cursor: pointer; }
+
 footer {
   flex-shrink: 0;
   width: 100%;
@@ -262,5 +265,13 @@ footer {
         footer #footer-content > section a:hover {
           background-color: #ffffff;
           color: #0d47a1; }
+
+@media only screen and (max-width: 837px) {
+  header {
+    height: 64px; }
+    header img {
+      height: 32px;
+      width: 200px;
+      align-self: center; } }
 
 /*# sourceMappingURL=main.css.map */

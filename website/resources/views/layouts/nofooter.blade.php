@@ -10,29 +10,32 @@
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css?family=Patua+One" rel="stylesheet"> 
     <link href="https://fonts.googleapis.com/css?family=Roboto" rel="stylesheet"> 
-    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons"
+          rel="stylesheet">
     <!-- Styles -->
-    {!! Html::style('css/main.css') !!}
+    <link rel="stylesheet" href="{{ URL::asset('css/main.css')}}">
+
+    <!-- Scripts -->
+    <!--[if lt IE 10]>
+        <script type="text/javascript" src="{{ URL::asset('js/flexibility.js') }}"></script>
+    <![endif]-->
 </head>
 
 <body>
 
+    <!-- Header -->
     <div id="header">
         <div>
             @include('includes.header')
         </div>
     </div>
+    <!-- End Header -->
 
-    <main class="flex">
-        @yield('content')
-    </div>
-
-    <!-- Scripts -->
-    <!-- DEBUG ONLY! -->
-    {!! HTML::script('js/cssrefresh.js'); !!}
-    <!--[if lt IE 10]>
-        {!! HTML::script('js/flexibility.js'); !!}
-    <![endif]-->
+    <!-- Main -->
+    <main>
+            @yield('content')
+    </main>
+    <!-- End Main -->
+    
 </body>
 </html>

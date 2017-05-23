@@ -1,0 +1,103 @@
+@import "vars";
+
+.has-error {
+    color: red;
+    text-align: right;
+    p, label {
+        font-size: 1em;
+        text-shadow: none;
+    }
+}
+
+main>div {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0px 20px;
+
+    &>form {
+        padding: ($offset-regular * 2) 0px;
+        display: flex-direction;
+        flex-direction: column;
+        max-width: $max-desktop-text-width;
+        width:100%;
+        align-items: flex-start;
+        line-height: 2em;
+
+        h1 {
+            margin-bottom: $offset-regular;
+        }
+
+        div {
+            width: 100%;
+            max-width: 700px;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            padding: $offset-regular 0px;
+
+            label {
+                white-space: nowrap;
+                margin-right: $offset-regular * 2;
+            }
+
+            input {
+                margin: 0px;
+                color: #333;
+                font-size: 1em;
+                border: 1px solid transparent;
+                border-radius: 2px;
+                padding: 0px;
+                z-index: 2;
+                min-width: 300px;
+                flex: 1 0 auto;
+                border-bottom: 2px solid #CCC;
+                max-width: 200px;
+
+                &:focus {
+                    border-bottom: 2px solid $middle-blue;
+                }
+            }
+
+            #forgot-password {
+                align-self: flex-end;
+                font-size: 1em;
+                color: $dark-blue;
+            }
+
+            #submit {
+                text-transform: uppercase;
+                margin: 0px;
+                height: 3em;
+                width: 100%;
+                max-width: 150px;
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: $break-lg) {
+    main>div {
+        &>form {
+            div {
+
+                flex-direction: column;
+                input {
+                    max-width: none;
+                }
+
+                #forgot-password {
+                    margin-bottom: $offset-regular;
+                    line-height: 1.2em;
+                }
+
+                #submit {
+                    max-width: none;
+                }
+            }
+        }
+    }
+}

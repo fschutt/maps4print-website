@@ -91,6 +91,7 @@ span {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+    width: 100%;
     max-width: 1080px; }
     .fp-section > div > div {
       display: flex;
@@ -183,12 +184,13 @@ footer #fp-footer {
     display: flex; }
 
   .fp-section {
-    padding: 20px 0px; }
+    padding: 20px 10px; }
     .fp-section.standout {
+      text-align: center;
       margin-top: 40px;
       margin-bottom: 10px; }
     .fp-section > div {
-      margin: 0px 10px;
+      margin: 0px;
       flex-direction: column; }
       .fp-section > div > span {
         margin-bottom: 20px;

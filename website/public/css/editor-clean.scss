@@ -1,0 +1,41 @@
+@import "vars";
+ 
+.shadow {
+    -webkit-box-shadow: 0px 5px 5px 0px rgba(171,171,171,1);
+    -moz-box-shadow: 0px 5px 5px 0px rgba(171,171,171,1);
+    box-shadow: 0px 5px 5px 0px rgba(171,171,171,1);
+}
+
+/// ORDERING PROCESS TRACKER
+#m4p-order-process{
+    display: flex;
+    justify-content: center;
+    height: 4em;
+    line-height: 4em;
+    width: 100%;
+    background: #ffffff;
+    z-index: 1;
+
+    &>div {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        max-width: $max-desktop-text-width;
+
+        h3 {
+
+            color: #227bd3;
+            margin-right: 1em;
+
+            &:not(.active){
+                color: #cfcfcf;
+            }
+        }
+    }
+}
+
+@media(max-width: 800px){
+    #m4p-order-process{
+        display: none;
+    }
+}

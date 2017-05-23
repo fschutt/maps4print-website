@@ -84,7 +84,7 @@ header {
             padding: 2.5px 10px;
             white-space: nowrap;
 
-            &:hover {
+            &:hover, &.active {
                 background-color: $white;
                 color: $dark-blue;
             }
@@ -125,7 +125,7 @@ h5 {
     font-size: $heading-very-small-text-size;
 }
 
-p, a {
+p, a, strong, label, input {
     font-family: $font-sans-serif;
     text-shadow: 0 0 0 rgba(0, 0, 0, 1);
     padding: 0px;
@@ -277,6 +277,10 @@ input:focus::placeholder {
     @include wordwrap;
 }
 
+.clickable{
+    cursor: pointer;
+}
+
 footer {
     flex-shrink: 0;
     width: 100%;
@@ -318,9 +322,12 @@ footer {
 }
 
 @media only screen and (max-width: $break-lg) {
-    footer {
-        #footer-content {
-
+    header {
+        height: 64px;
+        img {
+            height: 32px;
+            width: 200px;
+            align-self: center;
         }
     }
 }
