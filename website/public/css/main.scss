@@ -101,11 +101,13 @@ header {
                 height: 100%;
                 max-width: 400px;
                 &>img {
-                    height: 32px;
                     width: auto;
                     padding: 0px;
                     margin: 0px;
                     align-self: flex-start;
+                    display: flex;
+                    justify-content: center;
+                    flex-direction: column;
                 }
             }
         }
@@ -184,11 +186,11 @@ h5 {
     }
 
     header {
-        padding-top: $offset-regular / 2;
+        padding: $offset-regular / 2 0px;
         height: $nav-bar-height-default;
 
         div {
-            
+
             nav {
 
                 &#desktop_menu {
@@ -196,27 +198,57 @@ h5 {
                 }
 
                 &#mobile_menu {
-                    pointer-events: auto !important;
+                    pointer-events: auto;
                     position: relative;
                     display: flex;
                     height: auto;
                     padding: 0px;
                     margin: 0px;
+
                     &>a {
                         z-index: 1000;
+
+                        &:hover {
+                            color: $dark-blue;
+                        }
                     }
 
                     #mobile_flyout {
                         position:fixed; 
                         top:0;
-                        left:0; 
-                        background:rgba(0,0,0,0.6); 
+                        right:0; 
+                        background: $white; 
                         z-index:999; 
-                        width:100%; 
+                        width:80%; 
                         height:100%; 
                         display:none;
                         flex-direction: column;
                         padding-top: $nav-bar-height-default;
+
+                        &>a {
+                            text-decoration: none;
+                            background-color: $white;
+                            padding: $offset-regular;
+                            color: $dark-grey;
+
+                            &:hover {
+                                background-color: $darker-blue;
+                                color: $white;
+                            }
+
+                            &:active, &:focu {
+                                background-color: $dark-blue;
+                                color: $white;
+                            }
+                        }
+                    }
+                }
+            }
+
+            &>a {
+                &>span {
+                    &>img {
+                        max-height: 32px;
                     }
                 }
             }

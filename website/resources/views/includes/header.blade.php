@@ -34,7 +34,8 @@
         </nav>
 
         <nav id="mobile_menu">
-            <a href="javascript:void(0)" onclick="toggle_desktop_menu()" {{ (Request::is('register') ? 'class=active' : '') }}>
+            <a href="javascript:void(0)" onclick="toggle_desktop_menu()" id="mobile_drawer_icon" 
+                {{ (Request::is('register') ? 'class=active' : '') }}>
                 <i class="material-icons">menu</i>
             </a>
             <div id="mobile_flyout">
@@ -74,21 +75,21 @@
                 function toggle_desktop_menu() {
 
                     var menu = document.getElementById("mobile_flyout");
+                    var icon = document.getElementById("mobile_drawer_icon");
                     var body = document.getElementsByTagName("body")[0];
 
                     if(menu.style.display == 'flex') {
+                       /* hide menu */
                        menu.style.display = 'none';
+                       body.style.pointerEvents = 'auto';
+                       body.style.overflowY = 'auto';
+                       icon.style.color = 'white';
                     } else {
+                        /* show menu */
                        menu.style.display = 'flex';
-                    }
-
-                    /* disable click-through if popover is active */
-                    if(body.style.pointerEvents == 'auto') {
-                        body.style.pointerEvents = 'none';
-                        body.style.overflowY = 'hidden';
-                    } else {
-                        body.style.pointerEvents = 'auto';
-                        body.style.overflowY = 'auto';
+                       body.style.pointerEvents = 'none';
+                       body.style.overflowY = 'hidden';
+                       icon.style.color = 'black';
                     }
                 }
             </script>

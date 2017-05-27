@@ -17,56 +17,42 @@ main {
   background-image: radial-gradient(ellipse farthest-side at 100% 500px, #64b5f6 20%, #1565c0 75%, #0d47a1 100%);
   color: #fff;
   padding-bottom: 40px; }
-
-#main-hero-wrapper {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  padding: 0px;
-  max-width: 1080px; }
-
-#main-hero-content {
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  margin-top: 60px; }
-  #main-hero-content > div {
-    flex-shrink: 2;
-    min-width: 300px; }
-    #main-hero-content > div h1 {
-      margin-bottom: 20px; }
-    #main-hero-content > div h1, #main-hero-content > div p {
-      /* anti-aliasing */
-      text-shadow: 0 0 0 black; }
-    #main-hero-content > div form {
-      margin: 20px 0px;
+  #main-hero > #main-hero-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 0px;
+    max-width: 1080px; }
+    #main-hero > #main-hero-wrapper > #main-hero-content {
+      width: 100%;
       display: flex;
-      flex-wrap: nowrap;
-      flex-direction: row; }
-      #main-hero-content > div form input {
-        flex: 1;
-        min-width: 0px;
-        max-width: 300px; }
-
-#hero-map {
-  position: relative;
-  min-width: 500px; }
-  #hero-map #pdf-logo {
-    position: absolute;
-    left: -50px;
-    bottom: -20px;
-    width: 135px;
-    height: 155px; }
-  #hero-map > img {
-    height: 100%; }
-
-span {
-  flex-shrink: 1;
-  width: auto; }
-  span > img {
-    max-width: 500px;
-    width: 100%; }
+      flex-direction: row;
+      justify-content: space-between;
+      margin-top: 60px; }
+      #main-hero > #main-hero-wrapper > #main-hero-content > div {
+        flex-shrink: 2; }
+        #main-hero > #main-hero-wrapper > #main-hero-content > div h1 {
+          margin-bottom: 20px; }
+        #main-hero > #main-hero-wrapper > #main-hero-content > div h1, #main-hero > #main-hero-wrapper > #main-hero-content > div p {
+          /* anti-aliasing */
+          text-shadow: 0 0 0 black; }
+        #main-hero > #main-hero-wrapper > #main-hero-content > div form {
+          margin: 20px 0px;
+          display: flex;
+          flex-wrap: nowrap;
+          flex-direction: row; }
+          #main-hero > #main-hero-wrapper > #main-hero-content > div form input {
+            flex: 1;
+            min-width: 0px;
+            max-width: 300px; }
+      #main-hero > #main-hero-wrapper > #main-hero-content #hero-map {
+        position: relative; }
+        #main-hero > #main-hero-wrapper > #main-hero-content #hero-map #pdf-logo {
+          position: absolute;
+          width: 135px;
+          height: 155px; }
+        #main-hero > #main-hero-wrapper > #main-hero-content #hero-map > img {
+          height: 100%; }
 
 .margin-right {
   margin-right: 40px; }
@@ -113,7 +99,10 @@ span {
       .fp-section > div > div > section {
         margin-bottom: 20px; }
     .fp-section > div > span {
-      min-width: 400px; }
+      flex-shrink: 1;
+      max-width: 100%; }
+      .fp-section > div > span > img {
+        width: 100%; }
 
 .dark {
   color: #fff;
@@ -148,17 +137,22 @@ footer #fp-footer {
     font-size: 1.2em;
     margin-bottom: 40px; }
 
+@media only screen and (min-width: 1080px) {
+  #hero-map {
+    max-width: 500px; }
+    #hero-map #pdf-logo {
+      left: -50px;
+      bottom: -20px; } }
 @media only screen and (max-width: 1080px) {
   span > img {
     max-width: none; }
 
   #hero-map {
-    min-width: 0px; }
+    min-width: 0px;
+    width: 100%; }
     #hero-map #pdf-logo {
       left: 20px;
-      bottom: -30px; }
-    #hero-map > img {
-      width: 100%; } }
+      bottom: -30px; } }
 @media only screen and (max-width: 837px) {
   .margin-right {
     margin-right: 0px; }
@@ -171,13 +165,16 @@ footer #fp-footer {
     #main-hero-content > div {
       min-width: auto; }
 
-  #main-hero-wrapper {
+  #main-hero #main-hero-wrapper {
     width: 100%;
     min-width: 200px;
     max-width: 1120px;
     padding: 0px;
     margin: 0px;
     display: flex; }
+    #main-hero #main-hero-wrapper #main-hero-content {
+      margin: 0px;
+      flex-direction: column; }
 
   .fp-section {
     padding: 20px 10px; }
@@ -190,8 +187,7 @@ footer #fp-footer {
       flex-direction: column; }
       .fp-section > div > span {
         margin-bottom: 20px;
-        margin-top: 20px;
-        min-width: 400px; }
+        margin-top: 20px; }
       .fp-section > div > div {
         margin: 0px; }
 

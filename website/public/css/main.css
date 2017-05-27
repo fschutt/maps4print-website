@@ -88,11 +88,13 @@ header {
         height: 100%;
         max-width: 400px; }
         header > div > a > span > img {
-          height: 32px;
           width: auto;
           padding: 0px;
           margin: 0px;
-          align-self: flex-start; }
+          align-self: flex-start;
+          display: flex;
+          justify-content: center;
+          flex-direction: column; }
     header > div > nav {
       display: flex;
       flex-direction: row;
@@ -145,12 +147,12 @@ h5 {
     font-size: 0.8em; }
 
   header {
-    padding-top: 10px;
+    padding: 10px 0px;
     height: 54px; }
     header div nav#desktop_menu {
       display: none; }
     header div nav#mobile_menu {
-      pointer-events: auto !important;
+      pointer-events: auto;
       position: relative;
       display: flex;
       height: auto;
@@ -158,17 +160,32 @@ h5 {
       margin: 0px; }
       header div nav#mobile_menu > a {
         z-index: 1000; }
+        header div nav#mobile_menu > a:hover {
+          color: #0d47a1; }
       header div nav#mobile_menu #mobile_flyout {
         position: fixed;
         top: 0;
-        left: 0;
-        background: rgba(0, 0, 0, 0.6);
+        right: 0;
+        background: #ffffff;
         z-index: 999;
-        width: 100%;
+        width: 80%;
         height: 100%;
         display: none;
         flex-direction: column;
         padding-top: 54px; }
+        header div nav#mobile_menu #mobile_flyout > a {
+          text-decoration: none;
+          background-color: #ffffff;
+          padding: 20px;
+          color: #333333; }
+          header div nav#mobile_menu #mobile_flyout > a:hover {
+            background-color: #1c92f2;
+            color: #ffffff; }
+          header div nav#mobile_menu #mobile_flyout > a:active, header div nav#mobile_menu #mobile_flyout > a:focu {
+            background-color: #0d47a1;
+            color: #ffffff; }
+    header div > a > span > img {
+      max-height: 32px; }
 
   #footer-content > section {
     padding: 0px; }
