@@ -50,17 +50,23 @@ main {
         max-width: 300px; }
 
 #hero-map {
-  position: relative; }
+  position: relative;
+  min-width: 500px; }
   #hero-map #pdf-logo {
     position: absolute;
     left: -50px;
-    bottom: -20px; }
+    bottom: -20px;
+    width: 135px;
+    height: 155px; }
+  #hero-map > img {
+    height: 100%; }
 
 span {
   flex-shrink: 1;
   width: auto; }
   span > img {
-    max-width: 500px; }
+    max-width: 500px;
+    width: 100%; }
 
 .margin-right {
   margin-right: 40px; }
@@ -74,7 +80,13 @@ span {
   .fp-section.standout {
     margin-top: 100px;
     margin-bottom: 40px;
-    padding: 0px; }
+    padding: 0px;
+    width: 100%; }
+    .fp-section.standout > div {
+      width: 100%; }
+      .fp-section.standout > div > div {
+        text-align: center;
+        width: 100%; }
   .fp-section > div {
     /* These are technically the same, but use both */
     overflow-wrap: break-word;
@@ -96,12 +108,16 @@ span {
     .fp-section > div > div {
       display: flex;
       flex-direction: column; }
+      .fp-section > div > div h3 {
+        margin-bottom: 10px; }
       .fp-section > div > div > section {
         margin-bottom: 20px; }
+    .fp-section > div > span {
+      min-width: 400px; }
 
 .dark {
   color: #fff;
-  background-color: #333; }
+  background-color: #333333; }
 
 .light {
   color: #333;
@@ -132,48 +148,28 @@ footer #fp-footer {
     font-size: 1.2em;
     margin-bottom: 40px; }
 
-@media only screen and (min-width: 837px) and (max-width: 1080px) {
-  span img {
-    max-width: 400px; }
-
-  .fp-section > div {
-    margin: 0px 20px; }
-
-  .margin-right {
-    margin-right: 0px; } }
-@media only screen and (max-width: 837px) {
-  h1 {
-    font-size: 2.5em; }
-
-  h2 {
-    font-size: 1.875em; }
-
-  h3 {
-    font-size: 1.5em; }
-
-  h4 {
-    font-size: 1.2em; }
-
-  h5 {
-    font-size: 1em; }
-
-  span {
-    margin-left: 0px; }
-    span > img {
-      max-width: 100%; }
+@media only screen and (max-width: 1080px) {
+  span > img {
+    max-width: none; }
 
   #hero-map {
-    position: relative; }
+    min-width: 0px; }
     #hero-map #pdf-logo {
-      position: absolute;
       left: 20px;
       bottom: -30px; }
+    #hero-map > img {
+      width: 100%; } }
+@media only screen and (max-width: 837px) {
+  .margin-right {
+    margin-right: 0px; }
 
   .margin-right {
     margin-right: 0px; }
 
   #main-hero-content {
     flex-direction: column; }
+    #main-hero-content > div {
+      min-width: auto; }
 
   #main-hero-wrapper {
     width: 100%;
@@ -194,7 +190,8 @@ footer #fp-footer {
       flex-direction: column; }
       .fp-section > div > span {
         margin-bottom: 20px;
-        margin-top: 20px; }
+        margin-top: 20px;
+        min-width: 400px; }
       .fp-section > div > div {
         margin: 0px; }
 

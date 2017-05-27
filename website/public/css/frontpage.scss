@@ -64,11 +64,17 @@ main {
 
 #hero-map {
     position: relative;
-
+    min-width: 500px;
     #pdf-logo {
         position: absolute;
         left: -50px;
         bottom: -20px;
+        width: 135px;
+        height: 155px;
+    }
+
+    &>img {
+        height: 100%;
     }
 }
 
@@ -77,6 +83,7 @@ span {
     width: auto;
     &>img {
         max-width: 500px;
+        width: 100%;
     }
 }
 
@@ -96,6 +103,14 @@ span {
         margin-top: $offset-regular * 5;
         margin-bottom: $offset-regular * 2;
         padding: 0px;
+        width: 100%;
+        &>div {
+            width: 100%;
+            &>div {
+                text-align: center;
+                width: 100%;
+            }
+        }
     }
 
     &>div {
@@ -110,18 +125,27 @@ span {
             display: flex;
             flex-direction: column;
 
+            h3 {
+                margin-bottom: $offset-regular / 2;
+            }
+
             &>section {
                 margin-bottom: $offset-regular;
             }
+
         }
 
+        &>span {
+            min-width: 400px;
+        }
+        
         max-width: $max-desktop-text-width;
     }
 }
 
 .dark {
     color: #fff;
-    background-color: #333;
+    background-color: $dark-grey;
 }
 
 .light {
@@ -165,63 +189,33 @@ footer #fp-footer{
     }
 }
 
-@media only screen and (min-width: $break-lg) and (max-width: $max-desktop-text-width) {
-    span img {
-        max-width: 400px;
-    }
 
-
-    .fp-section {
-
-        &>div {
-            margin: 0px $offset-regular;
-        }
-    }
-
-    .margin-right {
-        margin-right: 0px;
-    }
-}
-
-@media only screen and (max-width: $break-lg) {
-    h1 {
-        font-size: $heading-large-text-size;
-    }
-
-    h2 {
-        font-size: $heading-medium-text-size;
-    }
-
-    h3 {
-        font-size: $heading-small-text-size;
-    }
-
-    h4 {
-        font-size: $heading-very-small-text-size;
-    }
-
-    h5 {
-        font-size: 1em;
-    }
+@media only screen and (max-width: $max-desktop-text-width) {
 
     span {
-        margin-left: 0px;
-
         &>img {
-            max-width: 100%;
+            max-width: none;
         }
     }
 
     #hero-map {
-        position: relative;
+        min-width: 0px;
 
         #pdf-logo {
-            position: absolute;
             left: 20px;
             bottom: -30px;
         }
+        &>img {
+            width: 100%;
+        }
     }
+}
 
+@media only screen and (max-width: $break-lg) {
+
+    .margin-right {
+        margin-right: 0px;
+    }
 
     .margin-right {
         margin-right: 0px;
@@ -229,6 +223,10 @@ footer #fp-footer{
 
     #main-hero-content {
         flex-direction: column;
+
+        &>div {
+            min-width: auto;
+        }
     }
 
     #main-hero-wrapper {
@@ -257,6 +255,7 @@ footer #fp-footer{
             &>span {
                 margin-bottom: $offset-regular;
                 margin-top: $offset-regular;
+                min-width: 400px;
             }
 
             &>div {

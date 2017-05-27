@@ -2,7 +2,7 @@
 
 return [
 
-    'app_title'             => 'Maps4Print - Karten online bestellen',
+    'app_title'             => 'Maps4Print - Printkarten online bestellen',
     'app_keywords'          => 'osm, vektor-karte, kartographie, kartografie, online-karte, karte druck',
     'app_desc'              => 'Bestellen Sie zum günstigen Preis lizenzfreie Vektor-Karten mit 
                                 Ihrem persönlichen Stil - schon ab 59€. Inklusive Beratung, GPX-Tracks 
@@ -47,13 +47,16 @@ return [
     's4_all_formats'        => 'Für jeden Fall das richtige Format',
     's4_see_our_quality'    => 'Sie haben eine Idee für eine Karte? Wir haben die passende Lösung. 
                                 Schauen Sie sich eine Vielzahl von Beispielkarten an, die wir bereits 
-                                erstellt haben und überzeugen Sie sich von unserer Kartenqualität.',
+                                erstellt haben und überzeugen Sie sich von unserer Kartenqualität.
+                                Alle Beispielkarten sind kostenlos und können frei weiterverwendet werden.',
+    's4_go_to_downloads'    => 'Beispielkarten ansehen',
     's4_service_heading'    => 'Service rund um die Uhr',
     's4_service_desc'       => 'Ist Ihre Karte nicht gelungen? Brauchen Sie einen eigenen Kartenstil 
                                 oder kommen mit unserem Editor nicht klar? Gerne bieten wir kostenlose 
-                                Beratung an Schreiben Sie uns direkt an(info@maps4print.com) oder 
-                                rufen Sie uns an: 00000-000000 (werktags von 9 - 17 Uhr). Wir freuen 
+                                Beratung an. Schreiben Sie uns direkt an (support@maps4print.com) oder 
+                                rufen Sie uns an: +49 07274 / 5391819 (werktags von 9 - 17 Uhr). Wir freuen 
                                 uns auf Ihren Anruf.',
+    's4_call_us'            => 'Jetzt anrufen (+49 07274 / 5391819)',
 
     's5_cartograph_service' => 'Kartographische Services auf Wunsch',
     's5_service_text'       => 'Ihnen passt die Schriftplatzierung nicht?  Wir bieten manuelle Services 

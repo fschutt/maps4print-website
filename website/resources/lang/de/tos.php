@@ -6,11 +6,11 @@ return [
 
     's1'    => 'Geltungsbereich und Anbieter',
     's1_t1' => 'Diese Allgemeinen Geschäftsbedingungen gelten für alle Bestellungen, 
-                die Sie bei dem Online-Shop der Maps4Print UG (haftungsbeschränkt) 
+                die Sie bei dem Online-Shop der Maps4Print Einzelunternehmung 
                 tätigen.',
-    's1_t2' => 'Geschäftsführer: Felix Schütt',
-    's1_t3' => 'Service-Hotline:',
-    's1_t4' => '+49 07274 5391819',
+    's1_t2' => 'Geschäftsführer',
+    's1_t3' => 'Service-Hotline',
+    's1_t4' => '+49 07274 / 53 91 81 9',
     's1_t5' => 'E-Mail',
     's1_t6' => 'support@maps4print.com',
     's1_t7' => 'Das Warenangebot in unserem Online-Shop richtet sich ausschließlich 
@@ -43,63 +43,69 @@ return [
     's3_t1' => 'Die auf den Produktseiten genannten Preise enthalten die 
                 gesetzliche Mehrwertsteuer und sonstige Preisbestandteile und 
                 verstehen sich zzgl. der jeweiligen Versandkosten.',
-    's3_t2' => 'Zahlungsbedingungen / Verzug',
-    's3_t3' => 'Die Zahlung erfolgt wahlweise über:',
-    's3_t4' => 'Kreditkarte',
-    's3_t5' => 'PayPal',
-    's3_t6' => 'Lastschrift',
-    's3_t7' => 'Sofortüberweisung.de',
-    's3_t8' => 'Google Wallet',
-    's3_t9' => 'Bei Zahlung per Kreditkarte der Kaufpreis zum Zeitpunkt der 
+
+    's4'    => 'Zahlungsbedingungen / Verzug',
+    's4_t1' => 'Die Zahlung erfolgt wahlweise über:',
+    's4_t2' => 'Kreditkarte',
+    's4_t3' => 'PayPal',
+    's4_t4' => 'Lastschrift',
+    's4_t5' => 'Sofortüberweisung.de',
+    's4_t6' => 'Google Wallet',
+    's4_t7' => 'Bei Zahlung per Kreditkarte der Kaufpreis zum Zeitpunkt der 
                 Bestellung auf Ihrer Kreditkarte reserviert („Autorisierung“). 
                 Die tatsächliche Belastung Ihres Kreditkartenkontos erfolgt in 
                 dem Zeitpunkt, nachdem Sie die Benachrichtigung über die 
                 Bereitstellung Ihrer Ware erhalten haben (per Download-Link / 
                 E-Mail-Benachrichtigung).',
-    's3_t10'=> 'Bei Zahlung per Lastschrift haben Sie ggf. jene Kosten zu tragen, 
+    's4_t8' => 'Bei Zahlung per Lastschrift haben Sie ggf. jene Kosten zu tragen, 
                 die infolge einer Rückbuchung einer Zahlungstransaktion mangels 
                 Kontodeckung oder aufgrund von Ihnen falsch übermittelter Daten 
                 der Bankverbindung entstehen.',
-    's3_t11'=> 'Geraten Sie mit einer Zahlung in Verzug, so sind Sie zur Zahlung 
+    's4_t9' => 'Geraten Sie mit einer Zahlung in Verzug, so sind Sie zur Zahlung 
                 der gesetzlichen Verzugszinsen in Höhe von 5 Prozentpunkten über 
                 dem Basiszinssatz verpflichtet. Für jedes Mahnschreiben, das nach 
                 Eintritt des Verzugs an Sie versandt wird, wird Ihnen eine 
                 Mahngebühr in Höhe von 2,50 EUR berechnet, sofern nicht im 
                 Einzelfall ein niedrigerer bzw. höherer Schaden nachgewiesen wird.',
 
-    's4'    => 'Aufrechung/Zurückbehaltungsrecht',
-    's4_t1' => 'Ein Recht zur Aufrechnung steht Ihnen nur dann zu, wenn Ihre
+    's5'    => 'Aufrechnung / Zurückbehaltungsrecht',
+    's5_t1' => 'Ein Recht zur Aufrechnung steht Ihnen nur dann zu, wenn Ihre
                 Gegenforderung rechtskräftig festgestellt worden ist, von uns 
                 nicht bestritten oder anerkannt wird oder in einem engen 
                 synallagmatischen Verhältnis zu unserer Forderung steht.',
-    's4_t2' => 'Sie können ein Zurückbehaltungsrecht nur ausüben, soweit Ihre 
+    's5_t2' => 'Sie können ein Zurückbehaltungsrecht nur ausüben, soweit Ihre 
                 Gegenforderung auf demselben Vertragsverhältnis beruht.',
 
-    's5'    => 'Lieferung',
-    's5_t1' => 'Sofern nicht anders vereinbart, erfolgt die Lieferung der Ware 
+    's6'    => 'Lieferung',
+    's6_t1' => 'Sofern nicht anders vereinbart, erfolgt die Lieferung der Ware 
                 durch das Bereitstellen eines Links. Dieser kann von Ihnen betätigt 
                 werden und startet den Download auf das von Ihnen gewählte 
                 Speichermedium.',
-    's5_t2' => 'Es liegt im Verantwortungsbereich des Kunden, geeignete Software 
+    's6_t2' => 'Es liegt im Verantwortungsbereich des Kunden, geeignete Software 
                 zur Weiterverarbeitung der gelieferten Produkte zu erwerben.',
-    's5_t3' => 'Die Lieferung enthält die gewünschte Karte im Format .TIFF, sowie 
+    's6_t3' => 'Die Lieferung enthält die gewünschte Karte im Format .TIFF, sowie 
                 als .PDF (Portable Document Format) und .AI (Adobe Illustrator Format), 
                 sowie die nötigen Copyright-Hinweise für Ihre Karte, benutzte 
                 Schriften, eine Legende der Karte sowie eine Maßstabsleiste.',
+    's6_t4' => 'UNSERE KARTENDATEN SIND UNTER DER "Open Data Commons Open 
+                Database License" (ODbL) LIZENSIERT. ES LIEGT IM VERANTWORTUNGSBEREICH
+                DES KUNDEN, DAS COPYRIGHT "© OpenStreetMap contributors" AUF DER 
+                ENDANWENDUNG DER KARTE ANZUBRINGEN. Mehr Informationen gibt es unter:&nbsp;',
+    's6_t5' => 'http://www.openstreetmap.org/copyright/de',
 
-    's6'    => 'Widerrufsbelehrung',
-    's6_t1' => 'Nach Versand der Auftragsbestätigung durch uns besteht für den 
+    's7'    => 'Widerrufsbelehrung',
+    's7_t1' => 'Nach Versand der Auftragsbestätigung durch uns besteht für den 
                 Kunden kein Widerrufsrecht. Wir weisen darauf hin, dass es sich 
                 bei der Anfertigung der Kartenausschnitte um eine Anfertigung nach 
                 Kundenspezifikation handelt und die darüber hinaus auf Grund ihrer 
                 Beschaffenheit nicht für eine Rücksendung geeignet sind. Ein 
                 Widerrufsrecht besteht daher nicht.',
 
-    's7'    => 'Mängelansprüche',
-    's7_t1' => 'Die Ansprüche des Kunden bei Mängeln richten sich grundsätzlich 
+    's8'    => 'Mängelansprüche',
+    's8_t1' => 'Die Ansprüche des Kunden bei Mängeln richten sich grundsätzlich 
                 nach den gesetzlichen Vorschriften. Der Kunde hat die von uns 
                 erstellten digitalen Dateien nach dem Download zu prüfen und uns 
                 offensichtliche Mängel binnen 2 Wochen anzuzeigen. Auf nach 
-                dieser Zeit angezeigte offensichtliche Mängel kann sich der Kunde 
-                nicht berufen.',
+                dieser Zeit angezeigte offensichtliche Mängel sowie Mängel, die vom
+                Kunden verursacht wurden, kann sich der Kunde nicht berufen.',
 ];

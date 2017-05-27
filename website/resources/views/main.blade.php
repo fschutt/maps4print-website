@@ -57,7 +57,7 @@
                     <img src="http://media.istockphoto.com/photos/map-of-europe-picture-id506318566?s=2048x2048"
                          alt="OSM Karte", title="OSM Karte", class="hero-shadow">
                     <span id="pdf-logo">
-                        <img src="{{ URL::asset('img/adobe-pdf-vector-x3-2003.svg') }}"
+                        <img src="{{ URL::asset('img/adobe-pdf-icon.svg') }}"
                          alt="PDF Logo", title="PDF Logo">
                     </span>
                 </span>

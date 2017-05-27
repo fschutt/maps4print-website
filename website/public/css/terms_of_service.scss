@@ -1,0 +1,69 @@
+@import "vars";
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0px;
+}
+
+main>div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    max-width: $max-desktop-text-width;
+    padding: $offset-regular 0px;
+    margin: 0px;
+    padding-bottom: $offset-regular * 4;
+
+    @include wordwrap;
+
+    &>h1 {
+        margin: $offset-regular 0px;
+    }
+
+    &>section {
+
+        margin-bottom: $offset-regular;
+        display: flex;
+        flex-direction: column;
+        max-width: $break-lg;
+        width: 100%;
+
+        &>h2 {
+            margin-bottom: $offset-regular / 4;
+        }
+
+        &>section {
+            margin: $offset-regular 0px;
+            padding-left: $offset-regular;
+
+            &>ul {
+                list-style-type: none;
+
+                strong { font-size: 1em; }
+            }
+
+        }
+
+        span {
+            display: flex;
+            flex-direction: row;
+        }
+
+        &>p {
+            padding: 5px 0px;
+            &>a {
+                font-size: 1em;
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: $break-lg) {
+    main>div {
+        padding: ($offset-regular / 2) ;
+        padding-bottom: $offset-regular * 2;
+    }
+}

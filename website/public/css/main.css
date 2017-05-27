@@ -20,6 +20,9 @@ html {
   width: 100%; }
 
 body {
+  overflow-x: hidden;
+  overflow-y: auto;
+  pointer-events: auto;
   height: 100%;
   width: 100%;
   display: flex;
@@ -40,8 +43,25 @@ main {
   overflow-y: hidden; }
 
 a {
-  cursor: pointer; }
+  cursor: pointer;
+  color: #0d47a1; }
 
+a[href^="tel"]:link,
+a[href^="tel"]:visited,
+a[href^="tel"]:hover {
+  cursor: default;
+  text-decoration: none;
+  color: #000; }
+
+img {
+  width: 100%; }
+
+@media only screen and (max-width: 837px) {
+  a[href^="tel"]:link,
+  a[href^="tel"]:visited,
+  a[href^="tel"]:hover {
+    text-decoration: underline;
+    color: #0d47a1; } }
 textarea:focus, input:focus, textarea, input {
   outline: none;
   -webkit-box-shadow: none;
@@ -49,36 +69,56 @@ textarea:focus, input:focus, textarea, input {
 
 header {
   display: flex;
-  height: 94px;
+  flex-direction: row;
   justify-content: space-between;
+  height: 94px;
   flex-wrap: nowrap;
-  max-width: 1080px; }
-  header > a {
+  max-width: 1080px;
+  position: relative; }
+  header > div {
     display: flex;
-    flex-direction: row; }
-  header nav {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    list-style-type: none;
-    justify-content: flex-end;
-    align-items: center;
-    min-height: 54px;
-    line-height: 54px;
-    overflow: visible; }
-    header nav > a {
-      color: #ffffff;
-      text-decoration: none;
-      margin-left: 10px;
-      padding: 2.5px 10px;
-      white-space: nowrap; }
-      header nav > a:hover, header nav > a.active {
-        background-color: #ffffff;
-        color: #0d47a1; }
+    flex-direction: column;
+    height: 100%;
+    justify-content: center; }
+    header > div > a {
+      display: flex;
+      flex-direction: row; }
+      header > div > a > span {
+        width: 100%;
+        height: 100%;
+        max-width: 400px; }
+        header > div > a > span > img {
+          height: 32px;
+          width: auto;
+          padding: 0px;
+          margin: 0px;
+          align-self: flex-start; }
+    header > div > nav {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      list-style-type: none;
+      justify-content: flex-end;
+      align-items: center;
+      min-height: 54px;
+      line-height: 54px;
+      overflow: visible; }
+      header > div > nav > a {
+        display: flex;
+        align-items: center;
+        padding: 2.5px 5px;
+        color: #ffffff;
+        text-decoration: none;
+        margin-left: 10px;
+        white-space: nowrap; }
+        header > div > nav > a > i {
+          padding: 2.5px 0px; }
+        header > div > nav > a:hover, header > div > nav > a.active {
+          background-color: #ffffff;
+          color: #0d47a1; }
+      header > div > nav#mobile_menu {
+        display: none; }
 
-@media only screen and (max-width: 837px) {
-  header nav {
-    display: none; } }
 h1, h2, h3, h4, h5, h6 {
   font-family: "Patua One", cursive;
   font-weight: 100;
@@ -100,9 +140,64 @@ h4 {
 h5 {
   font-size: 1.2em; }
 
-p, a, strong, label, input {
+@media only screen and (max-width: 837px) {
+  p, a, strong, label, input, li, address {
+    font-size: 0.8em; }
+
+  header {
+    padding-top: 10px;
+    height: 54px; }
+    header div nav#desktop_menu {
+      display: none; }
+    header div nav#mobile_menu {
+      pointer-events: auto !important;
+      position: relative;
+      display: flex;
+      height: auto;
+      padding: 0px;
+      margin: 0px; }
+      header div nav#mobile_menu > a {
+        z-index: 1000; }
+      header div nav#mobile_menu #mobile_flyout {
+        position: fixed;
+        top: 0;
+        left: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 999;
+        width: 100%;
+        height: 100%;
+        display: none;
+        flex-direction: column;
+        padding-top: 54px; }
+
+  #footer-content > section {
+    padding: 0px; }
+
+  h1 {
+    font-size: 2.5em; }
+
+  h2 {
+    font-size: 1.875em; }
+
+  h3 {
+    font-size: 1.5em; }
+
+  h4 {
+    font-size: 1.2em; }
+
+  h5 {
+    font-size: 1em; }
+
+  span {
+    margin-left: 0px; }
+    span > img {
+      max-width: 100%; } }
+p, a, strong, label, input, li, address {
+  font-style: normal;
+  font-size: 1em;
+  -webkit-font-smoothing: antialiased;
   font-family: "Roboto", sans-serif;
-  text-shadow: 0 0 0 black;
+  text-shadow: none;
   padding: 0px;
   line-height: 32px;
   font-size: 1.2em; }
@@ -112,6 +207,8 @@ p, a, strong, label, input {
   flex-shrink: 0; }
 
 .input-field {
+  width: 100%;
+  display: flex;
   background-color: #ffffff;
   border: 1px solid #ffffff;
   padding-left: 20px;
@@ -125,20 +222,13 @@ p, a, strong, label, input {
 
 input::placeholder {
   color: #555555;
-  font-size: 1em; }
+  font-size: 1em;
+  text-overflow: ellipsis; }
 
 input:focus::placeholder {
-  color: #ffffff; }
+  color: #ffffff;
+  text-overflow: ellipsis; }
 
-/*
-::-webkit-input-placeholder, 
-::-moz-placeholder, 
-:-ms-input-placeholder,
-:-moz-placeholder,
-::placeholder {
-  color: red;
-  // font-size: 16px !important;
-}*/
 .round-corners-all {
   -webkit-border-radius: 5px;
   -moz-border-radius: 5px;
@@ -187,15 +277,16 @@ input:focus::placeholder {
   font-size: 1em;
   margin-left: 10px;
   background-color: #ffffff;
-  border: 1px solid #64b5f6;
-  color: #64b5f6; }
+  border: 1px solid #0d47a1;
+  color: #0d47a1; }
   .search:hover {
-    border: 1px solid #0d47a1;
-    color: #0d47a1; }
+    background-color: #1565c0;
+    border: 1px solid #1565c0;
+    color: #ffffff; }
   .search:active {
     background-color: #0d47a1;
-    color: #ffffff;
-    border: 1px solid #0d47a1; }
+    border: 1px solid #0d47a1;
+    color: #ffffff; }
   .search.on-dark-bg {
     border: 1px solid transparent;
     color: #0d47a1; }
@@ -253,7 +344,7 @@ footer {
     justify-content: center;
     padding: 40px 0px; }
     footer #footer-content > section {
-      padding: 0px 20px;
+      padding: 0px;
       display: flex;
       flex-direction: column; }
       footer #footer-content > section a {
@@ -265,13 +356,5 @@ footer {
         footer #footer-content > section a:hover {
           background-color: #ffffff;
           color: #0d47a1; }
-
-@media only screen and (max-width: 837px) {
-  header {
-    height: 64px; }
-    header img {
-      height: 32px;
-      width: 200px;
-      align-self: center; } }
 
 /*# sourceMappingURL=main.css.map */

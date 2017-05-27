@@ -10,7 +10,7 @@ return [
     'scale' => 'Masstab',
     'enter_scale' => 'Masstab eingeben',
     'add_map' => 'Karte hinzufügen',
-    'choose_map' => '1.&nbsp;Kartenausschnitt wählen',
-    'select_style' => '2.&nbsp;Stil wählen',
-    'order_map' => '3.&nbsp;Bestellen'
+    'choose_map' => '1. Kartenausschnitt wählen',
+    'select_style' => '2. Stil wählen',
+    'order_map' => '3. Bestelldetails'
 ];

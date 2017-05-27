@@ -1,0 +1,117 @@
+@import "vars";
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0px;
+}
+
+main>div {
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    max-width: $max-desktop-text-width;
+    padding: $offset-regular 0px;
+    margin: 0px;
+    padding-bottom: $offset-regular * 4;
+
+    @include wordwrap;
+
+    &>h1 {
+        margin: $offset-regular 0px;
+    }
+
+    &>h3 {
+        margin-bottom: $offset-regular;
+    }
+
+    &>section {
+
+        display: flex;
+        flex-direction: column;
+        color: $white;
+        background-color: $dark-grey;
+        width: 100%;
+
+        &>span {
+
+            display: flex;
+            flex-direction: row;
+            justify-content: stretch;
+
+            &>h4 {
+                margin-left: $offset-regular;
+                margin-top: $offset-regular;
+                margin-bottom: $offset-regular / 4;
+            }
+
+            &>section {
+
+                display: flex;
+                flex-direction: column;
+                padding: $offset-regular;
+                width: 100%;
+
+                &>ul {
+                    list-style-type: none;
+                }
+
+                span {
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: space-between;
+                }
+
+                &.download-links {
+                    
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: flex-end;
+
+                    &>span {
+                        display: flex;
+                        flex-direction: column;
+
+                        &>a {
+                            margin: 0px;
+                            width: 100%;
+                            max-width: 160px + ($offset-regular * 2);
+                            padding: ($offset-regular / 4) ($offset-regular / 2);
+                            margin-bottom: $offset-regular / 2;
+                            text-decoration: none;
+                        }
+                    }
+                }
+            }
+
+            &.style-image {
+                padding: 0px;
+            }
+
+            &>div {
+                max-width: 300px;
+                &>img {
+                    width: 100%;
+                }
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: $break-lg) {
+    main>div {
+        padding: ($offset-regular / 2) ;
+        padding-bottom: $offset-regular * 2;
+
+        &>section {
+            flex-direction: column;
+
+            &.download-links {
+                flex-direction: row;
+            }
+        }
+    }
+}

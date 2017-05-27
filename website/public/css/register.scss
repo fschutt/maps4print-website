@@ -29,6 +29,7 @@ main>div {
 
         h1 {
             margin-bottom: $offset-regular;
+            line-height: $heading-very-small-text-size;
         }
 
         div {
@@ -62,19 +63,28 @@ main>div {
                 }
             }
 
-            #forgot-password {
-                align-self: flex-end;
-                font-size: 1em;
-                color: $dark-blue;
+            &>span {
+                display: flex;
+                flex-direction: row;
+                justify-content: flex-end;
+                width: 100%;
+
+                &>a#forgot-password {
+                    padding: 0px;
+                    margin-right: auto;
+                }
+
+                &>button#submit {
+                    text-transform: uppercase;
+                    margin: 0px;
+                    height: 3em;
+                    width: auto;
+                    font-size: 1em;
+                    padding: 0px $offset-regular;
+                }
             }
 
-            #submit {
-                text-transform: uppercase;
-                margin: 0px;
-                height: 3em;
-                width: 100%;
-                max-width: 150px;
-            }
+
         }
     }
 }
@@ -89,13 +99,17 @@ main>div {
                     max-width: none;
                 }
 
-                #forgot-password {
-                    margin-bottom: $offset-regular;
-                    line-height: 1.2em;
-                }
+                &>span {
+                    flex-direction: column;
 
-                #submit {
-                    max-width: none;
+                    &>a#forgot-password {
+                        margin-bottom: $offset-regular;
+                        line-height: 1.2em;
+                    }
+
+                    &>button#submit {
+                        max-width: none;
+                    }
                 }
             }
         }

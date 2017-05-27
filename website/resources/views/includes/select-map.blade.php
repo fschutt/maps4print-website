@@ -7,7 +7,7 @@
     <div id="m4p-search" class="shadow" ng-controller="Search" >
         <form ng-submit="OSMSearchFun()" id="m4p-search-box-form">
             <input type="text" placeholder="@lang('editor.search_city')" id="m4p-search-text" 
-                   ng-model="OSMSearch" autofocus="autofocus" value="" 
+                   ng-model="OSMSearch" value="" 
                    aria-label="Stadt suchen" autocomplete="off"/>
             <div id="m4p-search-button" ng-click="OSMSearchFun()" value="" class="noselect">
                 <i class="material-icons">search</i>

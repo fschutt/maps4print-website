@@ -5,7 +5,8 @@
 <link rel="stylesheet" href="{{ URL::asset('css/register.css')}}">
 
 <div>
-<form class="form-horizontal" role="form" method="POST" action="{{ route('register') }}">
+<form role="form" method="POST" action="{{ route('register') }}">
+
     {{ csrf_field() }}
 
     <h1>@lang('login.register')</h1>
@@ -46,10 +47,12 @@
     </span>
     @endif
 
-
-    <div>
-        <button id="submit" class="search round-corners-all" type="submit" class="btn btn-primary">@lang('login.register')</button>
+    <div>  
+        <span>
+            <button id="submit" class="search round-corners-all" type="submit">@lang('login.register')</button>
+        </span>
     </div>
+
 </form>
 </div>
 

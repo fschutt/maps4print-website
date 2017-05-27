@@ -1,27 +1,98 @@
 <header>
 
-    <a href="{{ url('/') }}">
-        <img src="{{ URL::asset('img/logo-white.svg') }}" 
-         rel="stylesheet" id="brand-logo" title="Maps4Print Logo"> 
-    </a>
+    <div>
+        <a href="{{ url('/') }}">
+            <span>
+                <img src="{{ URL::asset('img/logo-white.svg') }}" 
+                     rel="stylesheet" id="brand-logo" title="Maps4Print Logo"> 
+             </span>
+        </a>
+    </div>
 
-    <nav>
-        @if(Request::path() !== '/')
-            <a href="{{ url('/') }}">Startseite</a>
-        @endif
+    <div>
+        <nav id="desktop_menu">
 
-        <a href="{{ url('/editor') }}" {{ (Request::is('editor') ? 'class=active' : '') }}>Karteneditor</a>
-        <a href="{{ url('/services') }}" {{ (Request::is('services') ? 'class=active' : '') }}>Services</a>
+            @if(Request::path() !== '/')
+                <a href="{{ url('/') }}">@lang('login.homepage')</a>
+            @endif
 
-        @if (Auth::check())
-            <a href="{{ url('/account') }}" {{ (Request::is('account') ? 'class=active' : '') }}>Mein Account</a>
-            <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Logout</a>
-            <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
-                {{ csrf_field() }}
-            </form>
-        @else
-            <a href="{{ url('/login') }}" {{ (Request::is('login') ? 'class=active' : '') }}>Anmelden</a>
-            <a href="{{ url('/register') }}" {{ (Request::is('register') ? 'class=active' : '') }}>Registrieren</a>
-        @endif
-    </nav>
+            <a href="{{ url('/editor') }}" {{ (Request::is('editor') ? 'class=active' : '') }}>@lang('login.editor')</a>
+            <a href="{{ url('/services') }}" {{ (Request::is('services') ? 'class=active' : '') }}>@lang('login.services')</a>
+            <a href="{{ url('/downloads') }}" {{ (Request::is('downloads') ? 'class=active' : '') }}>@lang('login.downloads')</a>
+
+            @if (Auth::check())
+                <a href="{{ url('/account') }}" {{ (Request::is('account') ? 'class=active' : '') }}>@lang('login.my_account')</a>
+                <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">@lang('login.logout')</a>
+                <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                    {{ csrf_field() }}
+                </form>
+            @else
+                <a href="{{ url('/login') }}" {{ (Request::is('login') ? 'class=active' : '') }}>@lang('login.login')</a>
+                <a href="{{ url('/register') }}" {{ (Request::is('register') ? 'class=active' : '') }}>@lang('login.register')</a>
+            @endif
+
+        </nav>
+
+        <nav id="mobile_menu">
+            <a href="javascript:void(0)" onclick="toggle_desktop_menu()" {{ (Request::is('register') ? 'class=active' : '') }}>
+                <i class="material-icons">menu</i>
+            </a>
+            <div id="mobile_flyout">
+                @if(Request::path() !== '/')
+                    <a href="{{ url('/') }}">@lang('login.homepage')</a>
+                @endif
+
+                <a href="{{ url('/editor') }}" {{ (Request::is('editor') ? 'class=active' : '') }}>@lang('login.editor')</a>
+                <a href="{{ url('/services') }}" {{ (Request::is('services') ? 'class=active' : '') }}>@lang('login.services')</a>
+                <a href="{{ url('/downloads') }}" {{ (Request::is('downloads') ? 'class=active' : '') }}>@lang('login.downloads')</a>
+
+                @if (Auth::check())
+                    <a href="{{ url('/account') }}" {{ (Request::is('account') ? 'class=active' : '') }}>@lang('login.my_account')</a>
+                    <a href="javascript:void(0)" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">@lang('login.logout')</a>
+                    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                        {{ csrf_field() }}
+                    </form>
+                @else
+                    <a href="{{ url('/login') }}" {{ (Request::is('login') ? 'class=active' : '') }}>@lang('login.login')</a>
+                    <a href="{{ url('/register') }}" {{ (Request::is('register') ? 'class=active' : '') }}>@lang('login.register')</a>
+                @endif
+            </div>
+
+            <script type="text/javascript">
+                window.addEventListener('resize', normalize_resize);
+
+                function normalize_resize() {
+                    if (window.innerWidth > 837) {
+                        var menu = document.getElementById("mobile_flyout");
+                        var body = document.getElementsByTagName("body")[0];
+                        menu.style.display = 'none';
+                        body.style.overflowY = 'auto';
+                    }
+                }
+
+                /// Toggle menu on mobile
+                function toggle_desktop_menu() {
+
+                    var menu = document.getElementById("mobile_flyout");
+                    var body = document.getElementsByTagName("body")[0];
+
+                    if(menu.style.display == 'flex') {
+                       menu.style.display = 'none';
+                    } else {
+                       menu.style.display = 'flex';
+                    }
+
+                    /* disable click-through if popover is active */
+                    if(body.style.pointerEvents == 'auto') {
+                        body.style.pointerEvents = 'none';
+                        body.style.overflowY = 'hidden';
+                    } else {
+                        body.style.pointerEvents = 'auto';
+                        body.style.overflowY = 'auto';
+                    }
+                }
+            </script>
+        </nav>
+    </div>
+
 </header>
