@@ -15,6 +15,11 @@
         </form>
 
         <div id="m4p-editor-search-results" ng-if="OSMSearchResults">
+            <div class="load-bar">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
             <ul>
                 <li ng-repeat="searchResult in OSMSearchResults" 
                     ng-bind="searchResult.display_name" 
