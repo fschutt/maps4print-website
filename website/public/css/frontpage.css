@@ -99,10 +99,7 @@ main {
       .fp-section > div > div > section {
         margin-bottom: 20px; }
     .fp-section > div > span {
-      flex-shrink: 1;
-      max-width: 100%; }
-      .fp-section > div > span > img {
-        width: 100%; }
+      flex-shrink: 0; }
 
 .dark {
   color: #fff;
@@ -138,8 +135,14 @@ footer #fp-footer {
     margin-bottom: 40px; }
 
 @media only screen and (min-width: 1080px) {
-  #hero-map {
+  .fp-section > div > span {
     max-width: 500px; }
+    .fp-section > div > span > img {
+      width: 100%; }
+
+  #hero-map {
+    max-width: 500px;
+    flex-shrink: 0; }
     #hero-map #pdf-logo {
       left: -50px;
       bottom: -20px; } }
@@ -148,11 +151,11 @@ footer #fp-footer {
     max-width: none; }
 
   #hero-map {
-    min-width: 0px;
-    width: 100%; }
+    max-width: 500px;
+    flex-shrink: 0; }
     #hero-map #pdf-logo {
-      left: 20px;
-      bottom: -30px; } }
+      left: -50px;
+      bottom: -20px; } }
 @media only screen and (max-width: 837px) {
   .margin-right {
     margin-right: 0px; }
@@ -175,6 +178,15 @@ footer #fp-footer {
     #main-hero #main-hero-wrapper #main-hero-content {
       margin: 0px;
       flex-direction: column; }
+
+  #hero-map {
+    flex-shrink: 0;
+    min-width: 0px;
+    max-width: none;
+    width: 100%; }
+    #hero-map #pdf-logo {
+      left: 20px;
+      bottom: -30px; }
 
   .fp-section {
     padding: 20px 10px; }

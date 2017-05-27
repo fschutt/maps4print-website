@@ -54,6 +54,7 @@ a[href^="tel"]:hover {
   color: #000; }
 
 img {
+  flex-shrink: 0;
   width: 100%; }
 
 @media only screen and (max-width: 837px) {

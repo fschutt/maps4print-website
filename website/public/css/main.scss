@@ -57,6 +57,7 @@ a[href^="tel"]:hover {
 }
 
 img {
+    flex-shrink: 0;
     width: 100%;
 }
 
