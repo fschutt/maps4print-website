@@ -380,24 +380,23 @@ footer {
   width: 100%;
   height: 3px;
   background-color: #fdba2c; }
-
-.bar {
-  content: "";
-  display: inline;
-  position: absolute;
-  width: 0;
-  height: 100%;
-  left: 50%;
-  text-align: center; }
-  .bar:nth-child(1) {
-    background-color: #da4733;
-    animation: loading 1s linear infinite; }
-  .bar:nth-child(2) {
-    background-color: #3b78e7;
-    animation: loading 1s linear 0.3s infinite; }
-  .bar:nth-child(3) {
-    background-color: #fdba2c;
-    animation: loading 1s linear 0.6s infinite; }
+  .load-bar .bar {
+    content: "";
+    display: inline;
+    position: absolute;
+    width: 0;
+    height: 100%;
+    left: 50%;
+    text-align: center; }
+    .load-bar .bar:nth-child(1) {
+      background-color: #da4733;
+      animation: loading 1s linear infinite; }
+    .load-bar .bar:nth-child(2) {
+      background-color: #3b78e7;
+      animation: loading 1s linear 0.3s infinite; }
+    .load-bar .bar:nth-child(3) {
+      background-color: #fdba2c;
+      animation: loading 1s linear 0.6s infinite; }
 
 @keyframes loading {
   from {

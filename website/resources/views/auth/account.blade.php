@@ -44,12 +44,12 @@
 
                 <span class="order-process-tracking">
                     <div class="progress-bar">
-                        <span class="tracking" id="order-1" style="width: 70%;">
-                            <p id="order-1-text">Progress: 70%</p>
+                        <span class="tracking" id="order-1" style="width: 0%;">
+                            <p id="order-1-text">0%</p>
                         </span>
                     </div>
                     <div class="progress-bar tracking-fill round-corners-all">
-                        <span class="bar round-corners-all" id="order-1-fill" style="width: 70%;">
+                        <span class="bar round-corners-all" id="order-1-fill" style="width: 0%;">
                             <p>&bull;</p>
                         </span>
                     </div>
@@ -66,7 +66,7 @@
 
 <script type="text/javascript">
 
-    var current_percentage = 40;
+    var current_percentage = 20;
 
     window.onload = function() {
         var tracking = document.getElementById('order-1');
@@ -76,9 +76,9 @@
         var text = (Math.floor(current_percentage) + '%');
         var num = (current_percentage + '%');
 
-        tracking.style.width = tracking_bar.style.width = num;
         tracking_text.innerHTML = text;
-        tracking_bar.className += " loaded";
+        tracking.style.width = num;
+        tracking_bar.style.width = num;
     }
 
     // todo: get percentage xmlhttp
