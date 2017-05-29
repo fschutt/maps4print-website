@@ -1,23 +1,17 @@
 <!--Background map-->
 <div id="mapid" class="noselect">
-
     <!--Search box-->
     <div id="m4p-search" class="shadow">
         <form id="m4p-search-box-form">
             <input type="text" placeholder="@lang('editor.search_city')" id="m4p-search-text"  
-                   value="" aria-label="Stadt suchen" autocomplete="off"/>
-            <div id="m4p-search-button" value="" class="noselect">
+                   value="" size="0" aria-label="Stadt suchen" autocomplete="off"/>
+            <div id="m4p-search-button" value="" type="submit" class="noselect">
                 <i class="material-icons">search</i>
             </div>
         </form>
 
-        <div>
-            <div class="load-bar" id="m4p-editor-search-load-bar">
-                <div class="bar"></div>
-                <div class="bar"></div>
-                <div class="bar"></div>
-            </div>
-            <ul id="m4p-editor-search-results"></ul>
+        <div id="m4p-search-results-wrapper">
+            <ul id="m4p-search-results"></ul>
         </div>
     </div>
 
@@ -71,5 +65,6 @@
     }).addTo(map);
 </script>
 
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA1E7snYF4pXFFqU3sRYQUE3i8TDciv0YI&libraries=places"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA1E7snYF4pXFFqU3sRYQUE3i8TDciv0YI&libraries=places&language=@lang('messages.app_lang')"></script>
 <script type="text/javascript" src="{{ URL::asset('js/custom/search_google_maps.js')}}"></script>
+<script type="text/javascript" src="{{ URL::asset('js/cssrefresh.js')}}"></script>

@@ -28,7 +28,9 @@
             min-height: 300px;
 
             #m4p-search {
-                width: auto;
+                flex-shrink: 0;
+                overflow-x: hidden;
+                max-width: 300px;
                 z-index: 401; /*leaflet needs this*/
                 position: absolute;
                 background-color: $white;
@@ -45,10 +47,12 @@
                 flex-direction: column;
 
                 #m4p-search-box-form {
+                    z-index: 402;
                     display: flex;
                     flex-direction: row;
                     flex-wrap: nowrap;
                     padding: 0px;
+                    flex-shrink: 0;
 
                     &::-webkit-input-placeholder { font-size: 18px; }
                     &::-moz-placeholder { font-size: 18px; } /* firefox 19+ */
@@ -57,45 +61,89 @@
 
                     #m4p-search-text {
                         display: flex;
-                        flex: 1;
+                        padding: ($offset-regular / 2) 0px;
+                        padding-left: $offset-regular;
+                        z-index: 403;
+                        display: flex;
                         font-size: 1.2em;
-                        padding-left: 1.2em;
+                        min-width: 0px;
                     }
 
                     #m4p-search-button{
+                        flex-shrink: 0;
+                        z-index: 403;
                         display: flex;
                         align-items: center;
+                        justify-content: center;
+                        text-align: center;
+                        padding: 0px $offset-regular;
                         cursor: pointer;
                         background-color: #ffffff;
-                        padding: 1em;
+
+                        &:hover {
+                            color: $middle-blue;
+                        }
+
+                        &:focus {
+                            color: $dark-blue;
+                        }
                     }
+                }
 
-                    #m4p-editor-search-results {
-                        ul {
-                            list-style-type: none;
-                            padding: 0px;
-                            margin: 0px;
+                #m4p-search-results-wrapper {
+                    z-index: 404;
+                    display: flex;
 
-                            li {
-                                padding-left: 1.2em;
-                                padding-right: 1.2em;
-                                height: 3.7em;
-                                line-height: 3.7em;
-                                overflow: hidden;
-                                cursor: pointer;
+                    #m4p-search-results {
+                        display: flex;
+                        flex-direction: column;
+                        list-style-type: none;
+                        padding: 0px;
+                        margin: 0px;
+                        z-index: 405;
+                        width: 100%;
 
-                                &:hover{
-                                    background-color: #efefef;
+                        li {
+                            display: flex;
+                            z-index: 406;
+                            padding: 10px;
+                            padding-left: $offset-regular;
+                            overflow: hidden;
+                            cursor: pointer;
+                            max-width: 100%;
+                            flex-direction: column;
+
+                            &>p {
+                                line-height: 1em;
+                                padding: 0px;
+                                padding-top: 2px;
+                                margin: 0px;
+                                font-size: 0.8em;
+                                flex-wrap: nowrap;
+                                white-space: nowrap;
+                                text-overflow: ellipsis;
+                                max-width: 100%;
+
+                                &.main_text {
+                                    color: $dark-grey;
                                 }
 
-                                &:focus{
-                                    background-color: #eeeeee;
+                                &.secondary_text {
+                                    color: $light-grey;
+                                    font-size: 0.7em;
                                 }
+                            }
+
+
+                            &:hover{
+                                background-color: #efefef;
+                            }
+
+                            &:focus{
+                                background-color: #eeeeee;
                             }
                         }
                     }
-
-
                 }
             }
 
@@ -276,6 +324,7 @@
                 margin-bottom: $offset-regular;
 
                 #m4p-search {
+                    max-width: none;
                     top: 0.6em;
                     left: 0.6em;
                     min-width: 50px;
