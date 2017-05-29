@@ -1,31 +1,38 @@
 // Page setup
-var search_results = {};
 var autocomplete_results = {};
-var full_search = new google.maps.places.PlacesService(document.createElement('div'));
 var quick_search = new google.maps.places.AutocompleteService();
+var geocoder = new google.maps.Geocoder;
 var search_typing_timeout = null;
 var page_language = document.documentElement.lang;
 
 var search_results_id = "m4p-search-results";
+var search_result_class = "m4p-search-result";
 var search_form = document.getElementById("m4p-search-box-form");
 var search_box_div = document.getElementById("m4p-search-text");
 var search_results_div = document.getElementById("m4p-search-results");
 
-
 // listen for search box input
 search_box_div.addEventListener('keyup', function (e) {
+    e.preventDefault();
     clearTimeout(search_typing_timeout);
-    search_typing_timeout = setTimeout(google_maps_autocomplete_search, 500);
+    search_typing_timeout = setTimeout(google_maps_autocomplete_search, 750);
 });
 
 // listen for search button click
 search_form.addEventListener ('submit', function (e) {
-    google_maps_full_search();
+    e.preventDefault();
+    google_maps_autocomplete_search();
 });
 
 // listen for clicks on the map, close the search box
 search_box_div.addEventListener('focusout', function (e) {
+    e.preventDefault();
     clear_search_results();
+});
+
+search_box_div.addEventListener('focusin', function (e) {
+    e.preventDefault();
+    show_search_results();
 });
 
 /// Initial call for autocomplete search
@@ -39,22 +46,11 @@ function google_maps_autocomplete_search() {
     }
 }
 
-/// Initial call for autocomplete search
-function google_maps_full_search() {
-    let search_str = search_box_div.value;
-    if (search_str.length > 0) {
-        var full_search_request = { query: search_str, types: ['geocode'] };
-        full_search.textSearch(full_search_request, google_full_search_callback);
-    } else {
-        clear_search_results();
-    }
-}
-
-// Callback activated when search finished
-function google_full_search_callback(results, status) {
+// Callback for autocomplete search
+function google_autocomplete_search_callback(results, status) {
     if (status == google.maps.places.PlacesServiceStatus.OK) {
-        search_results = results;
-        update_full_search_results();
+        autocomplete_results = results;
+        update_autocomplete_search_results();
     } else {
         var error_string = "<li>";
 
@@ -69,51 +65,62 @@ function google_full_search_callback(results, status) {
     }
 }
 
-// Callback for autocomplete search
-function google_autocomplete_search_callback(results, status) {
-    console.log("google_autocomplete_search_callback called!");
-    if (status == google.maps.places.PlacesServiceStatus.OK) {
-        console.log("ok!");
-        autocomplete_results = results;
-        console.log(autocomplete_results);
-        update_autocomplete_search_results();
-    } else {
-        console.log(status);
-        search_results_div.innerHTML = "<li>No results</li>"; // todo
-    }
- }
-
-// Displays the search results to the user
-function update_full_search_results() {
-    if (search_results !== undefined && !is_object_empty(search_results)) {
-        search_results_div.innerHTML = JSON.stringify(search_results); // todo
-    }
-}
-
 // Displays the autocomplete results to the user
 function update_autocomplete_search_results() {
     if (autocomplete_results !== undefined && !is_object_empty(autocomplete_results)) {
-        var inner_string = "";
-
-        for (var j = 0; j < autocomplete_results.length; j++){
-            inner_string += "<li>";
-            inner_string += "<p class=\"main_text\">" + autocomplete_results[j].structured_formatting.main_text + "</p>";
-            inner_string += "<p class=\"secondary_text\">";
-                var secondary_text = autocomplete_results[j].structured_formatting.secondary_text;
-                if (secondary_text !== undefined) { inner_string += secondary_text; }
-            inner_string += "</p>";
-            inner_string += "</li>";
-        }
-
-        search_results_div.innerHTML = inner_string;
+        show_search_results();
     }
+}
+
+// shows the search results
+function show_search_results() {
+    var inner_string = "";
+
+    for (var j = 0; j < autocomplete_results.length; j++){
+        let res = autocomplete_results[j];
+        inner_string += "<li onclick='search_event_clicked(\"" + res.place_id + "\")'" + ">";
+        inner_string += "<p class='main_text'>" + 
+                            res.structured_formatting.main_text 
+                     + "</p>";
+        inner_string += "<p class='secondary_text'>";
+            var secondary_text = res.structured_formatting.secondary_text;
+            if (secondary_text !== undefined) { inner_string += secondary_text; }
+        inner_string += "</p>";
+        inner_string += "</li>";
+    }
+
+    search_results_div.innerHTML = inner_string;
+}
+
+// Called if a search event is clicked.
+// Looks up the position, zooms the map to the point
+function search_event_clicked(place_id) {
+    let position = geocode_place_id(place_id);
+    console.log(position);
+}
+
+// Converts a place id into a [lat, lon] pair. 
+// Returns an array with two elements or null on failure
+function geocode_place_id(place_id) {
+    geocoder.geocode({'placeId': place_id}, function(results, status) {
+        if (status === 'OK') {
+            if (results[0]) {
+                console.log("res0: " + JSON.stringify(results[0]));
+                return results[0].geometry;
+            } else {
+                console.log('invalid place id');
+            }
+        } else {
+            console.log("Geocode failed with status "+ status)
+        }
+        return null;
+    });
 }
 
 // Clears the search results
 function clear_search_results() {
-    search_results = {};
-    autocomplete_results = {};
-    search_results_div.innerHTML = "";
+    // autocomplete_results = {};
+    // search_results_div.innerHTML = "";
 }
 
 // Check if object is empty
