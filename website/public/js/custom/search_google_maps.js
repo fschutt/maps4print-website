@@ -3,19 +3,14 @@ var search_results = {};
 var autocomplete_results = {};
 var full_search = new google.maps.places.PlacesService(document.createElement('div'));
 var quick_search = new google.maps.places.AutocompleteService();
-
-// var page_language = document.documentElement.lang;
-
-var search_form_id = "m4p-search-box-form";
-var search_box_id = "m4p-search-text";
-var map_id = "mapid";
-var search_results_id = "m4p-search-results";
-var search_form = document.getElementById(search_form_id);
-var search_box_div = document.getElementById(search_box_id);
-var search_results_div = document.getElementById(search_results_id);
-var map = document.getElementById(map_id);
-
 var search_typing_timeout = null;
+var page_language = document.documentElement.lang;
+
+var search_results_id = "m4p-search-results";
+var search_form = document.getElementById("m4p-search-box-form");
+var search_box_div = document.getElementById("m4p-search-text");
+var search_results_div = document.getElementById("m4p-search-results");
+
 
 // listen for search box input
 search_box_div.addEventListener('keyup', function (e) {
@@ -61,7 +56,16 @@ function google_full_search_callback(results, status) {
         search_results = results;
         update_full_search_results();
     } else {
-        search_results_div.innerHTML = "<li>No results</li>"; // todo
+        var error_string = "<li>";
+
+        if (page_language == 'de') {
+            error_string += "Keine Ergebnisse";
+        } else {
+            error_string += "No results";
+        }
+        error_string += "</li>";
+
+        search_results_div.innerHTML = error_string;
     }
 }
 
@@ -74,6 +78,7 @@ function google_autocomplete_search_callback(results, status) {
         console.log(autocomplete_results);
         update_autocomplete_search_results();
     } else {
+        console.log(status);
         search_results_div.innerHTML = "<li>No results</li>"; // todo
     }
  }
@@ -109,7 +114,6 @@ function clear_search_results() {
     search_results = {};
     autocomplete_results = {};
     search_results_div.innerHTML = "";
-    search_results_div.style.display = 'none';
 }
 
 // Check if object is empty
