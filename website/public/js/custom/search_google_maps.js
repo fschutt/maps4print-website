@@ -7,9 +7,13 @@ var page_language = document.documentElement.lang;
 
 var search_results_id = "m4p-search-results";
 var search_result_class = "m4p-search-result";
+var map_div = document.getElementById("mapid");
+var search_form_wrapper = document.getElementById("m4p-search");
 var search_form = document.getElementById("m4p-search-box-form");
 var search_box_div = document.getElementById("m4p-search-text");
 var search_results_div = document.getElementById("m4p-search-results");
+
+var mouse_is_over_search_results = false;
 
 // listen for search box input
 search_box_div.addEventListener('keyup', function (e) {
@@ -19,15 +23,32 @@ search_box_div.addEventListener('keyup', function (e) {
 });
 
 // listen for search button click
-search_form.addEventListener ('submit', function (e) {
+search_form.addEventListener('submit', function (e) {
     e.preventDefault();
     google_maps_autocomplete_search();
 });
 
+search_form_wrapper.onmouseover = function () {
+    mouse_is_over_search_results = true;
+}
+
+search_form_wrapper.onmouseout = function () {
+    mouse_is_over_search_results = false;
+}
+
 // listen for clicks on the map, close the search box
 search_box_div.addEventListener('focusout', function (e) {
     e.preventDefault();
-    clear_search_results();
+    if (!mouse_is_over_search_results) {
+        clear_search_results();
+    }
+});
+
+map_div.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (!mouse_is_over_search_results) {
+        clear_search_results();
+    }
 });
 
 search_box_div.addEventListener('focusin', function (e) {
@@ -95,32 +116,35 @@ function show_search_results() {
 // Called if a search event is clicked.
 // Looks up the position, zooms the map to the point
 function search_event_clicked(place_id) {
-    let position = geocode_place_id(place_id);
-    console.log(position);
-}
-
-// Converts a place id into a [lat, lon] pair. 
-// Returns an array with two elements or null on failure
-function geocode_place_id(place_id) {
     geocoder.geocode({'placeId': place_id}, function(results, status) {
+        var place_details = null;
         if (status === 'OK') {
-            if (results[0]) {
-                console.log("res0: " + JSON.stringify(results[0]));
-                return results[0].geometry;
+            if (results[0] !== undefined) {
+                place_details = results[0];
             } else {
                 console.log('invalid place id');
             }
         } else {
-            console.log("Geocode failed with status "+ status)
+            console.log("Geocode failed with status "+ status);
         }
-        return null;
+
+        if (place_details !== null && place_details !== undefined) {
+            // js does not define the object until we do this
+            var cur_str = JSON.stringify(place_details.geometry.viewport); 
+            var cur_obj = JSON.parse(cur_str); 
+            map.fitBounds([
+                [cur_obj.south, cur_obj.east],
+                [cur_obj.north, cur_obj.west]
+            ]);
+        } else {
+            console.log("error: null place_ids");
+        }
     });
 }
 
-// Clears the search results
+// Clears the search results div
 function clear_search_results() {
-    // autocomplete_results = {};
-    // search_results_div.innerHTML = "";
+    search_results_div.innerHTML = "";
 }
 
 // Check if object is empty
