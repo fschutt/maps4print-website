@@ -16,7 +16,7 @@
     </div>
 
     <!--Set Marker-->
-    <div id="m4p-set-marker" class="shadow">
+    <div id="m4p-set-marker" onclick="set_marker()" class="shadow">
         <i class="large material-icons">&#xE567;</i>
         <strong>@lang('editor.set_marker')</strong>
     </div>
@@ -56,10 +56,9 @@
 </div>
 
 <script type="text/javascript">
-    var map = L.map('mapid').setView([51.505, -0.09], 13);
+    var map = L.map('mapid').setView([35.60371874069731, -3.8671875000000004], 2);
 
     map.zoomControl.setPosition('topright');
-    map.setView([51.505, -0.09], 13);
     L.tileLayer('https://api.mapbox.com/styles/v1/mapbox/streets-v10/tiles/256/{z}/{x}/{y}?access_token=pk.eyJ1IjoibWFwczRwcmludCIsImEiOiJjaXducWZ3eXAwMDFiMnlueWZqMmFxNmlxIn0.tmenyXW08CjqjupZ_vNOpQ', {
         attribution: '&copy; <a href="http://osm.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);

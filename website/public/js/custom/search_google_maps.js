@@ -1,3 +1,5 @@
+/* -------------------------------- SEACH BOX ----------------------------------*/
+
 // Page setup
 var autocomplete_results = {};
 var quick_search = new google.maps.places.AutocompleteService();
@@ -160,4 +162,15 @@ function is_object_empty(obj) {
 // helper function to only allow numbers
 function only_accept_number(e) {
     return ((e.charCode >= 48 && e.charCode <= 57) || e.charCode == 0);
+}
+
+/* -------------------------- SET AND REMOVE MARKER ---------------------------*/
+
+var last_marker = 0;
+var markers = [];
+
+function set_marker() {
+    let id = last_marker;
+    var marker = new L.marker(map.getCenter()).addTo(map);
+    markers.push(marker);
 }
