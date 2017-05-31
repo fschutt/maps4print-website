@@ -31,7 +31,7 @@
                 flex-shrink: 0;
                 overflow-x: hidden;
                 max-width: 300px;
-                z-index: 401; /*leaflet needs this*/
+                z-index: 410; /*leaflet needs this*/
                 position: absolute;
                 background-color: $white;
                 top: 0.6em;
@@ -47,7 +47,7 @@
                 flex-direction: column;
 
                 #m4p-search-box-form {
-                    z-index: 402;
+                    z-index: 411;
                     display: flex;
                     flex-direction: row;
                     flex-wrap: nowrap;
@@ -71,7 +71,7 @@
 
                     #m4p-search-button{
                         flex-shrink: 0;
-                        z-index: 403;
+                        z-index: 412;
                         display: flex;
                         align-items: center;
                         justify-content: center;
@@ -148,7 +148,7 @@
             }
 
             #m4p-set-marker {
-                z-index: 401; /*leaflet needs this*/
+                z-index: 403; /*leaflet needs this*/
                 background-color: #fff;
                 color: #333;
                 padding: 0.6em;
@@ -179,6 +179,30 @@
                 }
 
             }
+
+            .m4p-map-attribution {
+                background-color: $dark-grey;
+                -webkit-border-top-left-radius: 5px;
+                -moz-border-radius-topleft: 5px;
+                border-top-left-radius: 5px;
+                -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=80)";
+                filter: alpha(opacity=80);
+                -moz-opacity: 0.8;
+                -khtml-opacity: 0.8;
+                opacity: 0.8;
+                padding: 1px 2px;
+                z-index: 402;
+                font-family: "Roboto";
+                font-weight: bold;
+                position: absolute;
+                bottom: 0px;
+                right: 0px;
+
+                &>a {
+                    color: white;
+                    line-height: 1em;
+                }
+            }
         }
 
         input {
@@ -202,77 +226,72 @@
             overflow-y: auto;
             max-width: 500px;
 
-            /// "Add map" button
-            #m4p-order-add-map{
-                background-color: rgb(0, 148, 21);
-                text-decoration: none;
-                border: 2px solid rgb(0, 138, 11);
-                border-radius: 2px;
-                color: #ffffff;
-                text-align: center;
-                font-size: 1.2em;
-                padding: 0.6em;
-                margin: 0.6em 0em;
-            }
-
-            ul {
+            #m4p-map-list-container {
+                display: flex;
+                flex-direction: column;
+                overflow-x: hidden;
+                overflow-y: auto;
+                flex: 1 0 auto;
+                -webkit-flex: 1 0 auto;
+                flex-grow: 1;
+                ul#m4p-map-list {
                 list-style-type: none;
                 padding: 0px;
 
                 li {
-                    display: flex;
-                    flex-direction: column;
-                    margin-top: 0.6em;
-                    border: 3px dashed #cfcfcf;
-                    padding: $offset-regular / 2;
-                    color: #333;
-                    font-size: 1em;
-                    line-height: 2.2em;
+                   display: flex;
+                   flex-direction: column;
+                   margin-top: 0.6em;
+                   border: 3px dashed #cfcfcf;
+                   padding: $offset-regular / 2;
+                   color: #333;
+                   font-size: 1em;
+                   line-height: 2.2em;
 
-                    .m4p-map-name{
-                        display: flex;
-                        flex-direction: row;
-                        margin-bottom: 0.6em;
+                   .m4p-map-name{
+                       display: flex;
+                       flex-direction: row;
+                       margin-bottom: 0.6em;
 
-                        input {
-                            min-width: 70px;
-                            margin-right: 0.6em;
-                            flex: 1;
-                            border: 1px solid transparent;
-                            font-family: "Patua One";
-                            font-size: 1.3em;
-                            border-bottom: 2px solid #CCC;
-                        }
-                    }
+                       input {
+                           min-width: 70px;
+                           margin-right: 0.6em;
+                           flex: 1;
+                           border: 1px solid transparent;
+                           font-family: "Patua One";
+                           font-size: 1.3em;
+                           border-bottom: 2px solid #CCC;
+                       }
+                   }
 
-                    .m4p-map-dimension {
-                        display: flex;
-                        flex-direction: row;
-                        margin-bottom: 0.6em;
+                   .m4p-map-dimension {
+                       display: flex;
+                       flex-direction: row;
+                       margin-bottom: 0.6em;
 
-                        input {
-                            min-width: 80px;
-                            margin-right: 0.6em;
-                            padding-left: $offset-regular / 2;
-                        }
-                    }
+                       input {
+                           min-width: 80px;
+                           margin-right: 0.6em;
+                           padding-left: $offset-regular / 2;
+                       }
+                   }
 
-                    .m4p-map-scale {
-                        display: flex;
-                        flex-direction: row;
-                        margin-left: 0.6em;
+                   .m4p-map-scale {
+                       display: flex;
+                       flex-direction: row;
+                       margin-left: 0.6em;
 
-                        input{
-                            margin-left: 0.6em;
-                            min-width: 100px;
-                            flex: 1;
-                            padding-left: $offset-regular / 2;
-                        }
-                    }
+                       input{
+                           margin-left: 0.6em;
+                           min-width: 100px;
+                           flex: 1;
+                           padding-left: $offset-regular / 2;
+                       }
+                   }
                 }
-            }
+                }
 
-            i {
+                i {
                 font-style: normal;
                 margin: 0px;
                 padding: 0.3em 0.6em ;
@@ -280,25 +299,90 @@
                 font-size: 1.2em;
 
                 &.m4p-locked  {
-                    color: #227bd3;
+                   color: #227bd3;
                 }
 
                 &.m4p-map-remove-map  {
-                    color: #ff6347;
+                   color: #ff6347;
 
-                    &:hover{
-                        background-color: #ff6347;
-                        color: #fff;
+                   &:hover{
+                       background-color: #ff6347;
+                       color: #fff;
+                   }
+                }
+
+                    a {
+                    text-decoration: none;
+                    }
+
+                    input:hover {
+                    border: 1px solid #cfcfcf;
+                    } 
+                }
+
+                /// "Add map" button
+                #m4p-order-add-map{
+
+                    -webkit-animation: pulseGlow 1.5s ease-in-out infinite alternate;
+                    -moz-animation: pulseGlow 1.5s ease-in-out infinite alternate;
+                    animation: pulseGlow 1.5s ease-in-out infinite alternate;
+
+                    width: 100%;
+                    max-width: 200px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    background-color: $light-green;
+                    text-decoration: none;
+                    // border: 2px solid $dark-green;
+                    border-radius: 2px;
+                    color: #ffffff;
+                    text-align: center;
+                    font-size: 1.2em;
+                    padding: 0.1em 0.3em;
+                    margin: 0 auto;
+                    margin-top: $offset-regular;
+
+                    &:hover {
+                        -webkit-animation: buttonGlow 1.5s forwards 1 alternate;
+                        -moz-animation: buttonGlow 1.5s forwards 1 alternate;
+                        animation: buttonGlow 1.5s forwards 1 alternate;
+                    }
+
+                    &:focus {
+                        -webkit-animation: buttonDown 0.1s forwards 1 alternate;
+                        -moz-animation: buttonDown 0.1s forwards 1 alternate;
+                        animation: buttonDown 0.1s forwards 1 alternate;
+                    }
+
+                    &>i {
+                        padding: 0px;
+                        margin: 0px;
                     }
                 }
             }
 
-            a {
-              text-decoration: none;
-            }
+            #m4p-order-next-step {
+                display: flex;
+                text-decoration: none;
+                color: $white;
+                background-color: $middle-blue;
+                padding: 0.5em;
+                text-align: center;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.2em;
 
-            input:hover {
-                border: 1px solid #cfcfcf;
+                &:hover {
+                    background-color: $dark-blue;
+                }
+
+                &.disabled {
+                    background-color: #ddd;
+                    color: #aaa;
+                    pointer-events: none;
+                }
             }
         }
 
@@ -308,6 +392,8 @@
 
 @media only screen and (max-width: $max-desktop-text-width) {
 
+    .leaflet-control-zoom { display: none; }
+
     #order-switch {
 
         .order-switch-page {
@@ -316,7 +402,7 @@
             width: 100%;
 
             #mapid {
-                min-height: 80vh;
+                min-height: 60vh;
                 width: 100%;
                 flex-shrink: 0;
                 flex: 0;
@@ -335,6 +421,11 @@
                         font-size: 1.2em;
                     }
                 }
+
+                #m4p-set-marker {
+                    padding: 2.5px 5px;
+                    font-size: 1em;
+                }
             }
 
             #m4p-sidebar {
@@ -343,8 +434,40 @@
                 width: 100%;
                 min-height: 200px;
                 flex: 1 0 auto;
+
+                #m4p-order-add-map {
+                    max-width: none;
+                }
             }
 
         }
     }
+}
+
+// glowing button effect
+@-webkit-keyframes pulseGlow {
+  from {    background-color: $light-green; 
+            -webkit-box-shadow: 0 0 9px $middle-green;
+            box-shadow: 0 0 9px $middle-green; }
+  to {      background-color: $middle-green; 
+            -webkit-box-shadow: 0 0 9px $light-green;
+            box-shadow: 0 0 9px $light-green; }
+}
+
+@-webkit-keyframes buttonGlow {
+  from {    background-color: $light-green; 
+            -webkit-box-shadow: 0 0 9px $middle-green;
+            box-shadow: 0 0 9px $middle-green; }
+  to {      background-color: #00a818; 
+            -webkit-box-shadow: 0 0 5px $light-green;
+            box-shadow: 0 0 5px $light-green; }
+}
+
+@-webkit-keyframes buttonDown {
+    from {  background-color: #00a818; 
+            -webkit-box-shadow: 0 0 5px $light-green;
+            box-shadow: 0 0 5px $light-green; }
+    to {    background-color: $dark-green; 
+            -webkit-box-shadow: 0 0 5px $light-green;
+            box-shadow: 0 0 5px $light-green; }
 }

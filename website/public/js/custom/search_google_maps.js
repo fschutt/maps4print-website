@@ -138,6 +138,7 @@ function search_event_clicked(place_id) {
                 [cur_obj.south, cur_obj.east],
                 [cur_obj.north, cur_obj.west]
             ]);
+            clear_search_results();
         } else {
             console.log("error: null place_ids");
         }
@@ -166,11 +167,104 @@ function only_accept_number(e) {
 
 /* -------------------------- SET AND REMOVE MARKER ---------------------------*/
 
-var last_marker = 0;
-var markers = [];
+var order_process_markers = [];
 
-function set_marker() {
-    let id = last_marker;
+function add_marker() {
     var marker = new L.marker(map.getCenter()).addTo(map);
-    markers.push(marker);
+    order_process_markers.push(marker);
 }
+
+// there is currently no way to set the ID of a marker
+
+/* ------------------------------ MAP HANDLING -------------------------------*/
+
+// div to hold maps
+var map_list_div = document.getElementById("m4p-map-list");
+
+/// Container to hold all maps
+var order_process_maps = [];
+
+/// Constants for scale calculation, units in meter
+var UTM_SCALE_FACTOR = 0.9996;
+var FALSE_EASTING = 500000.0;
+var FALSE_NORTHING = 10000000.0;
+var WGS_ELLIPSOID = { a: 6378137.0, b: 6356752.314 };
+
+/// Constructor to create a new map
+function Map(name, width_mm, height_mm, center_y, center_x, scale) {
+    var current_zoom_lv = map.getZoom();
+    var earth_circumference = get_circumference_at_lat(center_y);
+
+    var zoom_lv_px_target = current_zoom_lv + 1;
+    var one_meter_in_pixel = earth_circumference / Math.pow(2, (current_zoom_lv + 8));
+
+    var current_map_bounds = map.getBounds();
+    var current_pixel_bounds = map.getPixelBounds();
+
+    console.log(current_map_bounds);
+    console.log(current_pixel_bounds);
+
+    return { 
+      name: name,
+      width_mm: width_mm,
+      height_mm: height_mm,
+      scale: scale,
+      center_x: center_x,
+      center_y: center_y,
+    };
+}
+
+/// Get the horizontal circumference of the earth at a specifi latitude
+/// lat in degrees
+function get_circumference_at_lat(lat) {
+
+    // missing distance of the latitude to the nearest pole, in degrees
+    var lat_to_pole = null;
+
+    if (lat < 0.0) {
+        lat_to_pole = -90.0 - lat;
+    } else {
+        lat_to_pole = 90.0 - lat;
+    }
+
+    console.log("lat to pole: " + lat_to_pole);
+    lat = deg_to_rad(lat);
+    
+    var f1 = Math.pow((Math.pow(WGS_ELLIPSOID.a, 2) * Math.cos(lat)), 2);
+    var f2 = Math.pow((Math.pow(WGS_ELLIPSOID.b, 2) * Math.sin(lat)), 2);
+    var f3 = Math.pow((WGS_ELLIPSOID.a * Math.cos(lat)), 2);
+    var f4 = Math.pow((WGS_ELLIPSOID.b * Math.sin(lat)), 2);
+
+    // radius of center of earth to surface, on ellipsoid
+    var radius_earth_center =  Math.sqrt((f1 + f2) / (f3 + f4));
+
+    console.log("radius earth center: " + radius_earth_center);
+
+    var radius_lat_horizontal = Math.sin(deg_to_rad(lat_to_pole)) * radius_earth_center;
+
+    console.log("radius earth horizontal: " + radius_lat_horizontal);
+
+    var circumference_horizontal = 2.0 * Math.PI * radius_lat_horizontal;
+
+    return circumference_horizontal;
+}
+
+/// Converts degrees to radians
+function deg_to_rad(deg)
+{
+    return (deg * Math.PI  / 180.0);
+}
+
+
+/// Converts radians to degrees
+function rad_to_deg(rad)
+{
+  return (rad * 180.0 / Math.PI);
+}
+
+/// Adds a map to the map list as well as the map
+function add_map() {
+    var map_1_ordered = Map("", 210, 297, /*lat, y*/ map.getCenter().lat,  /*lng*/ map.getCenter().lng, 20000);
+    console.log(map_1_ordered);
+}
+

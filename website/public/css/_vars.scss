@@ -8,6 +8,9 @@ $light-blue: rgb(100, 181, 246);
 $darker-blue: #1c92f2;
 $middle-blue: rgb(21, 101, 192);
 $dark-blue: rgb(13, 71, 161);
+$light-green: #009415;
+$middle-green: #00610e;
+$dark-green: rgb(0, 138, 11);
 
 /// GRADIENTS
 @mixin primary-blue-gradient($offset) {

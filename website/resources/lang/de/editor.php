@@ -3,7 +3,7 @@
 return [
     'search_city' => 'Stadt suchen',
     'set_marker' => 'Marker setzen',
-    'maps' => 'Karten',
+    'my_maps' => 'Meine Karten',
     'enter_map_name' => 'Kartenname eingeben',
     'width' => 'Breite',
     'height' => 'Höhe',
@@ -12,5 +12,6 @@ return [
     'add_map' => 'Karte hinzufügen',
     'choose_map' => '1. Kartenausschnitt wählen',
     'select_style' => '2. Stil wählen',
-    'order_map' => '3. Bestelldetails'
+    'order_map' => '3. Bestelldetails',
+    'next_step' => 'Nächster Schritt',
 ];
