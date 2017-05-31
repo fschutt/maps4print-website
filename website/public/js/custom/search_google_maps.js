@@ -180,9 +180,12 @@ function add_marker() {
 
 // div to hold maps
 var map_list_div = document.getElementById("m4p-map-list");
+var next_step_button = document.getElementById("m4p-order-next-step");
+var error_div = document.getElementById("m4p-checkout-errors");
 
 /// Container to hold all maps
 var order_process_maps = [];
+var last_map_id = 0;
 
 /// Constants for scale calculation, units in meter
 var UTM_SCALE_FACTOR = 0.9996;
@@ -210,6 +213,7 @@ var Map = function(name, width_mm, height_mm, center_y, center_x, scale) {
     this.scale = scale;
     this.center_x = center_x;
     this.center_y = center_y;
+    this.is_locked = false;
 }
 
 Map.prototype.get_coordinates = function() {
@@ -268,10 +272,12 @@ function rad_to_deg(rad)
 /// Adds a map to the map list as well as the map
 function add_map() {
 
-    var map_1_ordered = new Map("", 210, 297, map.getCenter().lat, map.getCenter().lng, 20000);
-    var map_rect = L.rectangle(map_1_ordered.get_coordinates(), {color: "#1c92f2", weight: 1}).addTo(map);
+    var map_ordered = new Map("", 210, 297, map.getCenter().lat, map.getCenter().lng, 20000);
+    var map_rect = L.rectangle(map_ordered.get_coordinates(), {color: "#1c92f2", weight: 1}).addTo(map);
 
-    var map_id = order_process_maps.length;
+    var map_id = last_map_id;
+    last_map_id += 1;
+
     // create actual div element in map list
     var li = document.createElement("li");
         li.setAttribute("id", map_id);
@@ -279,7 +285,7 @@ function add_map() {
         // map name row
         var map_name_div = document.createElement("div");
             map_name_div.innerHTML += "<input type='text' placeholder='Kartenname eingeben' \
-                                        onkeyup='map_edit_name("+ map_id +")' \
+                                        onkeyup='map_edit_name(event, "+ map_id +")' \
                                         maxlength='50' />";
             map_name_div.innerHTML += "<i class=\"m4p-map-remove-map noselect\" \
                                        onclick='remove_map("+ map_id +")'>clear</i>";
@@ -289,11 +295,14 @@ function add_map() {
 
         // map dimension (width, height) row
         var map_name_dimension = document.createElement("div");
-            map_name_dimension.innerHTML += "<input type='tel' placeholder='Breite' value='' \
-                                              onkeyup='map_edit_width("+ map_id +")' />";
+            map_name_dimension.innerHTML += "<input type='tel' maxlenght='4' placeholder='Breite' value='" + 
+                                             map_ordered.width_mm +"' onkeyup='map_edit_width(event, " + 
+                                             map_id +")' />";
             map_name_dimension.innerHTML += "<p>mm&nbsp;x&nbsp;</p>";
-            map_name_dimension.innerHTML += "<input type='tel' placeholder='Höhe' value='' \
-                                             onkeyup='map_edit_height("+ map_id +")' />";
+            map_name_dimension.innerHTML += "<input type='tel' maxlenght='4' placeholder='Höhe' value='" + 
+                                            map_ordered.height_mm
+                                            + "' onkeyup='map_edit_height(event, " + 
+                                            map_id +")' />";
             map_name_dimension.innerHTML += "<p>mm</p>";
 
         li.appendChild(map_name_dimension)
@@ -302,8 +311,8 @@ function add_map() {
         // map scale row
         var map_scale_div = document.createElement("div");
             map_scale_div.innerHTML += "<p>Maßstab: 1 :&nbsp;</p>";
-            map_scale_div.innerHTML += "<input type='tel' placeholder='Maßstab eingeben' value='' \
-                                         onkeyup='map_edit_scale(event, "+ map_id +")' />";
+            map_scale_div.innerHTML += "<input type='tel' placeholder='Maßstab eingeben' value='"+ 
+                                        map_ordered.scale +"' onkeyup='map_edit_scale(event, "+ map_id +")' />";
             map_scale_div.innerHTML += "<i id='lock_" + map_id +"'class='noselect' \
                                         onclick='lock_map("+ map_id +")' >lock_open</i>";
             // map_scale_div.innerHTML += "<i class='m4p-locked noselect'>lock</i>";
@@ -314,34 +323,96 @@ function add_map() {
     map_list_div.appendChild(li);
 
     // store visual representation reference + order details in the map list
-    order_process_maps.push([map_1_ordered, map_rect]);
+    order_process_maps[map_id] = { data: map_ordered, leaflet: map_rect};
+    check_more_than_one_map();
 }
 
+/// Removes an element from the map
 function remove_map(map_id) {
-    console.log("remove map: " + map_id);
+    if (map_id > -1) {
+        map.removeLayer(order_process_maps[map_id].leaflet);
+        map_list_div.removeChild(document.getElementById(map_id));
+        order_process_maps[map_id].data = null;
+    }
+
+    check_more_than_one_map();
 }
 
 function lock_map(map_id) {
-    console.log("lock map: " + map_id);
+    order_process_maps[map_id].data.is_locked = true;
+    // todo: display unlock button
+}
+
+function unlock_map(map_id) {
+    order_process_maps[map_id].data.is_locked = false;
+    // todo: display lock button
 }
 
 function map_edit_height(event, map_id) {
-    console.log("edit height: " + map_id);
-    console.log(event.srcElement.value);
+    // todo check input = number
+    order_process_maps[map_id].data.height = event.srcElement.value;
 }
 
 function map_edit_width(event, map_id) {
-    console.log("edit width: " + map_id);
-    console.log(event.srcElement.value);
+    // todo check input = number
+    order_process_maps[map_id].data.width = event.srcElement.value;
 }
 
 function map_edit_name(event, map_id) {
-    console.log("edit name: " + map_id);
-    console.log(event.srcElement.value);
+    order_process_maps[map_id].data.name = event.srcElement.value;
 }
 
-
+/// Called when the scale of a map is edited
 function map_edit_scale(event, map_id) {
-    console.log("edit scale: " + map_id);
-    console.log(event.srcElement.value);
+    order_process_maps[map_id].data.scale = event.srcElement.value;
+}
+
+/// Checks if more than one map is present and if yes, unlocks the "proceed" button
+function check_more_than_one_map() {
+
+    var actual_map_count = 0;
+    for (i = 0; i < order_process_maps.length; i++) { 
+        if (order_process_maps[i].data !== null) {
+            actual_map_count += 1;
+        }
+    }
+    
+    if (actual_map_count > 0) {
+        next_step_button.className = next_step_button.className
+                                     .replace(new RegExp('(?:^|\\s)'+ 'disabled' + '(?:\\s|$)'), ' ');
+    } else {
+        next_step_button.className += ' disabled';
+    }
+}
+
+/// Serializes the chosen maps and markers, passing them on via GET to the next page
+function proceed_checkout() {
+    if (order_process_maps.length > 0) {
+        var checkout_get_json_string = "";
+        var map_array_has_error = false;
+
+        var cur_map_id = 0;
+        for (i = 0; i < order_process_maps.length; i++) { 
+            var cur_data = order_process_maps[i].data;
+            if (cur_data === null) { continue; }
+            cur_map_id += 1;
+
+            if (cur_data.name.length <= 0) {
+                // no name entered
+                error_div.innerHTML = ("<p>No name entered for map " + cur_map_id + 
+                                       "! Please enter a valid name for your map.</p>");
+                map_array_has_error = true;
+            } else {
+                checkout_get_json_string += JSON.stringify(cur_data);
+            }
+
+            // send via GET and redirect to next page
+            if (!map_array_has_error) {
+                // todo!!
+                console.log("all checks passed, redirecting now, JSON string: " + checkout_get_json_string);
+            }
+        }
+    } else {
+        error_div.innerHTML = ("<p>Please add at least one map.</p>"); // todo
+    }
 }

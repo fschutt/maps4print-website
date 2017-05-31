@@ -33,41 +33,15 @@
 <div id="m4p-sidebar">
     <h3 class="subheading">@lang('editor.my_maps')</h3>
     <div id="m4p-map-list-container">
-        <ul id="m4p-map-list">
-
-            <!--
-            <li>
-                <div class="m4p-map-name">
-                    <input type="text" placeholder="@lang('editor.enter_map_name')" maxlength="50"></input>
-                    <i class="clickable">&#xE3B4;</i>
-                    <i class="m4p-map-remove-map noselect clickable">&#xE5CD;</i>
-                </div>
-                <div class="m4p-map-dimension">
-                    <input type="tel" placeholder="@lang('editor.width')" value="" 
-                           onkeypress="only_accept_number(event)" /></input>
-                    <p>mm&nbsp;x&nbsp;</p>
-                    <input type="tel" placeholder="@lang('editor.height')" value="" 
-                           onkeypress="only_accept_number(event)" /></input>
-                    <p>mm</p>
-                </div>
-                <div class="m4p-map-scale">
-                    <p>@lang('editor.scale'): 1 : </p>
-                    <input type="tel" placeholder="@lang('editor.enter_scale')" 
-                         onkeypress="only_accept_number(event)"></input>
-                    <i class="clickable" class="noselect">lock_open</i>
-                    <i class="m4p-locked noselect clickable" value="" >lock</i>
-                </div>
-            </li>
-            -->
-
-        </ul>
+        <ul id="m4p-map-list"></ul>
             
         <a href="javascript:void(0)" id="m4p-order-add-map" class="round-corners-all noselect" onclick="add_map()">
             <i class="material-icons">add</i>@lang('editor.add_map')
         </a>
     </div>
+    <div id="m4p-checkout-errors"></div>
     <a href="javascript:void(0)" id="m4p-order-next-step" class="round-corners-all disabled noselect" 
-       onclick="proceed_order_select_style()">
+       onclick="proceed_checkout()">
         @lang('editor.next_step')
     </a>
 </div>
