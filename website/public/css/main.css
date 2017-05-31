@@ -63,6 +63,9 @@ img {
   a[href^="tel"]:hover {
     text-decoration: underline;
     color: #0d47a1; } }
+i {
+  cursor: pointer; }
+
 textarea:focus, input:focus, textarea, input {
   outline: none;
   -webkit-box-shadow: none;

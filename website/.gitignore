@@ -10,4 +10,5 @@ Homestead.yaml
 npm-debug.log
 .env
 /.sass-cache
+website/public/css/*.css.map
 *.css.map

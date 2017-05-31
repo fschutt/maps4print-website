@@ -70,6 +70,10 @@ img {
    }
 }
 
+i {
+    cursor: pointer;
+}
+
 textarea:focus, input:focus, textarea, input{
     outline: none;
     -webkit-box-shadow: none;

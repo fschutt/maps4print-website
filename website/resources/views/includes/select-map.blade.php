@@ -34,7 +34,7 @@
     <h3 class="subheading">@lang('editor.my_maps')</h3>
     <div id="m4p-map-list-container">
         <ul id="m4p-map-list">
-            <!-- Example map entry-->
+
             <!--
             <li>
                 <div class="m4p-map-name">
@@ -54,17 +54,19 @@
                     <p>@lang('editor.scale'): 1 : </p>
                     <input type="tel" placeholder="@lang('editor.enter_scale')" 
                          onkeypress="only_accept_number(event)"></input>
-                    <i class="clickable" class="noselect">&#xE898;</i>
-                    <i class="m4p-locked noselect clickable" value="" >&#xE897;</i>
+                    <i class="clickable" class="noselect">lock_open</i>
+                    <i class="m4p-locked noselect clickable" value="" >lock</i>
+                </div>
             </li>
             -->
+
         </ul>
             
-        <a href="#" id="m4p-order-add-map" class="round-corners-all noselect" onclick="add_map()">
+        <a href="javascript:void(0)" id="m4p-order-add-map" class="round-corners-all noselect" onclick="add_map()">
             <i class="material-icons">add</i>@lang('editor.add_map')
         </a>
     </div>
-    <a href="#" id="m4p-order-next-step" class="round-corners-all disabled noselect" 
+    <a href="javascript:void(0)" id="m4p-order-next-step" class="round-corners-all disabled noselect" 
        onclick="proceed_order_select_style()">
         @lang('editor.next_step')
     </a>

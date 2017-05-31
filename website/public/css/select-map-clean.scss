@@ -177,7 +177,6 @@
                 i {
                     font-size: 2em;
                 }
-
             }
 
             .m4p-map-attribution {
@@ -234,61 +233,62 @@
                 flex: 1 0 auto;
                 -webkit-flex: 1 0 auto;
                 flex-grow: 1;
+
                 ul#m4p-map-list {
-                list-style-type: none;
-                padding: 0px;
+                    list-style-type: none;
+                    padding: 0px;
 
-                li {
-                   display: flex;
-                   flex-direction: column;
-                   margin-top: 0.6em;
-                   border: 3px dashed #cfcfcf;
-                   padding: $offset-regular / 2;
-                   color: #333;
-                   font-size: 1em;
-                   line-height: 2.2em;
-
-                   .m4p-map-name{
+                    li {
                        display: flex;
-                       flex-direction: row;
-                       margin-bottom: 0.6em;
+                       flex-direction: column;
+                       margin-top: 0.6em;
+                       border: 3px dashed #cfcfcf;
+                       padding: $offset-regular / 2;
+                       color: #333;
+                       font-size: 1em;
+                       line-height: 2.2em;
 
-                       input {
-                           min-width: 70px;
-                           margin-right: 0.6em;
-                           flex: 1;
-                           border: 1px solid transparent;
-                           font-family: "Patua One";
-                           font-size: 1.3em;
-                           border-bottom: 2px solid #CCC;
+                       .m4p-map-name{
+                           display: flex;
+                           flex-direction: row;
+                           margin-bottom: 0.6em;
+
+                           input {
+                               min-width: 70px;
+                               margin-right: 0.6em;
+                               flex: 1;
+                               border: 1px solid transparent;
+                               font-family: "Patua One";
+                               font-size: 1.3em;
+                               border-bottom: 2px solid #CCC;
+                           }
                        }
-                   }
 
-                   .m4p-map-dimension {
-                       display: flex;
-                       flex-direction: row;
-                       margin-bottom: 0.6em;
+                       .m4p-map-dimension {
+                           display: flex;
+                           flex-direction: row;
+                           margin-bottom: 0.6em;
 
-                       input {
-                           min-width: 80px;
-                           margin-right: 0.6em;
-                           padding-left: $offset-regular / 2;
+                           input {
+                               min-width: 80px;
+                               margin-right: 0.6em;
+                               padding-left: $offset-regular / 2;
+                           }
                        }
-                   }
 
-                   .m4p-map-scale {
-                       display: flex;
-                       flex-direction: row;
-                       margin-left: 0.6em;
-
-                       input{
+                       .m4p-map-scale {
+                           display: flex;
+                           flex-direction: row;
                            margin-left: 0.6em;
-                           min-width: 100px;
-                           flex: 1;
-                           padding-left: $offset-regular / 2;
+
+                           input{
+                               margin-left: 0.6em;
+                               min-width: 100px;
+                               flex: 1;
+                               padding-left: $offset-regular / 2;
+                           }
                        }
-                   }
-                }
+                    }
                 }
 
                 i {
@@ -321,7 +321,7 @@
                 }
 
                 /// "Add map" button
-                #m4p-order-add-map{
+                #m4p-order-add-map {
 
                     -webkit-animation: pulseGlow 1.5s ease-in-out infinite alternate;
                     -moz-animation: pulseGlow 1.5s ease-in-out infinite alternate;
@@ -340,8 +340,7 @@
                     text-align: center;
                     font-size: 1.2em;
                     padding: 0.1em 0.3em;
-                    margin: 0 auto;
-                    margin-top: $offset-regular;
+                    margin: $offset-regular auto;
 
                     &:hover {
                         -webkit-animation: buttonGlow 1.5s forwards 1 alternate;
@@ -435,8 +434,11 @@
                 min-height: 200px;
                 flex: 1 0 auto;
 
-                #m4p-order-add-map {
-                    max-width: none;
+                #m4p-map-list-container {
+                    #m4p-order-add-map {
+                        max-width: none;
+                        padding: $offset-regular / 2;
+                    }
                 }
             }
 

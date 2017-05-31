@@ -191,7 +191,7 @@ var FALSE_NORTHING = 10000000.0;
 var WGS_ELLIPSOID = { a: 6378137.0, b: 6356752.314 };
 
 /// Constructor to create a new map
-function Map(name, width_mm, height_mm, center_y, center_x, scale) {
+var Map = function(name, width_mm, height_mm, center_y, center_x, scale) {
     var current_zoom_lv = map.getZoom();
     var earth_circumference = get_circumference_at_lat(center_y);
 
@@ -201,17 +201,20 @@ function Map(name, width_mm, height_mm, center_y, center_x, scale) {
     var current_map_bounds = map.getBounds();
     var current_pixel_bounds = map.getPixelBounds();
 
-    console.log(current_map_bounds);
-    console.log(current_pixel_bounds);
+    // console.log(current_map_bounds);
+    // console.log(current_pixel_bounds);
 
-    return { 
-      name: name,
-      width_mm: width_mm,
-      height_mm: height_mm,
-      scale: scale,
-      center_x: center_x,
-      center_y: center_y,
-    };
+    this.name =  name;
+    this.width_mm = width_mm;
+    this.height_mm = height_mm;
+    this.scale = scale;
+    this.center_x = center_x;
+    this.center_y = center_y;
+}
+
+Map.prototype.get_coordinates = function() {
+    console.log("get_coordinates!");
+    return [[40.712, -74.227], [40.774, -74.125]]
 }
 
 /// Get the horizontal circumference of the earth at a specifi latitude
@@ -264,7 +267,81 @@ function rad_to_deg(rad)
 
 /// Adds a map to the map list as well as the map
 function add_map() {
-    var map_1_ordered = Map("", 210, 297, /*lat, y*/ map.getCenter().lat,  /*lng*/ map.getCenter().lng, 20000);
-    console.log(map_1_ordered);
+
+    var map_1_ordered = new Map("", 210, 297, map.getCenter().lat, map.getCenter().lng, 20000);
+    var map_rect = L.rectangle(map_1_ordered.get_coordinates(), {color: "#1c92f2", weight: 1}).addTo(map);
+
+    var map_id = order_process_maps.length;
+    // create actual div element in map list
+    var li = document.createElement("li");
+        li.setAttribute("id", map_id);
+
+        // map name row
+        var map_name_div = document.createElement("div");
+            map_name_div.innerHTML += "<input type='text' placeholder='Kartenname eingeben' \
+                                        onkeyup='map_edit_name("+ map_id +")' \
+                                        maxlength='50' />";
+            map_name_div.innerHTML += "<i class=\"m4p-map-remove-map noselect\" \
+                                       onclick='remove_map("+ map_id +")'>clear</i>";
+
+        li.appendChild(map_name_div)
+          .setAttribute("class", "m4p-map-name");
+
+        // map dimension (width, height) row
+        var map_name_dimension = document.createElement("div");
+            map_name_dimension.innerHTML += "<input type='tel' placeholder='Breite' value='' \
+                                              onkeyup='map_edit_width("+ map_id +")' />";
+            map_name_dimension.innerHTML += "<p>mm&nbsp;x&nbsp;</p>";
+            map_name_dimension.innerHTML += "<input type='tel' placeholder='Höhe' value='' \
+                                             onkeyup='map_edit_height("+ map_id +")' />";
+            map_name_dimension.innerHTML += "<p>mm</p>";
+
+        li.appendChild(map_name_dimension)
+          .setAttribute("class", "m4p-map-dimension");
+
+        // map scale row
+        var map_scale_div = document.createElement("div");
+            map_scale_div.innerHTML += "<p>Maßstab: 1 :&nbsp;</p>";
+            map_scale_div.innerHTML += "<input type='tel' placeholder='Maßstab eingeben' value='' \
+                                         onkeyup='map_edit_scale(event, "+ map_id +")' />";
+            map_scale_div.innerHTML += "<i id='lock_" + map_id +"'class='noselect' \
+                                        onclick='lock_map("+ map_id +")' >lock_open</i>";
+            // map_scale_div.innerHTML += "<i class='m4p-locked noselect'>lock</i>";
+
+        li.appendChild(map_scale_div)
+          .setAttribute("class", "m4p-map-scale");
+
+    map_list_div.appendChild(li);
+
+    // store visual representation reference + order details in the map list
+    order_process_maps.push([map_1_ordered, map_rect]);
 }
 
+function remove_map(map_id) {
+    console.log("remove map: " + map_id);
+}
+
+function lock_map(map_id) {
+    console.log("lock map: " + map_id);
+}
+
+function map_edit_height(event, map_id) {
+    console.log("edit height: " + map_id);
+    console.log(event.srcElement.value);
+}
+
+function map_edit_width(event, map_id) {
+    console.log("edit width: " + map_id);
+    console.log(event.srcElement.value);
+}
+
+function map_edit_name(event, map_id) {
+    console.log("edit name: " + map_id);
+    console.log(event.srcElement.value);
+}
+
+
+function map_edit_scale(event, map_id) {
+    console.log("edit scale: " + map_id);
+    console.log(event.srcElement.value);
+}
