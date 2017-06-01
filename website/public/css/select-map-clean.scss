@@ -248,6 +248,10 @@
                        font-size: 1em;
                        line-height: 2.2em;
 
+                       &.active {
+                            border: 3px dashed $middle-blue;
+                       }
+
                        .m4p-map-name{
                            display: flex;
                            flex-direction: row;
@@ -257,7 +261,6 @@
                                min-width: 70px;
                                margin-right: 0.6em;
                                flex: 1;
-                               border: 1px solid transparent;
                                font-family: "Patua One";
                                font-size: 1.3em;
                                border-bottom: 2px solid #CCC;
@@ -268,11 +271,13 @@
                            display: flex;
                            flex-direction: row;
                            margin-bottom: 0.6em;
+                           align-items: center;
 
                            input {
                                min-width: 80px;
                                margin-right: 0.6em;
                                padding-left: $offset-regular / 2;
+                               border: 1px solid #CCC;
                            }
                        }
 
@@ -280,11 +285,13 @@
                            display: flex;
                            flex-direction: row;
                            margin-left: 0.6em;
+                           align-items: center;
 
                            input{
                                margin-left: 0.6em;
                                min-width: 100px;
                                flex: 1;
+                               border: 1px solid #CCC;
                                padding-left: $offset-regular / 2;
                            }
                        }

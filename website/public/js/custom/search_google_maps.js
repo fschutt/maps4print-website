@@ -1,4 +1,4 @@
-/* -------------------------------- SEACH BOX ----------------------------------*/
+/* -------------------------------- SEARCH BOX ----------------------------------*/
 
 // Page setup
 var autocomplete_results = {};
@@ -195,18 +195,6 @@ var WGS_ELLIPSOID = { a: 6378137.0, b: 6356752.314 };
 
 /// Constructor to create a new map
 var Map = function(name, width_mm, height_mm, center_y, center_x, scale) {
-    var current_zoom_lv = map.getZoom();
-    var earth_circumference = get_circumference_at_lat(center_y);
-
-    var zoom_lv_px_target = current_zoom_lv + 1;
-    var one_meter_in_pixel = earth_circumference / Math.pow(2, (current_zoom_lv + 8));
-
-    var current_map_bounds = map.getBounds();
-    var current_pixel_bounds = map.getPixelBounds();
-
-    // console.log(current_map_bounds);
-    // console.log(current_pixel_bounds);
-
     this.name =  name;
     this.width_mm = width_mm;
     this.height_mm = height_mm;
@@ -216,9 +204,67 @@ var Map = function(name, width_mm, height_mm, center_y, center_x, scale) {
     this.is_locked = false;
 }
 
-Map.prototype.get_coordinates = function() {
-    console.log("get_coordinates!");
-    return [[40.712, -74.227], [40.774, -74.125]]
+Map.prototype.get_initial_coordinates = function() {
+
+/*
+    var current_zoom_lv = map.getZoom();
+    var earth_circumference = get_circumference_at_lat(this.center_y);
+    var zoom_lv_px_target = current_zoom_lv + 1;
+    var one_meter_in_pixel_horz = earth_circumference / Math.pow(2, (current_zoom_lv + 8));
+    var one_meter_in_pixel_vert = 6356800.0 / Math.pow(2, (current_zoom_lv + 8));
+
+    var current_map_bounds = map.getBounds();
+    var current_pixel_bounds = map.getPixelBounds();
+
+    var total_map_meter_vert = this.height_mm * this.scale / 1000;
+    var total_map_meter_horz = this.width_mm * this.scale / 1000;
+
+    console.log(total_map_meter_vert);
+    console.log(total_map_meter_horz);
+
+    var total_map_px_vert = total_map_meter_vert / one_meter_in_pixel_vert;
+    var total_map_px_horz = total_map_meter_horz / one_meter_in_pixel_horz;
+
+    var current_delta_ew_deg = current_map_bounds._northEast.lng - current_map_bounds._southWest.lng;
+    var current_delta_ns_deg = current_map_bounds._northEast.lat - current_map_bounds._southWest.lat;
+    
+    var map_max_width = (current_pixel_bounds.max.x - current_pixel_bounds.min.x) * 90.0 / 100;
+    var map_max_height = (current_pixel_bounds.max.y - current_pixel_bounds.min.y) * 90.0 / 100;
+    if (window.innerWidth <= 837) {
+        // account for search bar
+        map_max_height -= 64;
+    }
+
+    var map_ratio_h_to_w = this.height_mm / this.width_mm; // should be something like 1.2
+
+    if (current_delta_ew_deg > current_delta_ns_deg) {
+        // map is in landscape mode, fit height first and then calc width
+        var map_north = this.center_y + (() / 2);
+        var map_south = this.center_y - (() / 2);
+    } else {
+        // map is in portrait mode, fit width first and then calc height
+    }
+*/
+    var total_map_meter_vert = this.height_mm * this.scale / 1000;
+    var total_map_meter_horz = this.width_mm * this.scale / 1000;
+
+    var converter = new UtmConverter();
+    var wgs_coord = [this.center_x, this.center_y];
+    var utm_result = converter.toUtm({coord: wgs_coord});
+
+    var north_utm = utm_result.coord.x + (total_map_meter_vert / 2);
+    var south_utm = utm_result.coord.x - (total_map_meter_vert / 2);
+    var east_utm = utm_result.coord.y + (total_map_meter_horz / 2);
+    var west_utm = utm_result.coord.y - (total_map_meter_horz / 2);
+
+
+    var north_east_deg = converter.toWgs({ coord: {x: north_utm, y: east_utm}, zone: utm_result.zone, isSouthern: utm_result.isSouthern });
+    var south_west_deg = converter.toWgs({ coord: {x: south_utm, y: west_utm}, zone: utm_result.zone, isSouthern: utm_result.isSouthern });
+    
+    // {"coord":{"x":345196.1971905405,"y":5811540.431764047},"zone":55,"isSouthern":true}
+    // {"coord":{"longitude":145.24091699999727,"latitude":-37.83043599999867}}
+
+    return [[north_east_deg.coord.latitude, north_east_deg.coord.longitude], [south_west_deg.coord.latitude, south_west_deg.coord.longitude]];
 }
 
 /// Get the horizontal circumference of the earth at a specifi latitude
@@ -234,7 +280,6 @@ function get_circumference_at_lat(lat) {
         lat_to_pole = 90.0 - lat;
     }
 
-    console.log("lat to pole: " + lat_to_pole);
     lat = deg_to_rad(lat);
     
     var f1 = Math.pow((Math.pow(WGS_ELLIPSOID.a, 2) * Math.cos(lat)), 2);
@@ -244,13 +289,7 @@ function get_circumference_at_lat(lat) {
 
     // radius of center of earth to surface, on ellipsoid
     var radius_earth_center =  Math.sqrt((f1 + f2) / (f3 + f4));
-
-    console.log("radius earth center: " + radius_earth_center);
-
     var radius_lat_horizontal = Math.sin(deg_to_rad(lat_to_pole)) * radius_earth_center;
-
-    console.log("radius earth horizontal: " + radius_lat_horizontal);
-
     var circumference_horizontal = 2.0 * Math.PI * radius_lat_horizontal;
 
     return circumference_horizontal;
@@ -272,8 +311,8 @@ function rad_to_deg(rad)
 /// Adds a map to the map list as well as the map
 function add_map() {
 
-    var map_ordered = new Map("", 210, 297, map.getCenter().lat, map.getCenter().lng, 20000);
-    var map_rect = L.rectangle(map_ordered.get_coordinates(), {color: "#1c92f2", weight: 1}).addTo(map);
+    var map_ordered = new Map("", 210, 297, map.getCenter().lat, map.getCenter().lng, 2000000);
+    var map_rect = L.rectangle(map_ordered.get_initial_coordinates(), {color: "#1c92f2", weight: 1}).addTo(map);
 
     var map_id = last_map_id;
     last_map_id += 1;
@@ -281,6 +320,7 @@ function add_map() {
     // create actual div element in map list
     var li = document.createElement("li");
         li.setAttribute("id", map_id);
+        li.setAttribute("onclick", "activate_map( " + map_id + ")");
 
         // map name row
         var map_name_div = document.createElement("div");
@@ -329,6 +369,7 @@ function add_map() {
 
 /// Removes an element from the map
 function remove_map(map_id) {
+
     if (map_id > -1) {
         map.removeLayer(order_process_maps[map_id].leaflet);
         map_list_div.removeChild(document.getElementById(map_id));
@@ -365,6 +406,22 @@ function map_edit_name(event, map_id) {
 /// Called when the scale of a map is edited
 function map_edit_scale(event, map_id) {
     order_process_maps[map_id].data.scale = event.srcElement.value;
+}
+
+/// Activates (draws a blue border) around the active map
+function activate_map(map_id) {
+
+    // disable all active maps
+    var children = map_list_div.children;
+
+    for (var i = 0; i < children.length; i++) {
+        var map_item = children[i];
+        map_item.className = map_item.className.replace(new RegExp('(?:^|\\s)'+ 'active' + '(?:\\s|$)'), ' ');
+    }
+
+    document.getElementById(map_id).className += ' active';
+
+    // todo: do the same thing in the map
 }
 
 /// Checks if more than one map is present and if yes, unlocks the "proceed" button
