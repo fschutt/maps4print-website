@@ -198,7 +198,7 @@ var Map = function(name, width_mm, height_mm, center_y, center_x, scale) {
     this.name =  name;
     this.width_mm = width_mm;
     this.height_mm = height_mm;
-    this.scale = scale;
+    this.scale = get_scale_for_zoomlevel(map.getZoom());
     this.center_x = center_x;
     this.center_y = center_y;
     this.is_locked = false;
@@ -206,30 +206,37 @@ var Map = function(name, width_mm, height_mm, center_y, center_x, scale) {
 
 /// Returns an approximate scale for this zoomlevel
 function get_scale_for_zoomlevel(level) {
-    
+
     // this should be replaced by a function.
     // we need to determine the size at zoom level 2 at the maximum scale
     // and then just divide every sub-zoomlevel by 2 to get the scale
     // when the user changes the scale manually, this is overridden
     // and the lock flag will go up.
 
-    switch(level) {
-        case 2: 150000000,
-        case 3: 70000000,
-        case 4: 35000000,
-        case 5: 15000000,
-        case 6: 10000000,
-        case 7: 4000000,
-        case 8: 2000000,
-        case 9: 1000000,
-        case 10: 500000,
-        case 11: 250000,
-        case 12: 150000,
-        case 13: 70000,
-        case 14: 35000,
-        case 15: 15000,
-        case 16: 8000,
+    var rec_zoom = 150000000;
+    if (level > 16) {
+        rec_zoom = 8000 ;
     }
+
+    switch(level) {
+        case 2:  rec_zoom = 120000000; break;
+        case 3:  rec_zoom = 60000000; break;
+        case 4:  rec_zoom = 30000000; break;
+        case 5:  rec_zoom = 14000000; break;
+        case 6:  rec_zoom = 7000000; break;
+        case 7:  rec_zoom = 3000000; break;
+        case 8:  rec_zoom = 1000000; break;
+        case 9:  rec_zoom = 500000; break;
+        case 10: rec_zoom = 250000; break;
+        case 11: rec_zoom = 250000; break;
+        case 12: rec_zoom = 150000; break;
+        case 13: rec_zoom = 70000; break;
+        case 14: rec_zoom = 35000; break;
+        case 15: rec_zoom = 15000; break;
+        case 16: rec_zoom = 8000; break;
+    }
+
+    return rec_zoom;
 }
 
 Map.prototype.get_initial_coordinates = function() {
@@ -340,7 +347,7 @@ function rad_to_deg(rad)
 function add_map() {
 
     var map_ordered = new Map("", 210, 297, map.getCenter().lat, map.getCenter().lng, 2000000);
-    var map_rect = L.rectangle(map_ordered.get_initial_coordinates(), {color: "#1c92f2", weight: 1}).addTo(map);
+    var map_rect = L.rectangle(map_ordered.get_initial_coordinates(), {color: "#1c92f2", weight: 2}).addTo(map);
 
     var map_id = last_map_id;
     last_map_id += 1;

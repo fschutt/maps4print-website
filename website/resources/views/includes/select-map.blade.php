@@ -51,7 +51,7 @@
     var map = L.map('mapid', {
             center: [35.60371874069731, -3.8671875000000004],
             format: 'jpg80',
-            zoom: 2,
+            zoom: 10,
             minZoom: 2,
             maxZoom: 16,
             attributionControl: false,
