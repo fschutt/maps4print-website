@@ -66,6 +66,20 @@
     }).addTo(map);
 </script>
 
+<script>
+    // setup for the draggable markers
+    var drag_icon_normal_src = "{{ URL::asset('img/background-marker-drag-sm.svg')}}";
+    var drag_icon_normal = L.icon({
+        iconUrl: drag_icon_normal_src,
+        iconSize: [10, 10],
+    });
+
+    var drag_icon_middle_src = "{{ URL::asset('img/background-marker-middle.svg')}}";
+    var drag_icon_middle = L.icon({
+        iconUrl: drag_icon_middle_src,
+        iconSize: [15, 15],
+    });
+</script>
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA1E7snYF4pXFFqU3sRYQUE3i8TDciv0YI&libraries=places&language=@lang('messages.app_lang')"></script>
 <script type="text/javascript" src="{{ URL::asset('js/custom/utmconvert.js')}}"></script>
 <script type="text/javascript" src="{{ URL::asset('js/custom/search_google_maps.js')}}"></script>

@@ -343,11 +343,21 @@ function rad_to_deg(rad)
   return (rad * 180.0 / Math.PI);
 }
 
+// alert id
+map.on('popupopen', function(e) {
+    alert(e.popup._source._myId);
+});
+
 /// Adds a map to the map list as well as the map
 function add_map() {
 
     var map_ordered = new Map("", 210, 297, map.getCenter().lat, map.getCenter().lng, 2000000);
     var map_rect = L.rectangle(map_ordered.get_initial_coordinates(), {color: "#1c92f2", weight: 2}).addTo(map);
+
+    // add drag markers
+    var marker1 = new L.Marker(map.getCenter(), { draggable: true, icon: drag_icon_normal_src });
+    marker1._myId = 12345;
+    // marker1.addTo(map);
 
     var map_id = last_map_id;
     last_map_id += 1;
@@ -398,7 +408,8 @@ function add_map() {
     map_list_div.appendChild(li);
 
     // store visual representation reference + order details in the map list
-    order_process_maps[map_id] = { data: map_ordered, leaflet: map_rect};
+    order_process_maps[map_id] = { data: map_ordered, 
+                                   leaflet: map_rect, };
     check_more_than_one_map();
 }
 
@@ -454,7 +465,10 @@ function activate_map(map_id) {
         map_item.className = map_item.className.replace(new RegExp('(?:^|\\s)'+ 'active' + '(?:\\s|$)'), ' ');
     }
 
-    document.getElementById(map_id).className += ' active';
+    var current_active_map = document.getElementById(map_id);
+    if (current_active_map !== null && current_active_map !== undefined) {
+        current_active_map.className += ' active';
+    }
 
     // todo: do the same thing in the map
 }
