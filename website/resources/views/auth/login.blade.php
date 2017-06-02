@@ -39,7 +39,9 @@
 
         <div>
             <span>
-                <a href="redirect">FB Login</a>
+                <a href="redirect/facebook">FB Login</a>
+                <a href="redirect/twitter">Twitter Login</a>
+                <a href="redirect/google">Google Login</a>
                 <a id="forgot-password" href="{{ route('password.request') }}">@lang('login.forgot_password')</a>
                 <button id="submit" class="search round-corners-all" type="submit">@lang('login.login')</button>
             </span>
