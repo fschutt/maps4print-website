@@ -35,26 +35,31 @@ return [
         'secret' => env('STRIPE_SECRET'),
     ],
 
+    // todo: put this in .env and use env() function!
     'facebook' => [
-        'client_id' => 'your-github-app-id',
-        'client_secret' => 'your-github-app-secret',
-        'redirect' => 'http://your-callback-url',
+        'client_id' => '312561115853339',
+        'client_secret' => 'd2fc5dda699905cb13dd5980c173e1e0',
+        'redirect' => 'http://laravel.dev/callback',
     ],
+
     'twitter' => [
         'client_id' => 'your-github-app-id',
         'client_secret' => 'your-github-app-secret',
         'redirect' => 'http://your-callback-url',
     ],
+
     'google' => [
         'client_id' => 'your-github-app-id',
         'client_secret' => 'your-github-app-secret',
         'redirect' => 'http://your-callback-url',
     ],
+
     'linkedin' => [
         'client_id' => 'your-github-app-id',
         'client_secret' => 'your-github-app-secret',
         'redirect' => 'http://your-callback-url',
     ],
+
     'github' => [
         'client_id' => 'your-github-app-id',
         'client_secret' => 'your-github-app-secret',

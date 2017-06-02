@@ -11,6 +11,10 @@ Route::group(['middleware' => 'web'], function() {
     Route::get('/privacy', function ()                  { return view('privacy'); });
     Route::get('/downloads', function ()                { return view('downloads'); });
 
+    // Auth routes for FB / Google etc. login
+    Route::get('/redirect', 'SocialAuthController@redirect');
+    Route::get('/callback', 'SocialAuthController@callback');
+    
     // Private routes
     Route::auth();
     Route::get('/account', 'AuthController@show_account');
