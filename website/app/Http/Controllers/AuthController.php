@@ -25,14 +25,4 @@ class AuthController extends Controller
     {
         return view('auth.account');
     }
-
-    /**
-     * Show the application dashboard.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function show_orders()
-    {
-        return view('auth.orders');
-    }
 }

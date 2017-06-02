@@ -53,6 +53,7 @@
             format: 'jpg80',
             zoom: 2,
             minZoom: 2,
+            maxZoom: 16,
             attributionControl: false,
             preferCanvas: true, 
             reuseTiles: true, 

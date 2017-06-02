@@ -18,5 +18,5 @@ Route::group(['middleware' => 'web'], function() {
     // Private routes
     Route::auth();
     Route::get('/account', 'AuthController@show_account');
-    Route::get('/orders', 'AuthController@show_orders');
+    Route::get('/admin', 'AdminAuthController@show_admin_panel');
 });

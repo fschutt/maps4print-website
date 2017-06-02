@@ -32,6 +32,7 @@ class SocialAccountService
                 $user = User::create([
                     'email' => $providerUser->getEmail(),
                     'name' => $providerUser->getName(),
+                    'password' => str_random(10),
                 ]);
             }
 
