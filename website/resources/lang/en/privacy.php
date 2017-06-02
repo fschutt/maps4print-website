@@ -121,33 +121,18 @@ return [
                 concrete suspects that our website may be illegally misused (spam / attack).",
 
     's8'    => 'Using our contact information for promotional mails',
-    's8_t1' => 'The use of the 
-    
-    Of the use of the information published in the context of the imprint
-    Contact data for the transmission of non-expressly requested
-    Advertising and information materials are hereby rejected.
-    The operators of the pages reserve the right to legal
-    Steps in case of unsolicited sending of advertising information,
-    such as spam emails.
+    's8_t1' => 'The use of contact information published in the imprint for sending us (not 
+                explicitly requested) advertising and information materials are hereby rejected.
+                The operators of this site reserve the right of legal steps in case of 
+                unsolicited sending of advertising information, such as spam e-mails.',
 
-                Der Nutzung von im Rahmen der Impressumspflicht veröffentlichten 
-                Kontaktdaten zur Übersendung von nicht ausdrücklich angeforderter 
-                Werbung und Informationsmaterialien wird hiermit widersprochen. 
-                Die Betreiber der Seiten behalten sich ausdrücklich rechtliche 
-                Schritte im Falle der unverlangten Zusendung von Werbeinformationen, 
-                etwa durch Spam-E-Mails, vor.',
-
-    's9'    => 'Newsletterdaten',
-    's9_t1' => 'Wenn Sie den auf der Webseite angebotenen Newsletter beziehen 
-                möchten, benötigen wir von Ihnen eine E-Mail-Adresse sowie 
-                Informationen, welche uns die überprüfung gestatten, dass Sie 
-                der Inhaber der angegebenen E-Mail-Adresse sind und mit dem 
-                Empfang des Newsletters einverstanden sind. Weitere Daten werden 
-                nicht erhoben. Diese Daten verwenden wir ausschließlich für den 
-                Versand der angeforderten Informationen und geben sie nicht an 
-                Dritte weiter.',
-    's9_t2' => 'Die erteilte Einwilligung zur Speicherung der Daten, der 
-                E-Mail-Adresse sowie deren Nutzung zum Versand des Newsletters 
-                können Sie jederzeit widerrufen , etwa über den „Austragen“-Link 
-                im Newsletter.',
+    's9'    => 'Newsletter',
+    's9_t1' => 'If you subscribe to the newsletter offered on the website, we need your e-mail
+                adress for verifying and sending you our newsletter. Additional data will not 
+                be collected. We handle this data as confidential information and do not hand 
+                it out to third parties.',
+    's9_t2' => 'You can opt out of our newsletter at any time. We do not keep your data 
+                or other information required for sending you a personalized newsletter around.
+                Our access to this information can be revoked at any time, for example by 
+                clicking the "Unsubscribe" button in the newsletter.',
 ];

@@ -114,12 +114,6 @@
         <h2>§9 @lang('privacy.s9')</h2>
         <p>@lang('privacy.s9_t1')</p> 
     </section>
-
-    <section>
-        <h2>§10 @lang('privacy.s10')</h2>
-        <p>@lang('privacy.s10_t1')</p> 
-        <p>@lang('privacy.s10_t2')</p> 
-    </section>
 </div>
 
 @endsection
