@@ -211,11 +211,14 @@ function get_scale_for_zoomlevel(level) {
     // when the user changes the scale manually, this is overridden
     // and the lock flag will go up.
 
-    var base_scale = 30000000; // scale at zoomlevel 2, 100 million
+    var base_scale = 50000000; // scale at zoomlevel 2, 100 million
     var rec_zoom = level - 1;
-    var rect_scale = base_scale / rec_zoom;
+    var rect_scale = base_scale / Math.pow(2, rec_zoom);
+    console.log("calculated scale: " + rect_scale);
     return rect_scale;
 }
+
+var converter = new UtmConverter();
 
 /// Returns the initial coordinates for drawing the map
 /// This should be extended to a generic function that simply 
@@ -223,25 +226,31 @@ function get_scale_for_zoomlevel(level) {
 /// the data model
 Map.prototype.get_initial_coordinates = function() {
 
-    var total_map_meter_vert = this.height_mm * this.scale / 1000;
-    var total_map_meter_horz = this.width_mm * this.scale / 1000;
+    var total_map_meter_vert = (this.height_mm / 1000) * this.scale;
+    var total_map_meter_horz = (this.width_mm / 1000) * this.scale;
 
-    var converter = new UtmConverter();
+    console.log(total_map_meter_horz);
+    console.log(total_map_meter_vert);
+
     var wgs_coord = [this.center_x, this.center_y];
     var utm_result = converter.toUtm({coord: wgs_coord});
 
-    var north_utm = utm_result.coord.x + (total_map_meter_vert / 2);
-    var south_utm = utm_result.coord.x - (total_map_meter_vert / 2);
-    var east_utm = utm_result.coord.y + (total_map_meter_horz / 2);
-    var west_utm = utm_result.coord.y - (total_map_meter_horz / 2);
+    console.log(utm_result);
+
+    var north_utm = utm_result.coord.y + (total_map_meter_vert / 2);
+    var south_utm = utm_result.coord.y - (total_map_meter_vert / 2);
+    var east_utm = utm_result.coord.x + (total_map_meter_horz / 2);
+    var west_utm = utm_result.coord.x - (total_map_meter_horz / 2);
 
     // todo: 180 deg area may have problems
 
+    console.log([[north_utm, east_utm], [south_utm, west_utm]]);
+
     var north_east_deg = converter.toWgs({ 
-        coord: {x: north_utm, y: east_utm}, 
+        coord: {x: east_utm, y: north_utm}, 
         zone: utm_result.zone });
     var south_west_deg = converter.toWgs({ 
-        coord: {x: south_utm, y: west_utm}, 
+        coord: {x: west_utm, y: south_utm}, 
         zone: utm_result.zone });
 
     return [[north_east_deg.coord.latitude, north_east_deg.coord.longitude], 
@@ -305,8 +314,6 @@ function add_map() {
     console.log(coords_init);
 
     var map_rect = L.rectangle(coords_init, {color: "#1c92f2", weight: 2}).addTo(map);
-
-    console.log(coords_init);
 
     // add drag markers
     var map_center = [((coords_init[0][0] + coords_init[1][0]) / 2),

@@ -431,12 +431,8 @@ function LatLonToUTMXY (lat, lon, zone, xy)
 {
     MapLatLonToXY (lat, lon, UTMCentralMeridian (zone), xy);
     
-    // lat = lat - FALSE_NORTHING;
-    console.log(lat);
-    console.log(lon);
-
     /* Adjust easting and northing for UTM system. */
-    xy[0] = xy[0] * UTMScaleFactor + FALSE_EASTING;
+    xy[0] = (xy[0] * UTMScaleFactor) + FALSE_EASTING;
     xy[1] = (xy[1] * UTMScaleFactor) + FALSE_NORTHING;
 
     return zone;
@@ -467,14 +463,14 @@ function UTMXYToLatLon (x, y, zone, latlon)
 {
     var cmeridian;
 
-    x -= 500000.0;
+    x -= FALSE_EASTING;
     x /= UTMScaleFactor;
 
-    y /= UTMScaleFactor;
     y -= FALSE_NORTHING;
-    
-    cmeridian = UTMCentralMeridian (zone);
-    MapXYToLatLon (x, y, cmeridian, latlon);
+    y /= UTMScaleFactor;
+
+    cmeridian = UTMCentralMeridian(zone);
+    MapXYToLatLon(x, y, cmeridian, latlon);
 
     return;
 }
@@ -502,11 +498,23 @@ UtmConverter.prototype.toUtm = function(args) {
     var coord = coordToArray(args.coord, 'longitude', 'latitude');
     var lon = coord[0];
     var lat = coord[1];
-    if (lon === null || (lon < -180) || (180 <= lon)) {
-        throw new Error('Longitude must be in range [-180, 180). Longitude was: ' + lon);
+
+    console.log("(toUtm) lat: " + lat + "lon: " + lon);
+    if (lon > 180) {
+        lon = 180;
+        console.log("correcting lon > 180");
+    } else if (lon < -180) {
+        lon = -180;
+        console.log("correcting lon < -180");
     }
-    if (lat === null || (lat < -90) || (90 < lat)) {
-        throw new Error('Latitude must be in range [-90, 90). Latitude was: ' + lat);
+
+    if (lat > 90) {
+        console.log("correcting lat > 90");
+
+        lat = 90;
+    } else if (lat < -90) {
+        console.log("correcting lat > 90");
+        lat = -90;
     }
 
     var zone = Math.floor((lon + 180) / 6) + 1;
@@ -533,9 +541,20 @@ UtmConverter.prototype.toWgs = function(args) {
     var x = coord[0];
     var y = coord[1];
     var zone = args.zone;
-    if (zone == null || (zone < 1) || (60 < zone)) {
+    if (zone === null || zone === undefined) {
         throw new Error('The UTM zone must be in the range [1, 60].');
     }
+
+    if (zone < 1) {
+        var multiples_of_180 = (-zone) / 60;
+        zone += (multiples_of_180 * 60);
+    } 
+
+    if (60 < zone) {
+        var multiples_of_180 = zone / 60;
+        zone += (multiples_of_180 * 60);
+    }
+
     UTMXYToLatLon(x, y, zone, coord);
     return {
         coord: {longitude: RadToDeg(coord[1]), latitude: RadToDeg(coord[0])}
