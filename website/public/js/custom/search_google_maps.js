@@ -344,23 +344,54 @@ function rad_to_deg(rad)
 }
 
 // alert id
-map.on('popupopen', function(e) {
-    alert(e.popup._source._myId);
-});
+function marker_drag_middle_callback(e) {
+    var marker_id = e.target._myId;
+    // var latlon = e.target;
+    // update map data
+    // get coordinates
+    // rect.setBounds(<LatLngBounds> latLngBounds) - updates screen
+    console.log(marker_id);
+}
 
 /// Adds a map to the map list as well as the map
 function add_map() {
 
-    var map_ordered = new Map("", 210, 297, map.getCenter().lat, map.getCenter().lng, 2000000);
-    var map_rect = L.rectangle(map_ordered.get_initial_coordinates(), {color: "#1c92f2", weight: 2}).addTo(map);
-
-    // add drag markers
-    var marker1 = new L.Marker(map.getCenter(), { draggable: true, icon: drag_icon_normal_src });
-    marker1._myId = 12345;
-    // marker1.addTo(map);
-
     var map_id = last_map_id;
     last_map_id += 1;
+
+    var map_ordered = new Map("", 210, 297, map.getCenter().lat, map.getCenter().lng, 2000000);
+    var coords_init = map_ordered.get_initial_coordinates();
+    var map_rect = L.rectangle(coords_init, {color: "#1c92f2", weight: 2}).addTo(map);
+
+    console.log(coords_init);
+
+    // add drag markers
+    var marker_mm = L.marker(map.getCenter(), { draggable: true, icon: drag_icon_middle });
+    var marker_tl = L.marker([coords_init[0][0], coords_init[1][1]], { draggable: true, icon: drag_icon_normal });
+    var marker_tr = L.marker([coords_init[0][0], coords_init[0][1]], { draggable: true, icon: drag_icon_normal });
+    var marker_bl = L.marker([coords_init[1][0], coords_init[0][1]], { draggable: true, icon: drag_icon_normal });
+    var marker_br = L.marker([coords_init[1][0], coords_init[1][1]], { draggable: true, icon: drag_icon_normal });
+    marker_mm._myId = ("middle_middle_" + map_id); /* later on split by '_' to get the positions*/
+    marker_tl._myId = ("top_left_" + map_id);
+    marker_tr._myId = ("top_right_" + map_id);
+    marker_bl._myId = ("bottom_left_" + map_id);
+    marker_br._myId = ("bottom_right_" + map_id);
+    marker_mm.on('drag', marker_drag_middle_callback);
+    marker_tl.on('drag', marker_drag_middle_callback);
+    marker_tr.on('drag', marker_drag_middle_callback);
+    marker_bl.on('drag', marker_drag_middle_callback);
+    marker_br.on('drag', marker_drag_middle_callback);
+    marker_mm.addTo(map);
+    marker_tl.addTo(map);
+    marker_tr.addTo(map);
+    marker_bl.addTo(map);
+    marker_br.addTo(map);
+
+    marker_tl._myId = ("top_left_" + map_id);
+    marker_tl.on('drag', marker_drag_middle_callback);
+    marker_tl.addTo(map);
+
+    // end creating markers
 
     // create actual div element in map list
     var li = document.createElement("li");
@@ -417,6 +448,7 @@ function add_map() {
 function remove_map(map_id) {
 
     if (map_id > -1) {
+        // todo: remove markers
         map.removeLayer(order_process_maps[map_id].leaflet);
         map_list_div.removeChild(document.getElementById(map_id));
         order_process_maps[map_id].data = null;
@@ -426,13 +458,13 @@ function remove_map(map_id) {
 }
 
 function lock_map(map_id) {
-    order_process_maps[map_id].data.is_locked = true;
     // todo: display unlock button
+    order_process_maps[map_id].data.is_locked = true;
 }
 
 function unlock_map(map_id) {
-    order_process_maps[map_id].data.is_locked = false;
     // todo: display lock button
+    order_process_maps[map_id].data.is_locked = false;
 }
 
 function map_edit_height(event, map_id) {
