@@ -49,9 +49,9 @@
 <script type="text/javascript">
     // var map = L.map('mapid').setView([35.60371874069731, -3.8671875000000004], 19);
     var map = L.map('mapid', {
-            center: [35.60371874069731, -3.8671875000000004],
+            center: [30.60371874069731, 3.8671875000000004],
             format: 'jpg80',
-            zoom: 10,
+            zoom: 2,
             minZoom: 2,
             maxZoom: 16,
             attributionControl: false,

@@ -190,7 +190,6 @@ var last_map_id = 0;
 /// Constants for scale calculation, units in meter
 var UTM_SCALE_FACTOR = 0.9996;
 var FALSE_EASTING = 500000.0;
-var FALSE_NORTHING = 10000000.0;
 var WGS_ELLIPSOID = { a: 6378137.0, b: 6356752.314 };
 
 /// Constructor to create a new map
@@ -207,79 +206,23 @@ var Map = function(name, width_mm, height_mm, center_y, center_x, scale) {
 /// Returns an approximate scale for this zoomlevel
 function get_scale_for_zoomlevel(level) {
 
-    // this should be replaced by a function.
     // we need to determine the size at zoom level 2 at the maximum scale
     // and then just divide every sub-zoomlevel by 2 to get the scale
     // when the user changes the scale manually, this is overridden
     // and the lock flag will go up.
 
-    var rec_zoom = 150000000;
-    if (level > 16) {
-        rec_zoom = 8000 ;
-    }
-
-    switch(level) {
-        case 2:  rec_zoom = 120000000; break;
-        case 3:  rec_zoom = 60000000; break;
-        case 4:  rec_zoom = 30000000; break;
-        case 5:  rec_zoom = 14000000; break;
-        case 6:  rec_zoom = 7000000; break;
-        case 7:  rec_zoom = 3000000; break;
-        case 8:  rec_zoom = 1000000; break;
-        case 9:  rec_zoom = 500000; break;
-        case 10: rec_zoom = 250000; break;
-        case 11: rec_zoom = 250000; break;
-        case 12: rec_zoom = 150000; break;
-        case 13: rec_zoom = 70000; break;
-        case 14: rec_zoom = 35000; break;
-        case 15: rec_zoom = 15000; break;
-        case 16: rec_zoom = 8000; break;
-    }
-
-    return rec_zoom;
+    var base_scale = 30000000; // scale at zoomlevel 2, 100 million
+    var rec_zoom = level - 1;
+    var rect_scale = base_scale / rec_zoom;
+    return rect_scale;
 }
 
+/// Returns the initial coordinates for drawing the map
+/// This should be extended to a generic function that simply 
+/// calculates the UTM coordinates from the map after we updated 
+/// the data model
 Map.prototype.get_initial_coordinates = function() {
 
-/*
-    var current_zoom_lv = map.getZoom();
-    var earth_circumference = get_circumference_at_lat(this.center_y);
-    var zoom_lv_px_target = current_zoom_lv + 1;
-    var one_meter_in_pixel_horz = earth_circumference / Math.pow(2, (current_zoom_lv + 8));
-    var one_meter_in_pixel_vert = 6356800.0 / Math.pow(2, (current_zoom_lv + 8));
-
-    var current_map_bounds = map.getBounds();
-    var current_pixel_bounds = map.getPixelBounds();
-
-    var total_map_meter_vert = this.height_mm * this.scale / 1000;
-    var total_map_meter_horz = this.width_mm * this.scale / 1000;
-
-    console.log(total_map_meter_vert);
-    console.log(total_map_meter_horz);
-
-    var total_map_px_vert = total_map_meter_vert / one_meter_in_pixel_vert;
-    var total_map_px_horz = total_map_meter_horz / one_meter_in_pixel_horz;
-
-    var current_delta_ew_deg = current_map_bounds._northEast.lng - current_map_bounds._southWest.lng;
-    var current_delta_ns_deg = current_map_bounds._northEast.lat - current_map_bounds._southWest.lat;
-    
-    var map_max_width = (current_pixel_bounds.max.x - current_pixel_bounds.min.x) * 90.0 / 100;
-    var map_max_height = (current_pixel_bounds.max.y - current_pixel_bounds.min.y) * 90.0 / 100;
-    if (window.innerWidth <= 837) {
-        // account for search bar
-        map_max_height -= 64;
-    }
-
-    var map_ratio_h_to_w = this.height_mm / this.width_mm; // should be something like 1.2
-
-    if (current_delta_ew_deg > current_delta_ns_deg) {
-        // map is in landscape mode, fit height first and then calc width
-        var map_north = this.center_y + (() / 2);
-        var map_south = this.center_y - (() / 2);
-    } else {
-        // map is in portrait mode, fit width first and then calc height
-    }
-*/
     var total_map_meter_vert = this.height_mm * this.scale / 1000;
     var total_map_meter_horz = this.width_mm * this.scale / 1000;
 
@@ -292,43 +235,50 @@ Map.prototype.get_initial_coordinates = function() {
     var east_utm = utm_result.coord.y + (total_map_meter_horz / 2);
     var west_utm = utm_result.coord.y - (total_map_meter_horz / 2);
 
+    // todo: 180 deg area may have problems
 
-    var north_east_deg = converter.toWgs({ coord: {x: north_utm, y: east_utm}, zone: utm_result.zone, isSouthern: utm_result.isSouthern });
-    var south_west_deg = converter.toWgs({ coord: {x: south_utm, y: west_utm}, zone: utm_result.zone, isSouthern: utm_result.isSouthern });
-    
-    // {"coord":{"x":345196.1971905405,"y":5811540.431764047},"zone":55,"isSouthern":true}
-    // {"coord":{"longitude":145.24091699999727,"latitude":-37.83043599999867}}
+    var north_east_deg = converter.toWgs({ 
+        coord: {x: north_utm, y: east_utm}, 
+        zone: utm_result.zone });
+    var south_west_deg = converter.toWgs({ 
+        coord: {x: south_utm, y: west_utm}, 
+        zone: utm_result.zone });
 
-    return [[north_east_deg.coord.latitude, north_east_deg.coord.longitude], [south_west_deg.coord.latitude, south_west_deg.coord.longitude]];
+    return [[north_east_deg.coord.latitude, north_east_deg.coord.longitude], 
+            [south_west_deg.coord.latitude, south_west_deg.coord.longitude]];
 }
 
-/// Get the horizontal circumference of the earth at a specifi latitude
-/// lat in degrees
-function get_circumference_at_lat(lat) {
+/*
+    /// Get the horizontal circumference of the earth at a specifi latitude
+    /// lat in degrees
+    /// not needed, utmconvert takes care of correct converting
+    function get_circumference_at_lat(lat) {
 
-    // missing distance of the latitude to the nearest pole, in degrees
-    var lat_to_pole = null;
+        // missing distance of the latitude to the nearest pole, in degrees
+        var lat_to_pole = null;
 
-    if (lat < 0.0) {
-        lat_to_pole = -90.0 - lat;
-    } else {
-        lat_to_pole = 90.0 - lat;
+        if (lat < 0.0) {
+            lat_to_pole = -90.0 - lat;
+        } else {
+            lat_to_pole = 90.0 - lat;
+        }
+
+        lat = deg_to_rad(lat);
+        
+        var f1 = Math.pow((Math.pow(WGS_ELLIPSOID.a, 2) * Math.cos(lat)), 2);
+        var f2 = Math.pow((Math.pow(WGS_ELLIPSOID.b, 2) * Math.sin(lat)), 2);
+        var f3 = Math.pow((WGS_ELLIPSOID.a * Math.cos(lat)), 2);
+        var f4 = Math.pow((WGS_ELLIPSOID.b * Math.sin(lat)), 2);
+
+        // radius of center of earth to surface, on ellipsoid
+        var radius_earth_center =  Math.sqrt((f1 + f2) / (f3 + f4));
+        var radius_lat_horizontal = Math.sin(deg_to_rad(lat_to_pole)) * radius_earth_center;
+        var circumference_horizontal = 2.0 * Math.PI * radius_lat_horizontal;
+
+        return circumference_horizontal;
     }
 
-    lat = deg_to_rad(lat);
-    
-    var f1 = Math.pow((Math.pow(WGS_ELLIPSOID.a, 2) * Math.cos(lat)), 2);
-    var f2 = Math.pow((Math.pow(WGS_ELLIPSOID.b, 2) * Math.sin(lat)), 2);
-    var f3 = Math.pow((WGS_ELLIPSOID.a * Math.cos(lat)), 2);
-    var f4 = Math.pow((WGS_ELLIPSOID.b * Math.sin(lat)), 2);
 
-    // radius of center of earth to surface, on ellipsoid
-    var radius_earth_center =  Math.sqrt((f1 + f2) / (f3 + f4));
-    var radius_lat_horizontal = Math.sin(deg_to_rad(lat_to_pole)) * radius_earth_center;
-    var circumference_horizontal = 2.0 * Math.PI * radius_lat_horizontal;
-
-    return circumference_horizontal;
-}
 
 /// Converts degrees to radians
 function deg_to_rad(deg)
@@ -342,16 +292,7 @@ function rad_to_deg(rad)
 {
   return (rad * 180.0 / Math.PI);
 }
-
-// alert id
-function marker_drag_middle_callback(e) {
-    var marker_id = e.target._myId;
-    // var latlon = e.target;
-    // update map data
-    // get coordinates
-    // rect.setBounds(<LatLngBounds> latLngBounds) - updates screen
-    console.log(marker_id);
-}
+*/
 
 /// Adds a map to the map list as well as the map
 function add_map() {
@@ -361,12 +302,16 @@ function add_map() {
 
     var map_ordered = new Map("", 210, 297, map.getCenter().lat, map.getCenter().lng, 2000000);
     var coords_init = map_ordered.get_initial_coordinates();
+    console.log(coords_init);
+
     var map_rect = L.rectangle(coords_init, {color: "#1c92f2", weight: 2}).addTo(map);
 
     console.log(coords_init);
 
     // add drag markers
-    var marker_mm = L.marker(map.getCenter(), { draggable: true, icon: drag_icon_middle });
+    var map_center = [((coords_init[0][0] + coords_init[1][0]) / 2),
+                      ((coords_init[0][1] + coords_init[1][1]) / 2)];
+    var marker_mm = L.marker(map_center, { draggable: true, icon: drag_icon_middle });
     var marker_tl = L.marker([coords_init[0][0], coords_init[1][1]], { draggable: true, icon: drag_icon_normal });
     var marker_tr = L.marker([coords_init[0][0], coords_init[0][1]], { draggable: true, icon: drag_icon_normal });
     var marker_bl = L.marker([coords_init[1][0], coords_init[0][1]], { draggable: true, icon: drag_icon_normal });
@@ -376,24 +321,18 @@ function add_map() {
     marker_tr._myId = ("top_right_" + map_id);
     marker_bl._myId = ("bottom_left_" + map_id);
     marker_br._myId = ("bottom_right_" + map_id);
-    marker_mm.on('drag', marker_drag_middle_callback);
-    marker_tl.on('drag', marker_drag_middle_callback);
-    marker_tr.on('drag', marker_drag_middle_callback);
-    marker_bl.on('drag', marker_drag_middle_callback);
-    marker_br.on('drag', marker_drag_middle_callback);
+    marker_mm.on('drag', marker_drag_callback);
+    marker_tl.on('drag', marker_drag_callback);
+    marker_tr.on('drag', marker_drag_callback);
+    marker_bl.on('drag', marker_drag_callback);
+    marker_br.on('drag', marker_drag_callback);
     marker_mm.addTo(map);
     marker_tl.addTo(map);
     marker_tr.addTo(map);
     marker_bl.addTo(map);
     marker_br.addTo(map);
 
-    marker_tl._myId = ("top_left_" + map_id);
-    marker_tl.on('drag', marker_drag_middle_callback);
-    marker_tl.addTo(map);
-
-    // end creating markers
-
-    // create actual div element in map list
+    // create editable div entry in element in map list
     var li = document.createElement("li");
         li.setAttribute("id", map_id);
         li.setAttribute("onclick", "activate_map( " + map_id + ")");
@@ -484,6 +423,33 @@ function map_edit_name(event, map_id) {
 /// Called when the scale of a map is edited
 function map_edit_scale(event, map_id) {
     order_process_maps[map_id].data.scale = event.srcElement.value;
+}
+
+/// Callback function for markers
+function marker_drag_callback(e) {
+    var marker_id = e.target._myId.split("_");
+    console.log(marker_id);
+    // var latlon = e.target;
+    // get what and how the marker was dragged
+    // reverse calculate the millimeter that changed / center that changed
+    // update map data
+    // get coordinates
+    // rect.setBounds(<LatLngBounds> latLngBounds) - updates screen
+}
+
+/// Updates the map sidebar (scale, width, height), handles HTML updating (todo)
+function update_map_sidebar(map_id) {
+    // body...
+}
+
+/// Updates the map in the view (todo)
+function update_map_leaflet(map_id) {
+    // body...
+}
+
+/// Updates the leaflet markers (todo)
+function update_markers_leaflet(map_id) {
+    // body...
 }
 
 /// Activates (draws a blue border) around the active map
