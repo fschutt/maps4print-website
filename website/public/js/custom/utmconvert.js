@@ -297,7 +297,7 @@ function MapXYToLatLon(x, y, lambda0) {
 function LatLonToUTMXY(lat, lon) {
 
     var zone = Math.floor((lon + 180) / 6) + 1;
-    var xy = MapLatLonToXY(lat, lon, UTMCentralMeridian(zone));
+    var xy = MapLatLonToXY(DegToRad(lat), DegToRad(lon), UTMCentralMeridian(zone));
 
     /* Adjust easting and northing for UTM system. */
     xy[0] = (xy[0] * UTMScaleFactor) + FALSE_EASTING;

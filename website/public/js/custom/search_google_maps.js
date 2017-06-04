@@ -215,7 +215,7 @@ function get_scale_for_zoomlevel(level) {
     var rec_zoom = level - 1;
     var rect_scale = base_scale / Math.pow(2, rec_zoom);
     console.log("calculated scale: " + rect_scale);
-    return 1000;
+    return rect_scale;
 }
 
 /// Returns the initial coordinates for drawing the map
