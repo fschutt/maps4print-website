@@ -214,7 +214,6 @@ function get_scale_for_zoomlevel(level) {
     var base_scale = 50000000; // scale at zoomlevel 2, 100 million
     var rec_zoom = level - 1;
     var rect_scale = base_scale / Math.pow(2, rec_zoom);
-    console.log("calculated scale: " + rect_scale);
     return rect_scale;
 }
 
@@ -228,7 +227,8 @@ Map.prototype.get_initial_coordinates = function() {
     var total_map_meter_horz = (this.width_mm / 1000) * this.scale;
     var utm_result = LatLonToUTMXY(this.lat, this.lon);
 
-    console.log(utm_result);
+    console.log(total_map_meter_vert);
+    console.log(total_map_meter_horz);
 
     var north_utm = utm_result.y + (total_map_meter_vert / 2);
     var south_utm = utm_result.y - (total_map_meter_vert / 2);

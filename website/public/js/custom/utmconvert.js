@@ -318,5 +318,5 @@ function UTMXYToLatLon(x, y, zone) {
 
     var latlon = MapXYToLatLon(x, y, UTMCentralMeridian(zone));
 
-    return { lat: latlon[0], lon: latlon[1] };
+    return { lat: RadToDeg(latlon[0]), lon: RadToDeg(latlon[1]) };
 }
