@@ -24,9 +24,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
+
 var pi = Math.PI;
 
-/* Ellipsoid model constants (actual values here are for WGS84) */
+// Ellipsoid model constants (actual values here are for WGS84)
 var sm_a = 6378137.0;
 var sm_b = 6356752.314;
 var sm_EccSquared = 6.69437999013e-03;
@@ -35,56 +36,18 @@ var UTMScaleFactor = 0.9996;
 var FALSE_NORTHING = 10000000.0;
 var FALSE_EASTING = 500000.0;
 
-/*
-* DegToRad
-*
-* Converts degrees to radians.
-*
-*/
-function DegToRad (deg)
-{
-    return (deg / 180.0 * pi)
-}
+/// Converts degrees to radians.
+function DegToRad(deg) { return (deg / 180.0 * pi) }
 
+/// Converts radians to degrees.
+function RadToDeg(rad) { return (rad / pi * 180.0) }
 
+/// Computes the ellipsoidal distance from the equator to a point at a
+/// given latitude
+/// phi - Latitude of the point, in radians
+/// Returns:  The ellipsoidal distance of the point from the equator, in meters
+function ArcLengthOfMeridian(phi) {
 
-
-/*
-* RadToDeg
-*
-* Converts radians to degrees.
-*
-*/
-function RadToDeg (rad)
-{
-    return (rad / pi * 180.0)
-}
-
-
-
-
-/*
-* ArcLengthOfMeridian
-*
-* Computes the ellipsoidal distance from the equator to a point at a
-* given latitude.
-*
-* Reference: Hoffmann-Wellenhof, B., Lichtenegger, H., and Collins, J.,
-* GPS: Theory and Practice, 3rd ed.  New York: Springer-Verlag Wien, 1994.
-*
-* Inputs:
-*     phi - Latitude of the point, in radians.
-*
-* Globals:
-*     sm_a - Ellipsoid model major axis.
-*     sm_b - Ellipsoid model minor axis.
-*
-* Returns:
-*     The ellipsoidal distance of the point from the equator, in meters.
-*
-*/
-function ArcLengthOfMeridian (phi)
-{
     var alpha, beta, gamma, delta, epsilon, n;
     var result;
 
@@ -120,51 +83,16 @@ function ArcLengthOfMeridian (phi)
     return result;
 }
 
+// Determines the central meridian for the given UTM zone.
+// zone - An integer value designating the UTM zone, range [1,60].
+function UTMCentralMeridian(zone) { return DegToRad (-183.0 + (zone * 6.0)); }
 
+/// Computes the footpoint latitude for use in converting transverse
+/// Mercator coordinates to ellipsoidal coordinates.
+/// y - The UTM northing coordinate, in meters.
+/// Returns: The footpoint latitude, in radians.
+function FootpointLatitude(y) {
 
-/*
-* UTMCentralMeridian
-*
-* Determines the central meridian for the given UTM zone.
-*
-* Inputs:
-*     zone - An integer value designating the UTM zone, range [1,60].
-*
-* Returns:
-*   The central meridian for the given UTM zone, in radians, or zero
-*   if the UTM zone parameter is outside the range [1,60].
-*   Range of the central meridian is the radian equivalent of [-177,+177].
-*
-*/
-function UTMCentralMeridian (zone)
-{
-    var cmeridian;
-
-    cmeridian = DegToRad (-183.0 + (zone * 6.0));
-
-    return cmeridian;
-}
-
-
-
-/*
-* FootpointLatitude
-*
-* Computes the footpoint latitude for use in converting transverse
-* Mercator coordinates to ellipsoidal coordinates.
-*
-* Reference: Hoffmann-Wellenhof, B., Lichtenegger, H., and Collins, J.,
-*   GPS: Theory and Practice, 3rd ed.  New York: Springer-Verlag Wien, 1994.
-*
-* Inputs:
-*   y - The UTM northing coordinate, in meters.
-*
-* Returns:
-*   The footpoint latitude, in radians.
-*
-*/
-function FootpointLatitude (y)
-{
     var y_, alpha_, beta_, gamma_, delta_, epsilon_, n;
     var result;
 
@@ -203,33 +131,16 @@ function FootpointLatitude (y)
     return result;
 }
 
+/// Converts a latitude/longitude pair to x and y coordinates in the
+/// Transverse Mercator projection.  Note that Transverse Mercator is not
+/// the same as UTM; a scale factor is required to convert between them.
+/// phi - Latitude of the point, in radians.
+/// lambda - Longitude of the point, in radians.
+/// lambda0 - Longitude of the central meridian to be used, in radians.
+/// Returns: [x, y] (easting, northing) - a 2-element array containing the 
+/// x and y coordinates
+function MapLatLonToXY(phi, lambda, lambda0) {
 
-
-/*
-* MapLatLonToXY
-*
-* Converts a latitude/longitude pair to x and y coordinates in the
-* Transverse Mercator projection.  Note that Transverse Mercator is not
-* the same as UTM; a scale factor is required to convert between them.
-*
-* Reference: Hoffmann-Wellenhof, B., Lichtenegger, H., and Collins, J.,
-* GPS: Theory and Practice, 3rd ed.  New York: Springer-Verlag Wien, 1994.
-*
-* Inputs:
-*    phi - Latitude of the point, in radians.
-*    lambda - Longitude of the point, in radians.
-*    lambda0 - Longitude of the central meridian to be used, in radians.
-*
-* Outputs:
-*    xy - A 2-element array containing the x and y coordinates
-*         of the computed point.
-*
-* Returns:
-*    The function does not return a value.
-*
-*/
-function MapLatLonToXY (phi, lambda, lambda0, xy)
-{
     var N, nu2, ep2, t, t2, l;
     var l3coef, l4coef, l5coef, l6coef, l7coef, l8coef;
     var tmp;
@@ -270,56 +181,32 @@ function MapLatLonToXY (phi, lambda, lambda0, xy)
     l8coef = 1385.0 - 3111.0 * t2 + 543.0 * (t2 * t2) - (t2 * t2 * t2);
 
     /* Calculate easting (x) */
-    xy[0] = N * Math.cos (phi) * l
+    var easting = N * Math.cos (phi) * l
     + (N / 6.0 * Math.pow (Math.cos (phi), 3.0) * l3coef * Math.pow (l, 3.0))
     + (N / 120.0 * Math.pow (Math.cos (phi), 5.0) * l5coef * Math.pow (l, 5.0))
     + (N / 5040.0 * Math.pow (Math.cos (phi), 7.0) * l7coef * Math.pow (l, 7.0));
 
     /* Calculate northing (y) */
-    xy[1] = ArcLengthOfMeridian (phi)
+    var northing = ArcLengthOfMeridian(phi)
     + (t / 2.0 * N * Math.pow (Math.cos (phi), 2.0) * Math.pow (l, 2.0))
     + (t / 24.0 * N * Math.pow (Math.cos (phi), 4.0) * l4coef * Math.pow (l, 4.0))
     + (t / 720.0 * N * Math.pow (Math.cos (phi), 6.0) * l6coef * Math.pow (l, 6.0))
     + (t / 40320.0 * N * Math.pow (Math.cos (phi), 8.0) * l8coef * Math.pow (l, 8.0));
 
-    return;
+    return [easting, northing];
 }
 
 
+// Converts x and y coordinates in the Transverse Mercator projection to
+// a latitude/longitude pair.  Note that Transverse Mercator is not
+// the same as UTM; a scale factor is required to convert between them.
+// x - The easting of the point, in meters.
+// y - The northing of the point, in meters.
+// lambda0 - Longitude of the central meridian to be used, in radians.
+//
+// [lat, lon] as a 2-element array
+function MapXYToLatLon(x, y, lambda0) {
 
-/*
-* MapXYToLatLon
-*
-* Converts x and y coordinates in the Transverse Mercator projection to
-* a latitude/longitude pair.  Note that Transverse Mercator is not
-* the same as UTM; a scale factor is required to convert between them.
-*
-* Reference: Hoffmann-Wellenhof, B., Lichtenegger, H., and Collins, J.,
-*   GPS: Theory and Practice, 3rd ed.  New York: Springer-Verlag Wien, 1994.
-*
-* Inputs:
-*   x - The easting of the point, in meters.
-*   y - The northing of the point, in meters.
-*   lambda0 - Longitude of the central meridian to be used, in radians.
-*
-* Outputs:
-*   philambda - A 2-element containing the latitude and longitude
-*               in radians.
-*
-* Returns:
-*   The function does not return a value.
-*
-* Remarks:
-*   The local variables Nf, nuf2, tf, and tf2 serve the same purpose as
-*   N, nu2, t, and t2 in MapLatLonToXY, but they are computed with respect
-*   to the footpoint latitude phif.
-*
-*   x1frac, x2frac, x2poly, x3poly, etc. are to enhance readability and
-*   to optimize computations.
-*
-*/
-function MapXYToLatLon (x, y, lambda0, philambda)
-{
     var phif, Nf, Nfpow, nuf2, ep2, tf, tf2, tf4, cf;
     var x1frac, x2frac, x3frac, x4frac, x5frac, x6frac, x7frac, x8frac;
     var x2poly, x3poly, x4poly, x5poly, x6poly, x7poly, x8poly;
@@ -390,78 +277,38 @@ function MapXYToLatLon (x, y, lambda0, philambda)
     x8poly = 1385.0 + 3633.0 * tf2 + 4095.0 * tf4 + 1575 * (tf4 * tf2);
 
     /* Calculate latitude */
-    philambda[0] = phif + x2frac * x2poly * (x * x)
+    var c_lat = phif + x2frac * x2poly * (x * x)
     + x4frac * x4poly * Math.pow (x, 4.0)
     + x6frac * x6poly * Math.pow (x, 6.0)
     + x8frac * x8poly * Math.pow (x, 8.0);
 
     /* Calculate longitude */
-    philambda[1] = lambda0 + x1frac * x
+    var c_lon = lambda0 + x1frac * x
     + x3frac * x3poly * Math.pow (x, 3.0)
     + x5frac * x5poly * Math.pow (x, 5.0)
     + x7frac * x7poly * Math.pow (x, 7.0);
 
-    return;
+    return [c_lat, c_lon];
 }
 
+// Converts a latitude/longitude pair to x and y coordinates in the
+// Universal Transverse Mercator projection.
+// Returns Object{x, y, zone}
+function LatLonToUTMXY(lat, lon) {
 
+    var zone = Math.floor((lon + 180) / 6) + 1;
+    var xy = MapLatLonToXY(lat, lon, UTMCentralMeridian(zone));
 
-
-/*
-* LatLonToUTMXY
-*
-* Converts a latitude/longitude pair to x and y coordinates in the
-* Universal Transverse Mercator projection.
-*
-* Inputs:
-*   lat - Latitude of the point, in radians.
-*   lon - Longitude of the point, in radians.
-*   zone - UTM zone to be used for calculating values for x and y.
-*          If zone is less than 1 or greater than 60, the routine
-*          will determine the appropriate zone from the value of lon.
-*
-* Outputs:
-*   xy - A 2-element array where the UTM x and y values will be stored.
-*
-* Returns:
-*   The UTM zone used for calculating the values of x and y.
-*
-*/
-function LatLonToUTMXY (lat, lon, zone, xy)
-{
-    MapLatLonToXY (lat, lon, UTMCentralMeridian (zone), xy);
-    
     /* Adjust easting and northing for UTM system. */
     xy[0] = (xy[0] * UTMScaleFactor) + FALSE_EASTING;
     xy[1] = (xy[1] * UTMScaleFactor) + FALSE_NORTHING;
 
-    return zone;
+    return {x: xy[0], y: xy[1], zone: zone};
 }
 
-
-
-/*
-* UTMXYToLatLon
-*
-* Converts x and y coordinates in the Universal Transverse Mercator
-* projection to a latitude/longitude pair.
-*
-* Inputs:
-* x - The easting of the point, in meters.
-* y - The northing of the point, in meters.
-* zone - The UTM zone in which the point lies.
-*
-* Outputs:
-* latlon - A 2-element array containing the latitude and
-*            longitude of the point, in radians.
-*
-* Returns:
-* The function does not return a value.
-*
-*/
-function UTMXYToLatLon (x, y, zone, latlon)
-{
-    var cmeridian;
+// Converts x and y coordinates in the Universal Transverse Mercator
+// projection to a latitude/longitude pair.
+function UTMXYToLatLon(x, y, zone) {
 
     x -= FALSE_EASTING;
     x /= UTMScaleFactor;
@@ -469,104 +316,7 @@ function UTMXYToLatLon (x, y, zone, latlon)
     y -= FALSE_NORTHING;
     y /= UTMScaleFactor;
 
-    cmeridian = UTMCentralMeridian(zone);
-    MapXYToLatLon(x, y, cmeridian, latlon);
+    var latlon = MapXYToLatLon(x, y, UTMCentralMeridian(zone));
 
-    return;
-}
-
-//////////////////////////////////////////////////////////////////////////////////////////////////
-// END ORIGINAL LIBRARY
-//////////////////////////////////////////////////////////////////////////////////////////////////
-
-var UtmConverter = function() {
-// Currently no additional construction.
-};
-
-/**
-* @param {Object} args
-* @param {Array|Object} args.coord - The WGS84 coordinate as an array in the form
-*    <code>[longitude, latitude]</code> or an object in the form
-*    <code>{longitude: 0, latitude: 0}</code>.
-* @return {Object} result
-* @return {Object} result.coord - The UTM coordinate.
-* @return {Number} result.coord.x
-* @return {Number} result.coord.y
-* @return {Number} result.zone - The UTM zone.
-*/
-UtmConverter.prototype.toUtm = function(args) {
-    var coord = coordToArray(args.coord, 'longitude', 'latitude');
-    var lon = coord[0];
-    var lat = coord[1];
-
-    console.log("(toUtm) lat: " + lat + "lon: " + lon);
-    if (lon > 180) {
-        lon = 180;
-        console.log("correcting lon > 180");
-    } else if (lon < -180) {
-        lon = -180;
-        console.log("correcting lon < -180");
-    }
-
-    if (lat > 90) {
-        console.log("correcting lat > 90");
-
-        lat = 90;
-    } else if (lat < -90) {
-        console.log("correcting lat > 90");
-        lat = -90;
-    }
-
-    var zone = Math.floor((lon + 180) / 6) + 1;
-    zone = LatLonToUTMXY(DegToRad(lat), DegToRad(lon), zone, coord);
-    return {
-        coord: {x: coord[0], y: coord[1]},
-        zone: zone,
-    };
-};
-
-/**
-* @param {Object} args
-* @param {Array|Object} args.coord - The UTM coordinate as an array in the form
-*    <code>[x, y]</code> or an object in the form <code>{x: 0, y: 0}</code>.
-* @param {Object} args.coord - The UTM coordinate.
-* @param {Number} args.zone - The UTM zone.
-* @return {Object} result
-* @return {Object} result.coord - The WGS84 coordinate.
-* @return {Number} result.longitude - The longitude in degrees.
-* @return {Number} result.latitude - The latitude in degrees.
-*/
-UtmConverter.prototype.toWgs = function(args) {
-    var coord = coordToArray(args.coord, 'x', 'y');
-    var x = coord[0];
-    var y = coord[1];
-    var zone = args.zone;
-    if (zone === null || zone === undefined) {
-        throw new Error('The UTM zone must be in the range [1, 60].');
-    }
-
-    if (zone < 1) {
-        var multiples_of_180 = (-zone) / 60;
-        zone += (multiples_of_180 * 60);
-    } 
-
-    if (60 < zone) {
-        var multiples_of_180 = zone / 60;
-        zone += (multiples_of_180 * 60);
-    }
-
-    UTMXYToLatLon(x, y, zone, coord);
-    return {
-        coord: {longitude: RadToDeg(coord[1]), latitude: RadToDeg(coord[0])}
-    }
-}
-
-function coordToArray(coord, xProp, yProp) {
-    // Handle the object as an array.
-    if (coord.length === undefined) {
-        return [coord[xProp], coord[yProp]];
-    } else {
-        // Clone the coord to avoid modifying the input.
-        return Array.prototype.slice.apply(coord);
-    }
+    return { lat: latlon[0], lon: latlon[1] };
 }

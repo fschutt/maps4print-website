@@ -193,13 +193,13 @@ var FALSE_EASTING = 500000.0;
 var WGS_ELLIPSOID = { a: 6378137.0, b: 6356752.314 };
 
 /// Constructor to create a new map
-var Map = function(name, width_mm, height_mm, center_y, center_x, scale) {
+var Map = function(name, width_mm, height_mm, lat, lon, scale) {
     this.name =  name;
     this.width_mm = width_mm;
     this.height_mm = height_mm;
     this.scale = get_scale_for_zoomlevel(map.getZoom());
-    this.center_x = center_x;
-    this.center_y = center_y;
+    this.lat = lat;
+    this.lon = lon;
     this.is_locked = false;
 }
 
@@ -215,10 +215,8 @@ function get_scale_for_zoomlevel(level) {
     var rec_zoom = level - 1;
     var rect_scale = base_scale / Math.pow(2, rec_zoom);
     console.log("calculated scale: " + rect_scale);
-    return rect_scale;
+    return 1000;
 }
-
-var converter = new UtmConverter();
 
 /// Returns the initial coordinates for drawing the map
 /// This should be extended to a generic function that simply 
@@ -228,33 +226,20 @@ Map.prototype.get_initial_coordinates = function() {
 
     var total_map_meter_vert = (this.height_mm / 1000) * this.scale;
     var total_map_meter_horz = (this.width_mm / 1000) * this.scale;
-
-    console.log(total_map_meter_horz);
-    console.log(total_map_meter_vert);
-
-    var wgs_coord = [this.center_x, this.center_y];
-    var utm_result = converter.toUtm({coord: wgs_coord});
+    var utm_result = LatLonToUTMXY(this.lat, this.lon);
 
     console.log(utm_result);
 
-    var north_utm = utm_result.coord.y + (total_map_meter_vert / 2);
-    var south_utm = utm_result.coord.y - (total_map_meter_vert / 2);
-    var east_utm = utm_result.coord.x + (total_map_meter_horz / 2);
-    var west_utm = utm_result.coord.x - (total_map_meter_horz / 2);
+    var north_utm = utm_result.y + (total_map_meter_vert / 2);
+    var south_utm = utm_result.y - (total_map_meter_vert / 2);
+    var east_utm = utm_result.x + (total_map_meter_horz / 2);
+    var west_utm = utm_result.x - (total_map_meter_horz / 2);
 
-    // todo: 180 deg area may have problems
+    var north_east_deg = UTMXYToLatLon(east_utm, north_utm, utm_result.zone);
+    var south_west_deg = UTMXYToLatLon(west_utm, south_utm, utm_result.zone);
 
-    console.log([[north_utm, east_utm], [south_utm, west_utm]]);
-
-    var north_east_deg = converter.toWgs({ 
-        coord: {x: east_utm, y: north_utm}, 
-        zone: utm_result.zone });
-    var south_west_deg = converter.toWgs({ 
-        coord: {x: west_utm, y: south_utm}, 
-        zone: utm_result.zone });
-
-    return [[north_east_deg.coord.latitude, north_east_deg.coord.longitude], 
-            [south_west_deg.coord.latitude, south_west_deg.coord.longitude]];
+    return [[north_east_deg.lat, north_east_deg.lon], 
+            [south_west_deg.lat, south_west_deg.lon]];
 }
 
 /*
@@ -311,7 +296,6 @@ function add_map() {
 
     var map_ordered = new Map("", 210, 297, map.getCenter().lat, map.getCenter().lng, 2000000);
     var coords_init = map_ordered.get_initial_coordinates();
-    console.log(coords_init);
 
     var map_rect = L.rectangle(coords_init, {color: "#1c92f2", weight: 2}).addTo(map);
 

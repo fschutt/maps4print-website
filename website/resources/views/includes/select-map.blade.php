@@ -45,13 +45,19 @@
         @lang('editor.next_step')
     </a>
 </div>
-
+<!-- <script type="text/javascript" src="{{ URL::asset('js/leaflet/proj4.min.js')}}"></script>  -->
+<!-- <script type="text/javascript" src="{{ URL::asset('js/leaflet/proj4leaflet.js')}}"></script> -->
 <script type="text/javascript">
-    // var map = L.map('mapid').setView([35.60371874069731, -3.8671875000000004], 19);
+/*
+    var crs = new L.Proj.CRS('EPSG:3395', 
+        '+lon_0=0 +proj=merc +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +datum=WGS84 +units=m +no_defs',
+        {resolutions: [8192, 4096, 2048] }
+    );
+*/
     var map = L.map('mapid', {
             center: [30.60371874069731, 3.8671875000000004],
             format: 'jpg80',
-            zoom: 10,
+            zoom: 2,
             minZoom: 2,
             maxZoom: 16,
             attributionControl: false,
@@ -60,7 +66,8 @@
             unloadInvisibleTiles: false,
             maxBoundsViscosity: 1.0,
             continuousWorld: false,
-            noWrap: true
+            worldCopyJump: true,
+            noWrap: true,
         });
     // map.setMaxBounds([[90, -180], [-90, 180]]);
     map.zoomControl.setPosition('topright');
