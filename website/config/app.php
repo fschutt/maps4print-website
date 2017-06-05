@@ -62,6 +62,8 @@ return [
         Laravel\Socialite\SocialiteServiceProvider::class,
         // For "HTML" and "Form" helpers
         Collective\Html\HtmlServiceProvider::class,
+        // Braintree service provider
+        Laravel\Cashier\CashierServiceProvider::class,
     ],
 
     // class aliases

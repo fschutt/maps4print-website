@@ -9,6 +9,11 @@ return [
                                 und manuelle Kartographie auf Wunsch.',
     'app_lang'              => 'de',
 
+    'website_not_found'     => 'Website nicht gefunden',
+    'website_not_found_desc'=> "Unter der eingegebenen Adresse konnten wir leider keine Seite finden. 
+                                Bitte überprüfen Sie die Adresse auf Tippfehler oder versuchen Sie 
+                                einen anderen Link.",
+
     /* Front page*/
     'hero_title_heading'    => 'Karten für Groß und Klein',
     'hero_title_desc'       => 'Maps4Print ist ein Online-Kartografiedienst, der Ihnen die

@@ -9,6 +9,10 @@ return [
                                 custom GPX tracks and manual cartography',
     'app_lang'              => 'en',
 
+    'website_not_found'     => 'Website not found',
+    'website_not_found_desc'=> "We couldn't find the page for this adress. Please check the adress
+                                for typos or try another link.",
+
     /* Front page*/
     'hero_title_heading'    => 'Custom maps for everyone',
     'hero_title_desc'       => "Maps4Print is an online cartography service helping you to get custom,

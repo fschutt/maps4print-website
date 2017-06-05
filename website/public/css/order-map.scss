@@ -19,7 +19,13 @@
             padding-top: $offset-regular;   
             max-width: $max-desktop-text-width;
             display: flex;
+            flex-direction: column;
             width: 100%;
+
+            #credit-card-provider{
+                display: flex;
+                flex-direction: row;
+            }
         }
     }
 }
