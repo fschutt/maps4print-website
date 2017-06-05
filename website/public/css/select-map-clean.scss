@@ -370,29 +370,6 @@
                     }
                 }
             }
-
-            #m4p-order-next-step {
-                display: flex;
-                text-decoration: none;
-                color: $white;
-                background-color: $middle-blue;
-                padding: 0.5em;
-                text-align: center;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 1.2em;
-
-                &:hover {
-                    background-color: $dark-blue;
-                }
-
-                &.disabled {
-                    background-color: #ddd;
-                    color: #aaa;
-                    pointer-events: none;
-                }
-            }
         }
 
     }

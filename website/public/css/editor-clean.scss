@@ -22,13 +22,20 @@
         width: 100%;
         max-width: $max-desktop-text-width;
 
-        h3 {
+        &>a {
+            text-decoration: none;
+            padding: 0px;
+            margin: 0px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            &>h3 {
+                color: #227bd3;
+                margin-right: 1em;
 
-            color: #227bd3;
-            margin-right: 1em;
-
-            &:not(.active){
-                color: #cfcfcf;
+                &:not(.active){
+                    color: #cfcfcf;
+                }
             }
         }
     }
@@ -37,5 +44,28 @@
 @media(max-width: 800px){
     #m4p-order-process{
         display: none;
+    }
+}
+
+#m4p-order-next-step {
+    display: flex;
+    text-decoration: none;
+    color: $white;
+    background-color: $middle-blue;
+    padding: 0.5em;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2em;
+
+    &:hover {
+        background-color: $dark-blue;
+    }
+
+    &.disabled {
+        background-color: #ddd;
+        color: #aaa;
+        pointer-events: none;
     }
 }

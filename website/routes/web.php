@@ -4,7 +4,7 @@ Route::group(['middleware' => 'web'], function() {
 
     /// Public routes
     Route::get('/', function ()                         { return view('main'); });
-    Route::get('/editor', function ()                   { return view('editor/select-map'); });
+    Route::get('/editor', function ()                   { return Redirect::to('editor/select-map'); });
     Route::get('/editor/select-map', function ()        { return view('editor/select-map'); });
     Route::get('/editor/select-style', function ()      { return view('editor/select-style'); });
     Route::get('/editor/order-map', function ()         { return view('editor/order-map'); });

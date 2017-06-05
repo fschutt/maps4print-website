@@ -9,7 +9,7 @@
         @endif
     </section>
     <section>
-        <a href="{{ url('/editor') }}">@lang('login.editor')</a>
+        <a href="{{ url('/editor/select-map') }}">@lang('login.editor')</a>
         <a href="{{ url('/services') }}">@lang('login.services')</a>
 
         @if (Auth::check())

@@ -47,8 +47,8 @@
     <div id="m4p-checkout-errors"></div>
     <a href="javascript:void(0)" id="m4p-order-next-step" class="round-corners-all disabled noselect" 
     onclick="proceed_checkout()">
-    @lang('editor.next_step')
-</a>
+        @lang('editor.next_step')
+    </a>
 </div>
 <!-- <script type="text/javascript" src="{{ URL::asset('js/leaflet/proj4.min.js')}}"></script>  -->
 <!-- <script type="text/javascript" src="{{ URL::asset('js/leaflet/proj4leaflet.js')}}"></script> -->

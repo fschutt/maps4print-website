@@ -1,0 +1,25 @@
+@import "vars";
+
+#order-switch {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    flex: 1 0 auto;
+    min-height: 100%;
+    height: 100%;
+    .order-switch-page {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        flex: 1 0 auto;
+        min-height: 100%;
+        height: 100%;
+        #m4p-order-map-container {
+            padding-top: $offset-regular;   
+            max-width: $max-desktop-text-width;
+            display: flex;
+            width: 100%;
+        }
+    }
+}

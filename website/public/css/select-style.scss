@@ -27,21 +27,21 @@
                 flex-direction: column;
                 justify-content: stretch;
                 width: 100%;
-                height: auto;
-                min-height: 300px;
+                height: 300px;
                 background-color: $dark-grey;
                 color: $white;
                 margin-bottom: $offset-regular;
-                padding: $offset-regular;
                 &>div {
                     display: flex;
                     flex-direction: row;
-                    margin-top: $offset-regular / 4;
                     justify-content: stretch;
+                    height: 100%;
                     .image-slider {
                         display: flex;
+                        flex-direction: column;
                         flex: 3;
                         position: relative;
+                        align-items: center;
                         background-color: green;
                         .image-slider-controls {
                             &>i {
@@ -49,8 +49,8 @@
                                 z-index: 4;
                                 background-color: $white;
                                 color: $dark-grey;
-                                top: 50%;
-
+                                top: 45%;
+                                padding: 2.5%;
                                 &.left {
                                     left: 0px;
                                 }
@@ -58,6 +58,15 @@
                                     right: 0px;
                                 }
                             }
+                        }
+                        .zoom-control {
+                            position: absolute;
+                            z-index: 4;
+                            background-color: $white;
+                            color: $dark-grey;
+                            padding: $offset-regular / 4;
+                            bottom: $offset-regular / 2;
+                            left: $offset-regular / 2;
                         }
                         .images {
                             display: flex;  
@@ -71,12 +80,30 @@
                     }
 
                     .style-description {
+                        padding-top: $offset-regular;
                         display: flex;
                         flex: 5;
                         flex-direction: column;
                         height: 100%;
                         justify-content: space-between;
+                        position: relative;
+                        &:before {
+                            content:'';
+                            position:absolute;
+                            top:0; left:0;
+                            z-index: 2;
+                            width:50%; height:100%;
+                            background-color: $dark-grey;
+                            -webkit-transform-origin:0% 0%;
+                            -ms-transform-origin:0% 0%;
+                            transform-origin:0% 0%;
+                            -webkit-transform:skewX(-3deg);
+                            -ms-transform:skewX(-3deg);
+                            transform:skewX(-3deg);
+                        }
+
                         .top {
+                            z-index: 4;
                             padding: $offset-regular;
                             padding-top: 0px;
                             margin-bottom: $offset-regular;
@@ -88,26 +115,39 @@
 
                         .bottom {
                             display: flex;
-                            padding-left: $offset-regular;
+                            flex-direction: row;
+                            justify-content: space-between;
+                            align-items: flex-start;
+                            z-index: 4;
                             margin: 0px;
-                            margin-bottom: $offset-regular;
+                            padding-bottom: $offset-regular;
                             &>pre {
+                                margin-top: auto;
+                                margin-bottom: auto;
+                                margin-left: $offset-regular;
                                 font-family: monospace;
+                                font-size: 14px;
                                 font-weight: bold;
                                 padding: 2px 6px;
                                 background-color: $white;
                                 color: $dark-grey;
                             }
+                            &>h4 {
+                                font-size: 32px;
+                                margin-right: $offset-regular;
+                            }
                         }
                     }
 
                     .style-options {
+
                         display: flex;
                         flex: 2;
-                        max-width: 200px;
+                        max-width: 250px;
                         flex-direction: column;
-
-                        select {
+                        padding-right: $offset-regular;
+                        padding-top: $offset-regular / 2;
+                        &>select {
 
                             border-color: inherit;
                             -webkit-box-shadow: none;
@@ -119,8 +159,7 @@
                             border-radius: 3px;
                             font-size: 1em;
                             width: 100%;
-                            border: 1px solid #bbb;
-                            padding: 2px 5px;
+                            padding: 5px 5px;
                             box-shadow: 0 2px 1px 0 rgba(0,0,0,0.2);
                             background-color:white;
                             background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAQAAABKfvVzAAAAJUlEQVR4AWMYoWAUNDD8R4MNpGlpIM2WBtIc1kCSX4BwOIFRAACnLhjt0YEV0gAAAABJRU5ErkJggg==');
@@ -158,6 +197,17 @@
                             }
                         }
                     }
+                }
+            }
+
+            #checkout-container {
+                display: flex;
+                flex-direction: row;
+                justify-content: flex-end;
+                align-items: flex-end;
+                &>a {
+                    max-width: 400px;
+                    min-width: 300px;
                 }
             }
         }

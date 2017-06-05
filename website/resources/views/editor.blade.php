@@ -15,9 +15,15 @@
 <!-- tracking header-->
 <div id="m4p-order-process" class="shadow">
     <div>
-        <h3>@lang('editor.choose_map')</h3>
-        <h3>@lang('editor.select_style')</h3>
-        <h3>@lang('editor.order_map')</h3>
+        <a href="{{ url('/editor/select-map') }}">
+            <h3 {{ (Request::is('editor/select-map') ? 'class=active' : '') }}>@lang('editor.choose_map')</h3>
+        </a>
+        <a href="{{ url('/editor/select-style') }}">
+        <h3 {{ (Request::is('editor/select-style') ? 'class=active' : '') }}>@lang('editor.select_style')</h3>
+        </a>
+        <a href="{{ url('/editor/order-map') }}">
+        <h3 {{ (Request::is('editor/order-map') ? 'class=active' : '') }}>@lang('editor.order_map')</h3>
+        </a>
     </div>
 </div>
 <!-- end tracking header-->

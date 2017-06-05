@@ -7,13 +7,13 @@
 <div id="m4p-select-style">
 	<!--Map section-->
 	<section id="1">
-		<h3>Karte 1</h3>
 		<div>
-			<div class="image-slider round-corners-all">
+			<div class="image-slider">
 				<div class="image-slider-controls">
 					<i class="material-icons left">keyboard_arrow_left</i>
 					<i class="material-icons right">keyboard_arrow_right</i>
 				</div>
+				<i class="material-icons zoom-control">zoom_in</i>
 				<div class="images">
 					<img id="img_s1_1" src="test.png" />
 					<img id="img_s1_2" src="test.png" />
@@ -23,6 +23,7 @@
 			</div>
 			<div class="style-description">
 				<div class="top">
+					<h3>Karte 1</h3>
 					<h4>Kartenstil "München"</h4>
 					<p>Ein klassischer Ortsplan-Stil, vorgesehen für Stadtkarten, 
 					   Faltkarte. Die Karte wurde von uns sehr detailliert ausgearbeitet und mit 
@@ -33,6 +34,7 @@
 				</div>
 				<div class="bottom">
 					<pre>Maßstab: 5.000 - 10.000</pre>
+					<h4>59€</h4>
 				</div>
 			</div>
 			<div class="style-options">
@@ -77,5 +79,10 @@
 			</div>
 		</div>
 	</section>
+
+	<div id="checkout-container">
+		<a href="javascript:void(0)" id="m4p-order-next-step" class="round-corners-all noselect" 
+		   onclick="proceed_checkout()">@lang('editor.next_step')</a>
+	</div>
 </div>
 @endsection
