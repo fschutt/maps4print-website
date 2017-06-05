@@ -310,11 +310,8 @@ function LatLonToUTMXY(lat, lon) {
 // projection to a latitude/longitude pair.
 function UTMXYToLatLon(x, y, zone) {
 
-    x -= FALSE_EASTING;
-    x /= UTMScaleFactor;
-
-    y -= FALSE_NORTHING;
-    y /= UTMScaleFactor;
+    x = (x - FALSE_EASTING) / UTMScaleFactor;
+    y = (y - FALSE_NORTHING) / UTMScaleFactor;
 
     var latlon = MapXYToLatLon(x, y, UTMCentralMeridian(zone));
 

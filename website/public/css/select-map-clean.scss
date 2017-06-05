@@ -237,6 +237,9 @@
                 ul#m4p-map-list {
                     list-style-type: none;
                     padding: 0px;
+                    -webkit-flex: 1 1 auto;
+                    overflow-y: auto;
+                    height: 0px;
 
                     li {
                        display: flex;
@@ -442,6 +445,13 @@
                 flex: 1 0 auto;
 
                 #m4p-map-list-container {
+                    ul#m4p-map-list {
+                        list-style-type: none;
+                        padding: 0px;
+                        -webkit-flex: 1 0 auto;
+                        overflow-y: auto;
+                        height: auto;
+                    }
                     #m4p-order-add-map {
                         max-width: none;
                         padding: $offset-regular / 2;

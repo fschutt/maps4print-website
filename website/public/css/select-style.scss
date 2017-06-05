@@ -1,0 +1,166 @@
+@import "vars";
+
+#order-switch {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    flex: 1 0 auto;
+    min-height: 100%;
+    .order-switch-page {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        flex: 1 0 auto;
+        min-height: 100%;
+        #m4p-select-style {
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            width: 100%;
+            flex: 1 0 auto;
+            min-height: 100%;
+            max-width: $max-desktop-text-width;
+            margin: 0 auto;
+            margin-top: $offset-regular;
+            &>section {
+                display: flex;
+                flex-direction: column;
+                justify-content: stretch;
+                width: 100%;
+                height: auto;
+                min-height: 300px;
+                background-color: $dark-grey;
+                color: $white;
+                margin-bottom: $offset-regular;
+                padding: $offset-regular;
+                &>div {
+                    display: flex;
+                    flex-direction: row;
+                    margin-top: $offset-regular / 4;
+                    justify-content: stretch;
+                    .image-slider {
+                        display: flex;
+                        flex: 3;
+                        position: relative;
+                        background-color: green;
+                        .image-slider-controls {
+                            &>i {
+                                position: absolute;
+                                z-index: 4;
+                                background-color: $white;
+                                color: $dark-grey;
+                                top: 50%;
+
+                                &.left {
+                                    left: 0px;
+                                }
+                                &.right {
+                                    right: 0px;
+                                }
+                            }
+                        }
+                        .images {
+                            display: flex;  
+                            flex-direction: column;
+                            z-index: 1;
+                            &>img {
+                                display: flex;
+                                flex-direction: row;
+                            }
+                        }
+                    }
+
+                    .style-description {
+                        display: flex;
+                        flex: 5;
+                        flex-direction: column;
+                        height: 100%;
+                        justify-content: space-between;
+                        .top {
+                            padding: $offset-regular;
+                            padding-top: 0px;
+                            margin-bottom: $offset-regular;
+                            &>p {
+                                font-size: 1em;
+                                line-height: 1.2em;
+                            }
+                        }
+
+                        .bottom {
+                            display: flex;
+                            padding-left: $offset-regular;
+                            margin: 0px;
+                            margin-bottom: $offset-regular;
+                            &>pre {
+                                font-family: monospace;
+                                font-weight: bold;
+                                padding: 2px 6px;
+                                background-color: $white;
+                                color: $dark-grey;
+                            }
+                        }
+                    }
+
+                    .style-options {
+                        display: flex;
+                        flex: 2;
+                        max-width: 200px;
+                        flex-direction: column;
+
+                        select {
+
+                            border-color: inherit;
+                            -webkit-box-shadow: none;
+                            box-shadow: none;
+                            -webkit-appearance: none;
+                            -moz-appearance: none;
+                            appearance: none;
+                            border:none;
+                            border-radius: 3px;
+                            font-size: 1em;
+                            width: 100%;
+                            border: 1px solid #bbb;
+                            padding: 2px 5px;
+                            box-shadow: 0 2px 1px 0 rgba(0,0,0,0.2);
+                            background-color:white;
+                            background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAQAAABKfvVzAAAAJUlEQVR4AWMYoWAUNDD8R4MNpGlpIM2WBtIc1kCSX4BwOIFRAACnLhjt0YEV0gAAAABJRU5ErkJggg==');
+                            background-position: right;
+                            background-repeat: no-repeat;
+
+                            &>option {
+                              background: $white;
+                              border: none;
+                              outline: none;
+                              padding: 2px 5px;
+                            }
+
+                            &:hover {
+                                box-shadow: 0 1px 1px 0 rgba(0,0,0,0.1);
+                            }
+
+                            &::-ms-expand {
+                              display:none;
+                            }
+                        }
+
+                        &>span {
+                            display: flex;
+                            flex-direction: row;
+                            align-items: center;
+                            line-height: 1.2em;
+                            font-size: 1em;
+                            &>i {
+                                margin-top: 2px;
+                            }
+
+                            &>p {
+                                margin-left: $offset-regular / 4;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+

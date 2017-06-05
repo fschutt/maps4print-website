@@ -227,8 +227,7 @@ Map.prototype.get_initial_coordinates = function() {
     var total_map_meter_horz = (this.width_mm / 1000) * this.scale;
     var utm_result = LatLonToUTMXY(this.lat, this.lon);
 
-    console.log(total_map_meter_vert);
-    console.log(total_map_meter_horz);
+    console.log(this);
 
     var north_utm = utm_result.y + (total_map_meter_vert / 2);
     var south_utm = utm_result.y - (total_map_meter_vert / 2);
@@ -294,7 +293,7 @@ function add_map() {
     var map_id = last_map_id;
     last_map_id += 1;
 
-    var map_ordered = new Map("", 210, 297, map.getCenter().lat, map.getCenter().lng, 2000000);
+    var map_ordered = new Map("", 297, 210, map.getCenter().lat, map.getCenter().lng, 2000000);
     var coords_init = map_ordered.get_initial_coordinates();
 
     var map_rect = L.rectangle(coords_init, {color: "#1c92f2", weight: 2}).addTo(map);
@@ -370,7 +369,15 @@ function add_map() {
 
     // store visual representation reference + order details in the map list
     order_process_maps[map_id] = { data: map_ordered, 
-                                   leaflet: map_rect, };
+                                   leaflet: map_rect,
+                                   markers: {
+                                        mm: marker_mm,
+                                        tl: marker_tl,
+                                        tr: marker_tr,
+                                        br: marker_br,
+                                        bl: marker_bl,
+                                   } 
+                                 };
     check_more_than_one_map();
 }
 
@@ -380,6 +387,11 @@ function remove_map(map_id) {
     if (map_id > -1) {
         // todo: remove markers
         map.removeLayer(order_process_maps[map_id].leaflet);
+        map.removeLayer(order_process_maps[map_id].markers.mm);
+        map.removeLayer(order_process_maps[map_id].markers.tl);
+        map.removeLayer(order_process_maps[map_id].markers.tr);
+        map.removeLayer(order_process_maps[map_id].markers.br);
+        map.removeLayer(order_process_maps[map_id].markers.bl);
         map_list_div.removeChild(document.getElementById(map_id));
         order_process_maps[map_id].data = null;
     }
@@ -418,29 +430,61 @@ function map_edit_scale(event, map_id) {
 
 /// Callback function for markers
 function marker_drag_callback(e) {
-    var marker_id = e.target._myId.split("_");
-    console.log(marker_id);
-    // var latlon = e.target;
+
     // get what and how the marker was dragged
-    // reverse calculate the millimeter that changed / center that changed
-    // update map data
-    // get coordinates
-    // rect.setBounds(<LatLngBounds> latLngBounds) - updates screen
+    var marker_id = e.target._myId.split("_");
+    var lat = e.target._latlng.lat;
+    var lon = e.target._latlng.lng;
+    var map_data = order_process_maps[marker_id[2]];
+
+    var map_center = map_data.leaflet.getCenter();
+
+    /// change the leaflet data
+    if (marker_id[0] == 'middle' && marker_id[1] == 'middle') {
+        map_data.data.lat = lat;
+        map_data.data.lng = lon;
+    } else if (marker_id[0] == 'top') {
+        var delta_lat = lat - map_center.lat;
+
+    } else if (marker_id[0] == 'bottom') {
+        var delta_lat = map_center.lat - lat;
+    }
+
+    if (marker_id[1] == 'left') {
+        var delta_lon = map_center.lng - lon;
+
+    } else if (marker_id[1] == 'right') {
+        var delta_lon = lon - map_center.lng;
+
+    }
+
+    update_map_leaflet(marker_id[2]);
+    update_map_sidebar(marker_id[2]);
 }
 
 /// Updates the map sidebar (scale, width, height), handles HTML updating (todo)
 function update_map_sidebar(map_id) {
+    console.log("map_div_to_update");
+    let map_div_to_update = document.getElementById(mapid);
+    console.log(map_div_to_update);
     // body...
 }
 
-/// Updates the map in the view (todo)
+/// Updates the map in the view as well as markers
 function update_map_leaflet(map_id) {
-    // body...
-}
+    /// redraw rect + markers
+    var map_to_change = order_process_maps[map_id];
+    var new_bounds = map_to_change.data.get_initial_coordinates();
+    map_to_change.leaflet.setBounds(new_bounds);
 
-/// Updates the leaflet markers (todo)
-function update_markers_leaflet(map_id) {
-    // body...
+    var map_center = [((new_bounds[0][0] + new_bounds[1][0]) / 2),
+                      ((new_bounds[0][1] + new_bounds[1][1]) / 2)];
+    map_to_change.markers.mm.setLatLng(map_center);
+
+    map_to_change.markers.tl.setLatLng([new_bounds[0][0], new_bounds[1][1]]);
+    map_to_change.markers.tr.setLatLng([new_bounds[0][0], new_bounds[0][1]]);
+    map_to_change.markers.bl.setLatLng([new_bounds[1][0], new_bounds[0][1]]);
+    map_to_change.markers.br.setLatLng([new_bounds[1][0], new_bounds[1][1]]);
 }
 
 /// Activates (draws a blue border) around the active map
