@@ -1,5 +1,12 @@
 @import "vars";
 
+$order-line-padding: 4px;
+
+dd, dt, dl, input{
+    font-family: "Roboto", sans-serif;
+    font-size: 1em;
+}
+
 #order-switch {
     display: flex;
     flex-direction: row;
@@ -15,17 +22,123 @@
         flex: 1 0 auto;
         min-height: 100%;
         height: 100%;
-        #m4p-order-map-container {
-            padding-top: $offset-regular;   
-            max-width: $max-desktop-text-width;
+        &>#m4p-order-map-container {
             display: flex;
             flex-direction: column;
             width: 100%;
-
-            #credit-card-provider{
+            max-width: $max-desktop-text-width;
+            padding-top: $offset-regular;   
+            &>#m4p-order-billing-wrapper {
                 display: flex;
                 flex-direction: row;
+                &>#m4p-billing-information {
+                    display: flex;
+                    flex: 1;
+                    flex-direction: column;
+                    padding-right: $offset-regular;
+
+                    /* line for choosing payment method*/
+                    &>#payment-method-toggle {
+                        display: flex;
+                        flex-direction: row;
+                        &>span {
+                            padding: $order-line-padding ($order-line-padding * 2);
+                            border: 1px solid $dark-blue;
+                            &:hover {
+                                background-color: $dark-blue;
+                                color: $white;
+                            }
+                            &:first-child {
+                                -webkit-border-top-left-radius: 5px;
+                                -webkit-border-bottom-left-radius: 5px;
+                                -moz-border-radius-topleft: 5px;
+                                -moz-border-radius-bottomleft: 5px;
+                                border-top-left-radius: 5px;
+                                border-bottom-left-radius: 5px;
+                            }
+                            &:not(:last-child) {
+                                margin-right: -1px;
+                            }
+                            &:last-child {
+                                -webkit-border-top-right-radius: 5px;
+                                -webkit-border-bottom-right-radius: 5px;
+                                -moz-border-radius-topright: 5px;
+                                -moz-border-radius-bottomright: 5px;
+                                border-top-right-radius: 5px;
+                                border-bottom-right-radius: 5px;
+                            }
+                        }
+                    }
+
+                    input, select {
+                        border: 1px solid $dark-blue;
+                        padding: $order-line-padding ($order-line-padding * 2);
+                    }
+
+                    select {
+                        min-width: 50px;
+                    }
+
+                    &>form {
+                        display: flex;
+                        flex-direction: column;
+                        &>div {
+                            display: flex;
+                            flex-direction: column;
+
+                            &.credit-card-extras {
+                                flex-direction: row;
+
+                                &>dl:first-child {
+                                    display: flex;
+                                    flex-direction: column;
+                                    &>div>dd {
+                                        flex: 1;
+                                    }
+                                }
+
+                                &>dl:last-child {
+                                    flex-grow: 1;
+                                    margin-left: $order-line-padding;
+                                }
+                            }
+
+                            &>dl {
+                                display: flex;
+                                flex-direction: column;
+                                &>dt {
+                                    font-size: 1em !important;
+                                    display: flex;
+                                    flex-direction: row;
+                                    font-weight: bold;
+                                    &>* {
+                                        margin-right: 2px;
+                                    }
+                                    &>label>small {
+                                        font-size: 0.75em;
+                                        color: $light-grey;
+                                    }
+                                }
+                                &>div {
+                                    display: flex;
+                                    flex-direction: row;
+                                }
+                            }
+                        }
+                    }
+                }
+                &>#m4p-customer-information {
+                    display: flex;
+                    flex-direction: column;
+                    flex: 1;
+                }
             }
         }
     }
+}
+
+.cvv-hint {
+    position: absolute;
+    font-size: 1em !important;
+    display: none;
 }

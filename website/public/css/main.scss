@@ -5,8 +5,6 @@
     margin: 0px;
     padding: 0px;
     -webkit-font-smoothing: antialiased;
-    -moz-appearance: none;
-    -webkit-appearance: none;
 }
 
 *, ::before, ::after { 
@@ -32,6 +30,89 @@ body {
     &>div, &>footer {
         flex-shrink: 0; /* Chrome flex-shrink bug */
     }
+}
+
+/*
+    for reference, inputs should always be written this way:
+    <input type="radio" name="radio-demo" id="radio-demo" value="yes" />
+    <label for="radio-demo">yes</label>
+*/
+
+/* remove standard-styles */
+input {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border:none;
+  border-radius: 0;
+  font-size: 1em;
+  width: 100%
+} 
+
+/* graceful degradation for ie8 */
+input[type='checkbox'],
+input[type='radio'] {
+  width:auto;
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+  float:left;
+  margin-right: .75em;
+  background:transparent;
+  border:none;
+}
+
+input[type='checkbox']:checked,
+input[type='checkbox']:not(:checked),
+input[type='radio']:checked,
+input[type='radio']:not(:checked) {
+  background: transparent;
+  position: relative;
+  visibility: hidden;
+  margin:0;
+  padding:0;
+}
+
+input[type='checkbox'] + label,
+input[type='radio'] + label {
+  cursor: pointer;
+}
+
+input[type='checkbox']:checked + label::before,
+input[type='checkbox']:not(:checked) + label::before,
+input[type='radio']:checked + label::before,
+input[type='radio']:not(:checked) + label::before {
+    content:' ';
+    display: inline-block;
+    width: 14px;
+    height:14px;
+    position: relative;
+    top:1px;
+    border: 1px solid #bbb;
+    background: white;
+    margin-right: 7px;
+    box-shadow: inset 0 1px 1px 0 rgba(0,0,0,.1);
+}
+
+input[type=radio]:checked + label::before,
+input[type=radio]:not(:checked) + label::before {
+  border-radius: 30px;
+}
+
+input[type='checkbox']:hover  + label::before,
+input[type='radio']:hover  + label::before {
+  background:#ddd;
+  box-shadow: inset 0 0 0 2px white;
+}
+
+input[type='checkbox']:checked  + label::before,
+input[type='radio']:checked  + label::before {
+  background: $dark-blue;
+  box-shadow: inset 0 0 0 2px white;
+}
+
+input[type=text] {
+    padding-left: $offset-regular / 2;
 }
 
 main {
@@ -78,6 +159,41 @@ textarea:focus, input:focus, textarea, input{
     outline: none;
     -webkit-box-shadow: none;
     box-shadow: none;
+}
+
+select {
+    border-color: inherit;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    border: 1px solid $dark-blue;
+    border-radius: 5px;
+    font-size: 1em;
+    width: 100%;
+    padding: 5px 5px;
+    box-shadow: none;
+    background-color:white;
+    background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAQAAABKfvVzAAAAJUlEQVR4AWMYoWAUNDD8R4MNpGlpIM2WBtIc1kCSX4BwOIFRAACnLhjt0YEV0gAAAABJRU5ErkJggg==');
+    background-position: right;
+    background-repeat: no-repeat;
+    line-height: 1.2em;
+
+    &>option {
+      background: $white;
+      border: none;
+      outline: none;
+      padding: 2px 5px;
+    }
+
+    &:hover {
+        box-shadow: 0 1px 1px 0 rgba(0,0,0,0.1);
+    }
+
+    &::-ms-expand {
+      display:none;
+    }
 }
 
 /// Header navigation bar
@@ -303,7 +419,7 @@ h5 {
     }
 }
 
-p, a, strong, label, input, li, address {
+p, a, strong, label, input, li, address, dd, dl, dt, input, select, option {
     font-style: normal;
     font-size: 1em;
     -webkit-font-smoothing: antialiased;
@@ -312,6 +428,10 @@ p, a, strong, label, input, li, address {
     padding: 0px;
     line-height: $line-height;
     font-size: $text-normal-size;
+}
+
+option {
+    font-size: 1em;
 }
 
 .flex {
@@ -389,7 +509,10 @@ input:focus::placeholder {
     justify-content: center;
     align-items: center;
     font-size: 1em;
-    margin-left: $offset-regular / 2;
+
+    &.with-margin {
+        margin-left: $offset-regular / 2;
+    }
 
     background-color: $white;
     border: 1px solid $dark-blue;

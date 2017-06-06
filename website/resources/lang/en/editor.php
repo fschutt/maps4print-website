@@ -14,4 +14,21 @@ return [
     'select_style' => '2. Select map style',
     'order_map' => '3. Order details',
     'next_step' => 'Next step',
+
+    'pay_with' => 'Pay with',
+    'credit_card' => 'Credit Card',
+    'paypal' => 'PayPal',
+    'transfer' => 'Transfer',
+    'john_doe' => 'John Doe',
+    'credit_card_number' => 'Credit card number',
+    'expiration' => 'Expiration',
+    'country' => 'Country',
+    'state' => 'State',
+    'billing_details' => 'Billing details',
+    'note' => 'Note:',
+    'vat_notice' => 'Please provide your VAT number if you are purchasing maps for a business purpose.',
+    'postal_code' => 'Postal Code',
+    'vat_id' => 'VAT ID',
+    'sample_vat_id' => '(DE000000000)',
+
 ];

@@ -140,15 +140,14 @@
                     }
 
                     .style-options {
-
                         display: flex;
                         flex: 2;
+                        width: 100%;
                         max-width: 250px;
                         flex-direction: column;
                         padding-right: $offset-regular;
                         padding-top: $offset-regular / 2;
                         &>select {
-
                             border-color: inherit;
                             -webkit-box-shadow: none;
                             box-shadow: none;
@@ -165,6 +164,7 @@
                             background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAQAAABKfvVzAAAAJUlEQVR4AWMYoWAUNDD8R4MNpGlpIM2WBtIc1kCSX4BwOIFRAACnLhjt0YEV0gAAAABJRU5ErkJggg==');
                             background-position: right;
                             background-repeat: no-repeat;
+                            line-height: 1.2em;
 
                             &>option {
                               background: $white;
@@ -208,9 +208,53 @@
                 &>a {
                     max-width: 400px;
                     min-width: 300px;
+                    width: 100%;
                 }
             }
         }
     }
 }
 
+@media only screen and (max-width: $max-desktop-text-width) {
+    #order-switch {
+        .order-switch-page {
+            #m4p-select-style {
+                margin-top: 0px;
+                &>section {
+                    height: auto;
+                    padding: 0px;
+                    &>div {
+                        flex-direction: column;
+                        padding: 0px;
+                        .image-slider {
+                            background-color: red;
+                            min-height: 300px;
+                            .image-slider-controls {
+                                padding: $offset-regular / 4;
+                            }
+                        }
+
+                        .style-description {
+                            padding: $offset-regular / 2;
+                            .top {
+                                padding: 0px;
+                            }
+                            .bottom {
+                                &>pre {
+                                    margin-left: 0px;
+                                }
+                            }
+                        }
+                        .style-options {
+                            padding: $offset-regular / 2;
+                            max-width: none;
+                        }
+                    }
+                }
+                #checkout-container {
+                    padding: $offset-regular / 2;
+                }
+            }
+        }
+    }
+}

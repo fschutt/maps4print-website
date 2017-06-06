@@ -45,6 +45,9 @@
 					<option value="roboto">Roboto Condensed</option>
 					<option value="roboto">Oswald</option>
 					<option value="roboto">Archivo Black</option>
+					<option value="roboto">Vollkorn</option>
+					<option value="roboto">Yanone Kaffesatz</option>
+					<option value="roboto">Asimov</option>
 				</select> 
 				<label for="select_1_icons">Icon Set</label>
 				<select id="select_1_icons">

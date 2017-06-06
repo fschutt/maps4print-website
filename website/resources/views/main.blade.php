@@ -48,7 +48,7 @@
                     <p>@lang('messages.hero_title_desc')</p>
                     <form>
                         <input type="text" class="input-field round-corners-all" placeholder= "@lang('messages.hero_search_text')" />
-                        <div class="button-sm search on-dark-bg round-corners-all">
+                        <div class="button-sm search on-dark-bg with-margin round-corners-all">
                             <i class="material-icons">search</i>
                         </div>
                     </form>
