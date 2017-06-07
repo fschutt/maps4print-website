@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@section('page-title')
+    @lang('contact.contact')
+@endsection
+
 @section('content')
 
 <link rel="stylesheet" href="{{ URL::asset('css/terms_of_service.css')}}">
@@ -23,11 +27,11 @@
 
     <section>
         <span>
-            <p>@lang('tos.s1_t3')</p>
+            <p>@lang('tos.s1_t3'):&nbsp;</p>
             <a href="tel:+49072745391819">@lang('tos.s1_t4') (Mo - Fr 09:00 - 15:00)</a>
         </span>
         <span>
-            <p>@lang('tos.s1_t5')</p>
+            <p>@lang('tos.s1_t5'):&nbsp;</p>
             <a href="mailto:@lang('tos.s1_t6')">@lang('tos.s1_t6')</a>
         </span>
     </section>

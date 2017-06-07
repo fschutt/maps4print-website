@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   xmlns:sketch="http://www.bohemiancoding.com/sketch/ns"
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="32"
+   height="32"
+   viewBox="0 0 32 32"
+   version="1.1"
+   id="svg2"
+   inkscape:version="0.91 r13725"
+   sodipodi:docname="google.svg">
+  <metadata
+     id="metadata59">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title>btn_google_light_focus_ios</dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <sodipodi:namedview
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1"
+     objecttolerance="10"
+     gridtolerance="10"
+     guidetolerance="10"
+     inkscape:pageopacity="0"
+     inkscape:pageshadow="2"
+     inkscape:window-width="797"
+     inkscape:window-height="480"
+     id="namedview57"
+     showgrid="false"
+     inkscape:zoom="2"
+     inkscape:cx="63.11864"
+     inkscape:cy="36.147642"
+     inkscape:window-x="324"
+     inkscape:window-y="165"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg2" />
+  <!-- Generator: Sketch 3.3.3 (12081) - http://www.bohemiancoding.com/sketch -->
+  <title
+     id="title4">btn_google_light_focus_ios</title>
+  <desc
+     id="desc6">Created with Sketch.</desc>
+  <defs
+     id="defs8">
+    <filter
+       x="-0.5"
+       y="-0.5"
+       width="2"
+       height="2"
+       filterUnits="objectBoundingBox"
+       id="filter-1">
+      <feOffset
+         dx="0"
+         dy="1"
+         in="SourceAlpha"
+         result="shadowOffsetOuter1"
+         id="feOffset11" />
+      <feGaussianBlur
+         stdDeviation="0.5"
+         in="shadowOffsetOuter1"
+         result="shadowBlurOuter1"
+         id="feGaussianBlur13" />
+      <feColorMatrix
+         values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.168 0"
+         in="shadowBlurOuter1"
+         type="matrix"
+         result="shadowMatrixOuter1"
+         id="feColorMatrix15" />
+      <feOffset
+         dx="0"
+         dy="0"
+         in="SourceAlpha"
+         result="shadowOffsetOuter2"
+         id="feOffset17" />
+      <feGaussianBlur
+         stdDeviation="0.5"
+         in="shadowOffsetOuter2"
+         result="shadowBlurOuter2"
+         id="feGaussianBlur19" />
+      <feColorMatrix
+         values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.084 0"
+         in="shadowBlurOuter2"
+         type="matrix"
+         result="shadowMatrixOuter2"
+         id="feColorMatrix21" />
+      <feMerge
+         id="feMerge23">
+        <feMergeNode
+           in="shadowMatrixOuter1"
+           id="feMergeNode25" />
+        <feMergeNode
+           in="shadowMatrixOuter2"
+           id="feMergeNode27" />
+        <feMergeNode
+           in="SourceGraphic"
+           id="feMergeNode29" />
+      </feMerge>
+    </filter>
+    <rect
+       id="path-2"
+       x="0"
+       y="0"
+       width="40"
+       height="40"
+       rx="2" />
+  </defs>
+  <g
+     id="g4227"
+     transform="matrix(1.2222222,0,0,1.2222222,-12.111111,5)">
+    <path
+       d="m 31.64,9.2045455 c 0,-0.6381819 -0.05727,-1.2518182 -0.163636,-1.8409091 l -8.476364,0 0,3.4813636 4.843636,0 C 27.635,11.97 27.000909,12.923182 26.047727,13.561364 l 0,2.258182 2.908637,0 C 30.658182,14.252727 31.64,11.945455 31.64,9.2045455 l 0,0 z"
+       id="Shape"
+       sketch:type="MSShapeGroup"
+       inkscape:connector-curvature="0"
+       style="fill:#4285f4;fill-rule:evenodd;stroke:none;stroke-width:1" />
+    <path
+       d="m 23,18 c 2.43,0 4.467273,-0.805909 5.956364,-2.180454 l -2.908637,-2.258182 c -0.805909,0.54 -1.836818,0.859091 -3.047727,0.859091 -2.344091,0 -4.328182,-1.583182 -5.035909,-3.710455 l -3.006818,0 0,2.331818 C 16.438182,15.983182 19.481818,18 23,18 l 0,0 z"
+       id="path48"
+       sketch:type="MSShapeGroup"
+       inkscape:connector-curvature="0"
+       style="fill:#34a853;fill-rule:evenodd;stroke:none;stroke-width:1" />
+    <path
+       d="m 17.964091,10.71 c -0.18,-0.54 -0.282273,-1.1168182 -0.282273,-1.71 0,-0.5931818 0.102273,-1.17 0.282273,-1.71 l 0,-2.3318182 -3.006818,0 C 14.347727,6.1731818 14,7.5477273 14,9 c 0,1.452273 0.347727,2.826818 0.957273,4.041818 L 17.964091,10.71 l 0,0 z"
+       id="path50"
+       sketch:type="MSShapeGroup"
+       inkscape:connector-curvature="0"
+       style="fill:#fbbc05;fill-rule:evenodd;stroke:none;stroke-width:1" />
+    <path
+       d="m 23,3.5795455 c 1.321364,0 2.507727,0.4540909 3.440455,1.3459091 L 29.021818,2.3440909 C 27.463182,0.89181818 25.425909,0 23,0 19.481818,0 16.438182,2.0168182 14.957273,4.9581818 L 17.964091,7.29 C 18.671818,5.1627273 20.655909,3.5795455 23,3.5795455 l 0,0 z"
+       id="path52"
+       sketch:type="MSShapeGroup"
+       inkscape:connector-curvature="0"
+       style="fill:#ea4335;fill-rule:evenodd;stroke:none;stroke-width:1" />
+    <path
+       d="M 14,0 32,0 32,18 14,18 14,0 Z"
+       id="path54"
+       sketch:type="MSShapeGroup"
+       inkscape:connector-curvature="0"
+       style="fill:none;fill-rule:evenodd;stroke:none;stroke-width:1" />
+  </g>
+</svg>

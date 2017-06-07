@@ -82,6 +82,8 @@ dd, dt, dl, input{
                     &>form {
                         display: flex;
                         flex-direction: column;
+                        max-width: 500px;
+                        margin-bottom: $offset-regular * 2;
                         &>div {
                             display: flex;
                             flex-direction: column;

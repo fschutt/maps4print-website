@@ -15,14 +15,17 @@
 <!-- tracking header-->
 <div id="m4p-order-process" class="shadow">
     <div>
-        <a href="{{ url('/editor/select-map') }}">
-            <h3 {{ (Request::is('editor/select-map') ? 'class=active' : '') }}>@lang('editor.choose_map')</h3>
+        <a href="{{ route('editor.select-map') }}">
+            <h3 {{ ((Route::is('editor.select-map') || Route::is('editor')) ? 'class=active' : '') }}>@lang('editor.choose_map') ></h3>
         </a>
-        <a href="{{ url('/editor/select-style') }}">
-        <h3 {{ (Request::is('editor/select-style') ? 'class=active' : '') }}>@lang('editor.select_style')</h3>
+        <a href="{{ route('editor.select-style') }}">
+            <h3 {{ (Route::is('editor.select-style') ? 'class=active' : '') }}>@lang('editor.select_style') ></h3>
         </a>
-        <a href="{{ url('/editor/order-map') }}">
-        <h3 {{ (Request::is('editor/order-map') ? 'class=active' : '') }}>@lang('editor.order_map')</h3>
+        <a href="{{ route('editor.login') }}">
+            <h3 {{ (Route::is('editor.login') ? 'class=active' : '') }}>@lang('editor.register_page') ></h3>
+        </a>
+        <a href="{{ route('editor.order-map') }}">
+            <h3 {{ (Route::is('editor.order-map') ? 'class=active' : '') }}>@lang('editor.order_map')</h3>
         </a>
     </div>
 </div>

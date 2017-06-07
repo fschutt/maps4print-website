@@ -3,6 +3,7 @@
 return [
 
     'app_title'             => 'Maps4Print - Order print maps online',
+    'app_title_short'       => 'Maps4Print',
     'app_keywords'          => 'osm, vector maps, cartography, online maps, karte druck',
     'app_desc'              => 'Order royalty-free vector maps with your custom, personal style 
                                 and premium cartography, starting from 66$ / £51. Free consulting, 

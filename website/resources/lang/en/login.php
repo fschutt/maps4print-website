@@ -19,4 +19,12 @@ return [
     'services' => 'Services',
     'my_account' => 'My Account',
     'logout' => 'Logout',
+    'login_with' => 'Login with third-party service',
+    'login_with_facebook' => 'Login with Facebook',
+    'login_with_twitter' => 'Login with Twitter',
+    'login_with_google' => 'Login with Google',
+    'register_with' => 'Register with third-party service',
+    'register_with_facebook' => 'Register with Facebook',
+    'register_with_twitter' => 'Register with Twitter',
+    'register_with_google' => 'Register with Google',
 ];

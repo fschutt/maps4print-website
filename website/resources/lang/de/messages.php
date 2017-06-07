@@ -3,6 +3,7 @@
 return [
 
     'app_title'             => 'Maps4Print - Printkarten online bestellen',
+    'app_title_short'       => 'Maps4Print',
     'app_keywords'          => 'osm, vektor-karte, kartographie, kartografie, online-karte, karte druck',
     'app_desc'              => 'Bestellen Sie zum günstigen Preis lizenzfreie Vektor-Karten mit 
                                 Ihrem persönlichen Stil - schon ab 59€. Inklusive Beratung, GPX-Tracks 

@@ -7,7 +7,7 @@
 <div id="m4p-order-map-container">
 	<div id="m4p-order-billing-wrapper">
 		<div id="m4p-billing-information">
-			<h2>@lang('editor.billing_details')</h2>
+			<h1>@lang('editor.order_map')</h1>
 			<p>@lang('editor.pay_with')</p>
 
 			<div id="payment-method-toggle">
@@ -111,7 +111,7 @@
 						</dl>
 						<dl class="cvv-form">
 							<dt class="input-label">
-								<label for="billing-cvv-sharazam">
+								<label for="m4p-credit-card-billing-cvv">
 									CVV
 									<small class="help-text cvv-hint-tooltipped">(?)</small>
 									<span class="cvv-hint">
@@ -409,12 +409,12 @@
 						</dl>
 						<dl class="form-group state-form">
 							<dt class="input-label">
-								<label for="m4p-credit-card-region">@lang('editor.state')</label>
+								<label for="credit-card-region">@lang('editor.state')</label>
 							</dt>
 							<dd>
 								<select class="form-select select-state js-select-state" 
 										name="billing[billing_address][region]" 
-										id="m4p-credit-card-region">
+										id="credit-card-region">
 									<option></option>
 									<option>Alabama</option>
 									<option>Alaska</option>
@@ -492,12 +492,12 @@
 					<div class="credit-card-vat-id">
 						<dl class="form-group vat-field prefilled">
 							<dt class="input-label">
-								<label for="credit-card-sharazam_billing_vat_code">@lang('editor.vat_id')
+								<label for="credit-card-billing-vat-code">@lang('editor.vat_id')
 									<small class="help-text js-vat-help-text">@lang('editor.sample_vat_id')</small>
 								</label>
 							</dt>
 							<dd>
-								<input id="credit-card-sharazam_billing_vat_code" 
+								<input id="credit-card-billing-vat-code" 
 									   class="round-corners-all" type="text" 
 									   autocomplete="off" name="billing[vat_code]" value="" />
 							</dd>
@@ -509,18 +509,11 @@
 						<p>@lang('editor.vat_notice')</p>
 					</div>
 
+				<div id="m4p-checkout-errors"></div>
+				<input type="submit" id="m4p-order-next-step" class="round-corners-all disabled noselect" 
+				   onclick="proceed_checkout()" value="@lang('editor.next_step')"></input>
 			</form>
 		</div>
-
-		<div id="m4p-customer-information">
-			<!-- include login field here -->
-			<h2>Customer information</h2>
-			<p>login fields</p>
-		</div>	
 	</div>
-	<div id="m4p-checkout-errors"></div>
-	<a href="javascript:void(0)" id="m4p-order-next-step" class="round-corners-all disabled noselect" 
-	   onclick="proceed_checkout()">@lang('editor.next_step')
-	</a>
 </div>
 @endsection

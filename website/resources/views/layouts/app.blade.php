@@ -5,7 +5,9 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>@lang('messages.app_title')</title>
+    <title>@yield('page-title') | @lang('messages.app_title_short')</title>
+
+    @yield('styles')
 
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css?family=Patua+One" rel="stylesheet"> 
@@ -44,5 +46,8 @@
         @include('includes.footer')
     </footer>
     <!-- End Footer -->
+
+    @yield('scripts')
+
 </body>
 </html>

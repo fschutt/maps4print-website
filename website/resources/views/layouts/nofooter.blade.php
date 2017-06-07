@@ -10,10 +10,11 @@
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css?family=Patua+One" rel="stylesheet"> 
     <link href="https://fonts.googleapis.com/css?family=Roboto" rel="stylesheet"> 
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons"
-          rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <!-- Styles -->
     <link rel="stylesheet" href="{{ URL::asset('css/main.css')}}">
+
+    @yield('styles')
 
     <!-- Scripts -->
     <!--[if lt IE 10]>
@@ -37,5 +38,7 @@
     </main>
     <!-- End Main -->
     
+    @yield('scripts')
+
 </body>
 </html>

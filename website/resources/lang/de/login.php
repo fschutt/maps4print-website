@@ -19,4 +19,12 @@ return [
     'services' => 'Services',
     'my_account' => 'Mein Konto',
     'logout' => 'Abmelden',
+    'login_with' => 'Mit anderem Anbieter anmelden',
+    'login_with_facebook' => 'Mit Facebook anmelden',
+    'login_with_twitter' => 'Mit Twitter anmelden',
+    'login_with_google' => 'Mit Google anmelden',
+    'register_with' => 'Mit anderem Anbieter registrieren',
+    'register_with_facebook' => 'Mit Facebook registrieren',
+    'register_with_twitter' => 'Mit Twitter registrieren',
+    'register_with_google' => 'Mit Google registrieren',
 ];

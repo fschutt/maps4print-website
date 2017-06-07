@@ -9,106 +9,175 @@
     }
 }
 
-main>div {
-
+div#register-login-wrapper {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
     justify-content: center;
     width: 100%;
     padding: 0px 20px;
 
-    &>form {
-        padding: ($offset-regular * 2) 0px;
-        display: flex-direction;
-        flex-direction: column;
+    &>div#login-forms-wrapper {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
         max-width: $max-desktop-text-width;
-        width:100%;
-        align-items: flex-start;
-        line-height: 2em;
 
-        h1 {
-            margin-bottom: $offset-regular;
-            line-height: $heading-very-small-text-size;
-        }
-
-        div {
-            width: 100%;
-            max-width: 700px;
+        &>div {
             display: flex;
-            flex-direction: row;
-            justify-content: space-between;
-            padding: $offset-regular 0px;
+            flex-direction: column;
+            width: 100%;
+            padding: $offset-regular ($offset-regular / 2);
 
-            label {
-                white-space: nowrap;
-                margin-right: $offset-regular * 2;
+            &>h1 {
+                margin-top: $offset-regular;
+                line-height: $heading-very-small-text-size;
             }
 
-            input {
-                margin: 0px;
-                color: #333;
-                font-size: 1em;
-                border: 1px solid transparent;
-                border-radius: 2px;
-                padding: 0px;
-                z-index: 2;
-                min-width: 300px;
-                flex: 1 0 auto;
-                border-bottom: 2px solid #CCC;
-                max-width: 200px;
-
-                &:focus {
-                    border-bottom: 2px solid $middle-blue;
-                }
+            &>h3 {
+                margin-top: $offset-regular * 2;
+                line-height: $heading-very-small-text-size;
+                margin-bottom: $offset-regular;
             }
 
-            &>span {
+            &>a {
+
                 display: flex;
                 flex-direction: row;
-                justify-content: flex-end;
+                align-items: center;
+                text-align: center;
                 width: 100%;
+                border-radius: 5px;
+                text-decoration: none;
+                margin-bottom: $offset-regular / 2;
 
-                &>a#forgot-password {
-                    padding: 0px;
-                    margin-right: auto;
+                &>img {
+                    height: 32px;
+                    width: 32px;
+                    margin: 8px;
                 }
 
-                &>button#submit {
-                    text-transform: uppercase;
-                    margin: 0px;
-                    height: 3em;
-                    width: auto;
+                &>p {
+                    text-align: center;
                     font-size: 1em;
-                    padding: 0px $offset-regular;
+                }
+
+                &#login-facebook {
+                    border: 1px #3c5a99;
+                    background-color: #3c5a99;
+                    color: $white;
+                }
+
+                &#login-twitter {
+                    border: 1px solid #1da1f2;
+                    background-color: #1da1f2;
+                    color: $white;
+                }
+
+                &#login-google {
+                    border: 1px solid #4285f4;
+                    background-color: $white;
+                    color: #4285f4;
                 }
             }
 
+            &>form {
+                display: flex-direction;
+                flex-direction: column;
+                width:100%;
+                align-items: flex-start;
+                line-height: 2em;
 
+                div {
+                    display: flex;
+                    flex-direction: row;
+                    width: 100%;
+                    max-width: 700px;
+                    justify-content: space-between;
+                    padding: $offset-regular 0px;
+
+                    label {
+                        white-space: nowrap;
+                        margin-right: $offset-regular * 2;
+                    }
+
+                    input {
+                        margin: 0px;
+                        color: #333;
+                        font-size: 1em;
+                        border: 1px solid transparent;
+                        border-radius: 2px;
+                        padding: 0px;
+                        z-index: 2;
+                        flex: 1 0 auto;
+                        border-bottom: 2px solid #CCC;
+                        max-width: 300px;
+                        width: auto;
+                        &:focus {
+                            border-bottom: 2px solid $middle-blue;
+                        }
+                    }
+
+                    &>span {
+                        display: flex;
+                        flex-direction: row;
+                        justify-content: flex-end;
+                        width: 100%;
+
+                        &>a#forgot-password {
+                            padding: 0px;
+                            margin-right: auto;
+                        }
+
+                        &>button#submit {
+                            text-transform: uppercase;
+                            margin: 0px;
+                            height: 3em;
+                            width: auto;
+                            font-size: 1em;
+                            padding: 0px $offset-regular;
+                        }
+                    }
+
+
+                }
+            }
         }
     }
 }
 
-@media only screen and (max-width: $break-lg) {
-    main>div {
-        &>form {
-            div {
-
-                flex-direction: column;
-                input {
-                    max-width: none;
+@media only screen and (max-width: $max-desktop-text-width) {
+    div#register-login-wrapper {
+        &>div#login-forms-wrapper {  
+            flex-direction: column;
+            &>div {
+                &#external-login {
+                    flex: 1;
                 }
+                &>h3 {
+                    margin-top: 0px;
+                }
+                &>form {
+                    &>div {
+                        flex-direction: column;
+                        padding: 0px;
+                        input {
+                            max-width: none;
+                        }
 
-                &>span {
-                    flex-direction: column;
+                        &>span {
+                            flex-direction: column;
 
-                    &>a#forgot-password {
-                        margin-bottom: $offset-regular;
-                        line-height: 1.2em;
-                    }
+                            &>a#forgot-password {
+                                margin-bottom: $offset-regular;
+                                line-height: 1.2em;
+                            }
 
-                    &>button#submit {
-                        max-width: none;
+                            &>button#submit {
+                                max-width: none;
+                                margin-top: $offset-regular;
+                            }
+                        }
                     }
                 }
             }

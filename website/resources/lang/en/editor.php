@@ -10,9 +10,10 @@ return [
     'scale' => 'Scale',
     'enter_scale' => 'Enter scale',
     'add_map' => 'Add another map',
-    'choose_map' => '1. Select map region',
-    'select_style' => '2. Select map style',
-    'order_map' => '3. Order details',
+    'choose_map' => 'Map region',
+    'select_style' => 'Map style',
+    'register_page' => 'Register',
+    'order_map' => 'Order details',
     'next_step' => 'Next step',
 
     'pay_with' => 'Pay with',
@@ -24,11 +25,11 @@ return [
     'expiration' => 'Expiration',
     'country' => 'Country',
     'state' => 'State',
-    'billing_details' => 'Billing details',
     'note' => 'Note:',
     'vat_notice' => 'Please provide your VAT number if you are purchasing maps for a business purpose.',
     'postal_code' => 'Postal Code',
     'vat_id' => 'VAT ID',
+    'us_only' => '(US only)',
     'sample_vat_id' => '(DE000000000)',
 
 ];
