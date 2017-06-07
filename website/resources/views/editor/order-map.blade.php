@@ -28,33 +28,19 @@
 			<form accept-charset="UTF-8" autocomplete="off" class="js-braintree-encrypt" method="post">
 				<input name="utf8" type="hidden" value="✓" />
 				{{ csrf_field() }}
-					<div>
-						<dl class="credit-card-number">
+					<div class="credit-card-number">
+						<dl>
 							<dt>
 								<label for="m4p-billing-number">@lang('editor.credit_card_number')</label>
 							</dt>
 							<dd>
-							<input autocomplete="off" class="round-corners-all" id="m4p-billing-number" 
-								   name="" size="30" type="text" required="required" 
-								   data-encrypted-name="billing[credit_card][number]" />
+								<input autocomplete="off" class="round-corners-all" id="m4p-billing-number" 
+								   	   name="" size="30" type="text" required="required" 
+								   	   data-encrypted-name="billing[credit_card][number]" />
+								<img id="credit-cards-placeholder" 
+									 src="{{ URL::asset('img/card-brands.svg') }}" 
+									 title="Accepted Cards: Visa, Mastercard, American Express, Discover, JCB, Diners Club" />
 							</dd>
-						</dl>
-					</div>
-
-					<div class="credit-card-type">
-						<dl class="m4p-credit-cards-logo">
-							<dt>		
-								<input class="form-control js-card-select-type-field" id="credit-card-type" 
-								name="billing[credit_card][type]" type="hidden" value="" />
-							</dt>
-							<div>
-								<dd><span class="visa js-card" title="Visa" data-name="visa">Visa</span></dd>
-								<dd><span class="mastercard js-card" title="Mastercard" data-name="mastercard">Mastercard</span></dd>
-								<dd><span class="amex js-card" title="American Express" data-name="amex">American Express</span></dd>
-								<dd><span class="discover js-card" title="Discover" data-name="discover">Discover</span></dd>
-								<dd><span class="jcb js-card" title="JCB" data-name="jcb">JCB</span></dd>
-								<dd><span class="dinersclub js-card" title="Diners Club" data-name="dinersclub">Diners Club</span></dd>
-							</div>
 						</dl>
 					</div>
 
@@ -109,28 +95,16 @@
 								</dd>
 							</div>
 						</dl>
-						<dl class="cvv-form">
+						<dl class="cvc-form">
 							<dt class="input-label">
-								<label for="m4p-credit-card-billing-cvv">
-									CVV
-									<small class="help-text cvv-hint-tooltipped">(?)</small>
-									<span class="cvv-hint">
-										<div class="credit-card normal">
-											<div class="strap"></div>
-											<div class="text">Ut enim ad minim veniam.</div>
-											<div class="signature">@lang('editor.john_doe')</div>
-											<div class="cvv"><span>1111</span>123</div>
-											<div class="text">Lorem ipsum dolor sit amet, consectetur adipisicing elit.</div>
-										</div>
-										<div class="credit-card amex">
-											<div class="title">AMERICAN EXPRESS</div>
-											<div class="gladiator"></div>
-											<div class="text card-number">
-												3434 343434 34343
-												<div class="cvv">1234</div>
-											</div>
-										</div>
+								<label for="m4p-credit-card-billing-cvc">
+									Card Validation Code
+									<small class="cvc-hint-questionmark" alt="Card Validation Code">
+									(?)
+									<span class="cvc-hint">
+										<img alt="Card Validation Code" src="{{ URL::asset('img/cvc.svg') }}" />
 									</span>
+									</small>
 								</label>
 							</dt>
 							<dd>

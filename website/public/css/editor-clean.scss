@@ -44,7 +44,7 @@
     }
 }
 
-@media(max-width: 800px){
+@media(max-width: $break-lg){
     #m4p-order-process{
         display: none;
     }

@@ -27,7 +27,8 @@ dd, dt, dl, input{
             flex-direction: column;
             width: 100%;
             max-width: $max-desktop-text-width;
-            padding-top: $offset-regular;   
+            padding-top: $offset-regular;
+            padding-left: $offset-regular;
             &>#m4p-order-billing-wrapper {
                 display: flex;
                 flex-direction: row;
@@ -35,8 +36,6 @@ dd, dt, dl, input{
                     display: flex;
                     flex: 1;
                     flex-direction: column;
-                    padding-right: $offset-regular;
-
                     /* line for choosing payment method*/
                     &>#payment-method-toggle {
                         display: flex;
@@ -44,6 +43,7 @@ dd, dt, dl, input{
                         &>span {
                             padding: $order-line-padding ($order-line-padding * 2);
                             border: 1px solid $dark-blue;
+                            white-space: nowrap;
                             &:hover {
                                 background-color: $dark-blue;
                                 color: $white;
@@ -73,6 +73,7 @@ dd, dt, dl, input{
                     input, select {
                         border: 1px solid $dark-blue;
                         padding: $order-line-padding ($order-line-padding * 2);
+                        width: 100%;
                     }
 
                     select {
@@ -88,6 +89,17 @@ dd, dt, dl, input{
                             display: flex;
                             flex-direction: column;
 
+                            &.credit-card-number {
+                                &>dl {    
+                                    &>dd {
+                                        &>img#credit-cards-placeholder {
+                                            margin-top: 4px;
+                                            width:385px; 
+                                            height: 25px;
+                                        }
+                                    }
+                                }
+                            }
                             &.credit-card-extras {
                                 flex-direction: row;
 
@@ -116,9 +128,12 @@ dd, dt, dl, input{
                                     &>* {
                                         margin-right: 2px;
                                     }
-                                    &>label>small {
-                                        font-size: 0.75em;
-                                        color: $light-grey;
+                                    &>label {
+                                        white-space: nowrap;
+                                        &>small {
+                                            font-size: 0.75em;
+                                            color: $light-grey;
+                                        }
                                     }
                                 }
                                 &>div {
@@ -139,8 +154,82 @@ dd, dt, dl, input{
     }
 }
 
-.cvv-hint {
-    position: absolute;
-    font-size: 1em !important;
-    display: none;
+@media(max-width: $break-lg){
+    #order-switch {
+        .order-switch-page {
+            &>#m4p-order-map-container {
+                padding: $offset-regular / 2;
+                &>#m4p-order-billing-wrapper {
+                    &>#m4p-billing-information {
+                        padding: 0px ($offset-regular / 2);
+                        &>#payment-method-toggle {
+                            flex-direction: column;
+                            &>span {
+                                width: 100%;
+                                &:not(:last-child) {
+                                    margin: 0px;
+                                    margin-bottom: -1px;
+                                }
+                                &:first-child {
+                                    border-radius: 0px;
+                                    -webkit-border-top-left-radius: 5px;
+                                    -webkit-border-top-right-radius: 5px;
+                                    -moz-border-radius-topleft: 5px;
+                                    -moz-border-radius-topright: 5px;
+                                    border-top-left-radius: 5px;
+                                    border-top-right-radius: 5px;
+                                }
+                                &:last-child {
+                                    border-radius: 0px;
+                                    -webkit-border-bottom-right-radius: 5px;
+                                    -webkit-border-bottom-left-radius: 5px;
+                                    -moz-border-radius-bottomright: 5px;
+                                    -moz-border-radius-bottomleft: 5px;
+                                    border-bottom-right-radius: 5px;
+                                    border-bottom-left-radius: 5px;
+                                }
+                            }
+                        }
+                        &>form {
+                            max-width: none;
+                            &>div {
+                                &.credit-card-number {
+                                    &>dl {    
+                                        &>dd {
+                                            &>img#credit-cards-placeholder {
+                                                width: 100%;
+                                                max-width: none;
+                                                height: auto;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.cvc-hint-questionmark {
+    position: relative;
+    overflow: visible;
+    z-index: 5;
+
+    &:hover>.cvc-hint {
+        display: flex;
+    }
+
+    &>.cvc-hint {
+        z-index: 4;
+        width: 300px;
+        height: 200px;
+        position: absolute;
+        font-size: 1em !important;
+        top: 0;
+        left: 0;
+        display: none;
+    }
 }
