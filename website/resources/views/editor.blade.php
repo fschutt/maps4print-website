@@ -1,15 +1,14 @@
 @extends('layouts.nofooter')
 
+@section('page-title')
+    @lang('login.editor')
+@endsection
+
 @section('content')
 
 <!-- Scripts & Styles-->
 
-<link rel="stylesheet" type="text/css" href="{{ URL::asset('css/leaflet.css') }}" />
 <link rel="stylesheet" type="text/css" href="{{ URL::asset('css/editor-clean.css') }}" />
-
-<script type="text/javascript" src="{{ URL::asset('js/angular.min.js') }}"></script>
-<script type="text/javascript" scr="{{ URL::asset('js/select-map.js') }}"></script>
-<script type="text/javascript" src="{{ URL::asset('js/leaflet/leaflet.js') }}"></script>
 
 <!-- Map editor -->
 <!-- tracking header-->

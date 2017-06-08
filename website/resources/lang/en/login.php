@@ -18,6 +18,7 @@ return [
     'editor' => 'Map Editor',
     'services' => 'Services',
     'my_account' => 'My Account',
+    'admin_dashboard' => 'Admin Dashboard',
     'logout' => 'Logout',
     'login_with' => 'Login with third-party service',
     'login_with_facebook' => 'Login with Facebook',

@@ -2,8 +2,6 @@
 
 @section('editor-content')
 <link rel="stylesheet" type="text/css" href="{{ URL::asset('css/order-map.css') }}" />
-<script type="text/javascript" src="{{ URL::asset('js/cssrefresh.js') }}"></script>
-
 <div id="m4p-order-map-container">
 	<div id="m4p-order-billing-wrapper">
 		<div id="m4p-billing-information">
@@ -478,10 +476,7 @@
 						</dl>
 					</div>
 
-					<div class="credit-card-vat-notice">	
-						<strong>@lang('editor.note')</strong>
-						<p>@lang('editor.vat_notice')</p>
-					</div>
+				<small class="credit-card-vat-notice"><strong>@lang('editor.note')</strong>&nbsp;@lang('editor.vat_notice')</small>
 
 				<div id="m4p-checkout-errors"></div>
 				<input type="submit" id="m4p-order-next-step" class="round-corners-all disabled noselect" 

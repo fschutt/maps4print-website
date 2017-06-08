@@ -2,11 +2,10 @@
 
 @section('editor-content')
 <link rel="stylesheet" type="text/css" href="{{ URL::asset('css/select-style.css') }}" />
-<script type="text/javascript" src="{{ URL::asset('js/cssrefresh.js') }}"></script>
-
 <div id="m4p-select-style">
 	<!--Map section-->
-	<section id="1">
+	@foreach($map_areas as $area)
+	<section id="{{ $area->id }}">
 		<div>
 			<div class="image-slider">
 				<div class="image-slider-controls">
@@ -23,7 +22,7 @@
 			</div>
 			<div class="style-description">
 				<div class="top">
-					<h3>Karte 1</h3>
+					<h3>{{ $area->nice_name }}</h3>
 					<h4>Kartenstil "München"</h4>
 					<p>Ein klassischer Ortsplan-Stil, vorgesehen für Stadtkarten, 
 					   Faltkarte. Die Karte wurde von uns sehr detailliert ausgearbeitet und mit 
@@ -82,6 +81,7 @@
 			</div>
 		</div>
 	</section>
+	@endforeach
 
 	<div id="checkout-container">
 		<a href="javascript:void(0)" id="m4p-order-next-step" class="round-corners-all noselect" 

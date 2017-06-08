@@ -22,7 +22,8 @@
     <section>
         <p>@lang('contact.owner'): Felix Schütt<br/>
            IBAN: DE27 5486 2500 0001 0055 29<br/>
-           BIC: GENODE61SUW</p>
+           BIC: GENODE61SUW<br/>
+           USt-ID: DE311210128</p>
     </section>
 
     <section>

@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@section('page-title')
+    @lang('privacy.h1_title')
+@endsection
+
 @section('content')
 
 <link rel="stylesheet" href="{{ URL::asset('css/terms_of_service.css')}}">

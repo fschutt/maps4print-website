@@ -1,6 +1,9 @@
 @extends('editor')
 
 @section('editor-content')
+<link rel="stylesheet" type="text/css" href="{{ URL::asset('css/leaflet.css') }}" />
+<script type="text/javascript" scr="{{ URL::asset('js/select-map.js') }}"></script>
+<script type="text/javascript" src="{{ URL::asset('js/leaflet/leaflet.js') }}"></script>
 <link rel="stylesheet" type="text/css" href="{{ URL::asset('css/select-map-clean.css') }}" />
 
 <!--Background map-->

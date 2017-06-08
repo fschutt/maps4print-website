@@ -4,7 +4,7 @@
         <a href="{{ url('/') }}">
             <span>
                 <img src="{{ URL::asset('img/logo-white.svg') }}" 
-                     rel="stylesheet" id="brand-logo" title="Maps4Print Logo"> 
+                     rel="stylesheet" id="brand-logo" title="Maps4Print"> 
              </span>
         </a>
     </div>

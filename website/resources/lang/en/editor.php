@@ -16,6 +16,7 @@ return [
     'order_map' => 'Order details',
     'next_step' => 'Next step',
 
+    'map' => 'Map',
     'pay_with' => 'Pay with',
     'credit_card' => 'Credit Card',
     'paypal' => 'PayPal',

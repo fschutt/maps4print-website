@@ -16,7 +16,6 @@
           rel="stylesheet">
     <!-- Styles -->
     <link rel="stylesheet" href="{{ URL::asset('css/main.css')}}">
-    <script type="text/javascript" href="{{ URL::asset('js/cssrefresh.js')}}"></script> 
 
     <!-- Scripts -->
     <!--[if lt IE 10]>

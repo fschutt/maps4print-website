@@ -13,13 +13,13 @@ return [
     // timezone
     'timezone' => 'UTC',
     // locale
-    'locale' => 'de',
+    'locale' => 'en',
     // fallback locale
     'fallback_locale' => 'en',
     // encryption key
     'key' => env('APP_KEY'),
     'cipher' => 'AES-256-CBC',
-
+    
     // logging ("single", "daily", "syslog", "errorlog")
     'log' => env('APP_LOG', 'single'),
     'log_level' => env('APP_LOG_LEVEL', 'debug'),

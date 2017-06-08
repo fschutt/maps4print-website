@@ -21,7 +21,7 @@ class CreateMapsTable extends Migration
             $table->integer('width_mm');
             $table->integer('height_mm');
             $table->integer('scale');
-            $table->enum('status', array('foo', 'bar'));   
+            $table->enum('status', array('BEFORE_ORDERING', 'ORDERED', 'IN_QUEUE', 'PROCESSING', 'UNDER_REVIEW','WAITING_FOR_PAYMENT', 'ARCHIVED'));   
             $table->integer('services_id'); /* for joining on services */
             $table->timestamps();
         });

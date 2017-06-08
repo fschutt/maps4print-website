@@ -15,7 +15,8 @@ return [
     'register_page' => 'Registrieren',
     'order_map' => 'Bestelldetails',
     'next_step' => 'Nächster Schritt',
-
+    
+    'map' => 'Karte',
     'pay_with' => 'Bezahlmethode:',
     'credit_card' => 'Kreditkarte',
     'paypal' => 'PayPal',

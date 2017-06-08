@@ -1,11 +1,13 @@
 @extends('layouts.app')
 
+@section('page-title')
+    @lang('login.admin_dashboard')
+@endsection
+
 @section('content')
-<!-- <script type="text/javascript" src="https://unpkg.com/@angular/core@4.1.3"></script> -->
 <link rel="stylesheet" href="{{ URL::asset('css/account.css')}}">
-<script type="text/javascript" src="{{ URL::asset('js/cssrefresh.js') }}"></script>
 <div>  
-    <h1>Admin Panel</h1>
+    <h1>@lang('login.admin_dashboard')</h1>
     <h3>Karten TODO</h3>
     <h3>Karten In Rechnung</h3>
     <h3>Karten Erledigt</h3>

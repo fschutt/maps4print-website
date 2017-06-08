@@ -31,9 +31,6 @@
     <!--[if lt IE 10]>
         <script type="text/javascript" src="{{ URL::asset('js/flexibility.js') }}"></script>    
     <![endif]-->
-
-    <!-- DEBUG ONLY! -->
-    <!-- <script type="text/javascript" src="{{ URL::asset('js/cssrefresh.js') }}"></script>  -->  
 </head>
 
 <body>

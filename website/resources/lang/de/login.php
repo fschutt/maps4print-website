@@ -19,6 +19,7 @@ return [
     'services' => 'Services',
     'my_account' => 'Mein Konto',
     'logout' => 'Abmelden',
+    'admin_dashboard' => 'Administrator Dashboard',
     'login_with' => 'Mit anderem Anbieter anmelden',
     'login_with_facebook' => 'Mit Facebook anmelden',
     'login_with_twitter' => 'Mit Twitter anmelden',

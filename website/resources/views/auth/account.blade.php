@@ -1,9 +1,12 @@
 @extends('layouts.app')
 
+@section('page-title')
+    @lang('login.my_account')
+@endsection
+
 @section('content')
 <!-- <script type="text/javascript" src="https://unpkg.com/@angular/core@4.1.3"></script> -->
 <link rel="stylesheet" href="{{ URL::asset('css/account.css')}}">
-<script type="text/javascript" src="{{ URL::asset('js/cssrefresh.js') }}"></script>
 <div>  
     <h1>Hallo, $user->surname</h1>
     <h3>Bestellte Karten</h3>
