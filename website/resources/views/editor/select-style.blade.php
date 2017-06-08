@@ -24,12 +24,7 @@
 				<div class="top">
 					<h3>{{ $area->nice_name }}</h3>
 					<h4>Kartenstil "München"</h4>
-					<p>Ein klassischer Ortsplan-Stil, vorgesehen für Stadtkarten, 
-					   Faltkarte. Die Karte wurde von uns sehr detailliert ausgearbeitet und mit 
-					   einem Suchgitter versehen, über das sich die einzelnen Straßen anhand eines 
-					   Straßenregisters später in der Karte finden lassen. Besonders schön 
-					   zu erkennen ist hier auch die durch ein Höhenrelief dargestellte 
-					   Topografie rund um die im Oberharz gelegene Stadt.</p>
+					<p>{{ $area->available_styles[0] }}</p>
 				</div>
 				<div class="bottom">
 					<pre>Maßstab: 5.000 - 10.000</pre>

@@ -31,7 +31,7 @@ class MapStyle extends Model
     public static function getAvailableStyles(Map $map)
     {
         return MapStyle::where([
-                ['scale_min', '<', $map->scale],
-                ['scale_max', '>', $map->scale]])->get();
+                ['scale_min', '<=', $map->scale],
+                ['scale_max', '>=', $map->scale]])->get();
     }
 }

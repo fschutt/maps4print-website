@@ -15,7 +15,7 @@ class EditorController extends Controller
     /// Second page: select style
     public function selectStyle() {
 
-        // Testing
+        // Testing, these maps should be loaded from session or from cookie
         $map1 = new \App\Map([
             'id' => 0, 
             'nice_name' => "Hello World Map",
@@ -23,7 +23,7 @@ class EditorController extends Controller
             'center_y_deg' => 3.3332,
             'width_mm' => 210,
             'height_mm' => 219,
-            'scale' => 50000,
+            'scale' => 5100,
             'status' => 'BEFORE_ORDERING',
             'services_id' => null,
         ]);
@@ -40,15 +40,14 @@ class EditorController extends Controller
             'services_id' => null,
         ]);
 
-        // load available styles
-        $map_1_styles = \App\MapStyle::getAvailableStyles($map1);
-        $map_2_styles = \App\MapStyle::getAvailableStyles($map2);
+        $map_array = [$map1, $map2];
 
-        dd($map_1_styles);
-        
-        $test_map_array = [$map1, $map2];
+        foreach ($map_array as $index => $map) {
+            $map_styles = \App\MapStyle::getAvailableStyles($map1);
+            $map["available_styles"] = $map_styles;
+        }
 
-        return view('editor.select-style')->with("map_areas", $test_map_array);
+        return view('editor.select-style')->with("map_areas", $map_array);
     }
 
     /// Third page: login (partial)
