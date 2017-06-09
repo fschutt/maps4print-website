@@ -37,7 +37,7 @@ class EditorController extends Controller
             'center_y_deg' => 3.3332,
             'width_mm' => 320,
             'height_mm' => 219,
-            'scale' => 5000,
+            'scale' => 20000,
             'status' => 'BEFORE_ORDERING',
             'services_id' => null,
         ]);
@@ -49,7 +49,7 @@ class EditorController extends Controller
             'center_y_deg' => 3.3332,
             'width_mm' => 320,
             'height_mm' => 219,
-            'scale' => 8000,
+            'scale' => 530000,
             'status' => 'BEFORE_ORDERING',
             'services_id' => null,
         ]);
@@ -64,9 +64,9 @@ class EditorController extends Controller
             // replace the relative image paths with absolute ones
             if(!empty($map_styles)) {
                 for ($i=0; $i < sizeof($map_styles); $i++) { 
-                    $map_styles[$i]["description"] = Lang::get($map_styles[0]["description"]);
-                    $map_styles[$i]["name"] = Lang::get($map_styles[0]["name"]);
-                    $map_styles[$i]["preview_image_url"] = URL::asset($map_styles[0]["preview_image_url"]);
+                    $map_styles[$i]["description"] = Lang::get($map_styles[$i]["description"]);
+                    $map_styles[$i]["name"] = Lang::get($map_styles[$i]["name"]);
+                    $map_styles[$i]["preview_image_url"] = URL::asset($map_styles[$i]["preview_image_url"]);
                 }
             }
 

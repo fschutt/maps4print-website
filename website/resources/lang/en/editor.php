@@ -19,6 +19,29 @@ return [
     'could_not_find_style' => "Sorry, we couldn't find a matching style for this map",
     'please_try_again' => "Please try again with a different scale. We sadly don't have a 
                            matching style for the selected scale",
+    
+    'font_density' => 'Labeling density',
+    'font_density_default' => 'Default',
+    'font_density_many' => 'Many labels',
+    'font_density_lesser' => 'Less labels',
+    'font_density_only_admin' => 'Only administrative',
+    'font_density_only_streets' => 'Only streets',
+    'font_density_none' => 'No labels',
+
+    'symbol_set' => 'Symbol set',
+    'symbol_set_default' => 'Default',
+    'symbol_set_tourism' => 'Tourism / Sightseeing',
+    'symbol_set_humanitarian' => 'Humanitarian',
+    'symbol_set_clubs' => 'Clubs & Bars',
+    'symbol_set_cycling' => 'Cycling',
+    'symbol_set_none' => 'No symbols',
+
+    'street_index' => 'Street index',
+    'hill_shading' => 'Hill shading',
+    'height_contours' => 'Height contours',
+    'gpx_tracks' => 'Tracks / Routes',
+    'upload_routes' => 'Upload your hiking maps here',
+
     'map_style' => 'Map style',
     'map' => 'Map',
     'pay_with' => 'Pay with',

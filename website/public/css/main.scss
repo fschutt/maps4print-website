@@ -593,6 +593,10 @@ input:focus::placeholder {
     cursor: pointer;
 }
 
+.noselect {
+    @include noselect;
+}
+
 footer {
     flex-shrink: 0;
     width: 100%;

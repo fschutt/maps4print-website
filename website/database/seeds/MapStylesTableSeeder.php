@@ -15,14 +15,80 @@ class MapStylesTableSeeder extends Seeder
         // Every style should be registered here
 
         // Munich map style
-        $munich_style = new \App\MapStyle([
-            'name' => 'map_styles.munich',
-            'description' => 'map_styles.munich_desc',
+        $berlin_style = new \App\MapStyle([
+            'name' => 'map_styles.berlin',
+            'description' => 'map_styles.berlin_desc',
             'scale_min' => 5000,
-            'scale_max' => 10000,
-            'preview_image_url' => 'img/maps/example-image-do-not-use-in-prod.jpg',
+            'scale_max' => 15000,
+            'preview_image_url' => 'img/maps/geodressing/berlin_10K.jpg',
         ]);
 
-        $munich_style->save();
+        $berlin_style->save();
+
+        // Vienna map style
+        $vienna_style = new \App\MapStyle([
+            'name' => 'map_styles.vienna',
+            'description' => 'map_styles.vienna_desc',
+            'scale_min' => 15000,
+            'scale_max' => 25000,
+            'preview_image_url' => 'img/maps/geodressing/vienna_20K.jpg',
+        ]);
+
+        $vienna_style->save();
+
+        // Vienna map style
+        $new_york_style = new \App\MapStyle([
+            'name' => 'map_styles.new_york',
+            'description' => 'map_styles.new_york_desc',
+            'scale_min' => 25000,
+            'scale_max' => 60000,
+            'preview_image_url' => 'img/maps/geodressing/new_york_50K.jpg',
+        ]);
+
+        $new_york_style->save();
+
+        // Infographic map style
+        $info_blue_style = new \App\MapStyle([
+            'name' => 'map_styles.info_blue',
+            'description' => 'map_styles.info_blue_desc',
+            'scale_min' => 500000,
+            'scale_max' => 1000000,
+            'preview_image_url' => 'img/maps/geodressing/infographic_blue_750K.jpg',
+        ]);
+
+        $info_blue_style->save();
+
+        // Infographic map style
+        $cycle_outdoors = new \App\MapStyle([
+            'name' => 'map_styles.cycle_outdoors',
+            'description' => 'map_styles.cycle_outdoors_desc',
+            'scale_min' => 150000,
+            'scale_max' => 300000,
+            'preview_image_url' => 'img/maps/geodressing/cycling_outdoors_250K.jpg',
+        ]);
+
+        $cycle_outdoors->save();
+
+        // Swiss mountain map style
+        $swiss_mountain_style = new \App\MapStyle([
+            'name' => 'map_styles.swiss_mountains',
+            'description' => 'map_styles.swiss_mountains_desc',
+            'scale_min' => 150000,
+            'scale_max' => 250000,
+            'preview_image_url' => 'img/maps/geodressing/swiss_mountains_200K.jpg',
+        ]);
+
+        $swiss_mountain_style->save();
+
+        // London map style
+        $london_style = new \App\MapStyle([
+            'name' => 'map_styles.london',
+            'description' => 'map_styles.london_desc',
+            'scale_min' => 5000,
+            'scale_max' => 15000,
+            'preview_image_url' => 'img/maps/geodressing/london_10K.jpg',
+        ]);
+
+        $london_style->save();
     }
 }

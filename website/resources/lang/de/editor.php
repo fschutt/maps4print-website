@@ -19,6 +19,29 @@ return [
     'could_not_find_style' => "Wir konnten leider keinen passenden Kartenstil für diese Karte finden",
     'please_try_again' => "Bitte versuchen Sie es erneut mit einem anderen Maßstab. Wir haben leider
                            keinen passenden Kartenstil für Ihren Maßstab.",
+
+    'font_density' => 'Beschriftungsdichte',
+    'font_density_default' => 'Normal',
+    'font_density_many' => 'Viele Schriften',
+    'font_density_lesser' => 'Weniger Schriften',
+    'font_density_only_admin' => 'Nur Administrativ',
+    'font_density_only_streets' => 'Nur Straßen',
+    'font_density_none' => 'Keine Schriften',
+
+    'symbol_set' => 'Symbole',
+    'symbol_set_default' => 'Normal',
+    'symbol_set_tourism' => 'Tourismus / Sehenswürdigkeiten',
+    'symbol_set_humanitarian' => 'Humanitär',
+    'symbol_set_clubs' => 'Clubs & Bars',
+    'symbol_set_cycling' => 'Radfahren',
+    'symbol_set_none' => 'Keine Symbole',
+
+    'street_index' => 'Straßenverzeichnis',
+    'hill_shading' => 'Schummerung',
+    'height_contours' => 'Höhenlinen',
+    'gpx_tracks' => 'Tracks / Routen',
+    'upload_routes' => 'Laden Sie hier Ihre Radrouten hoch',
+
     'map_style' => 'Kartenstil',
     'map' => 'Karte',
     'pay_with' => 'Bezahlmethode:',
