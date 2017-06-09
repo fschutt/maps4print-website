@@ -5,6 +5,7 @@
 <script type="text/javascript">
 	var transl_map_style = "@lang('editor.map_style')";
 	var transl_map_scale = "@lang('editor.scale')";
+	var areas = [];
 </script>
 
 <div id="m4p-select-style">
@@ -12,8 +13,10 @@
 	@foreach($map_areas as $area)
 		@if(isset($area["available_styles"][0]))
 		<script>
-			var area_{{ $area->id }} = {!! $area->available_styles !!};
-			var current_area_style_{{ $area->id }} = 0;
+			areas[{{ $area->id }}] = {
+				area: {!! $area !!},
+				selected_style: 0,
+			};
 		</script>
 		<section id="section_{{ $area->id }}">
 			<div>
@@ -42,13 +45,13 @@
 					<label for="select_1_font">Schrift</label>
 					<select id="select_1_font">
 						<option value="raleway">Raleway</option>
-						<option value="roboto">Roboto Normal</option>
-						<option value="roboto">Roboto Condensed</option>
-						<option value="roboto">Oswald</option>
-						<option value="roboto">Archivo Black</option>
-						<option value="roboto">Vollkorn</option>
-						<option value="roboto">Yanone Kaffesatz</option>
-						<option value="roboto">Asimov</option>
+						<option value="roboto_normal">Roboto Normal</option>
+						<option value="roboto_condensed">Roboto Condensed</option>
+						<option value="oswald">Oswald</option>
+						<option value="archivo_black">Archivo Black</option>
+						<option value="vollkorn">Vollkorn</option>
+						<option value="yanone">Yanone Kaffesatz</option>
+						<option value="asimov">Asimov</option>
 					</select> 
 					<label for="select_1_icons">Icon Set</label>
 					<select id="select_1_icons">
@@ -106,11 +109,11 @@
 
 
 <script type="text/javascript">
+
 	/// Displays a popover with an enlarged version of the image
 	function zoom_picture(id) {
-		var area_section = window["area_" + id];
-		var area_style = window["current_area_style_" + id];
-		var current_image_path = area_section[area_style];
+		var current_area_style = areas[id].selected_style;
+		var current_image_path = areas[id].area.available_styles[current_area_style].preview_image_url;
 
 		document.body.innerHTML += 
 			'<div id="image-popover" onclick="remove_popover()"> \
@@ -118,16 +121,36 @@
 					<i class="material-icons">close</i> \
 				</span> \
 				<div>		\
-					<img src="' + current_image_path.preview_image_url + '"></img> \
+					<img src="' + current_image_path + '"></img> \
 				</div> \
 			</div>';
 	}
 
 	/// Removes the popover
 	function remove_popover() {
-		document.getElementById("image-popover").outerHTML = "";
+		document.getElementById("image-popover").remove();
 	}
 
-	/// 
+	/// Displays the left (previous) style from the current one
+	function left_style(section_id) {
+
+	}
+
+	/// Displays the right (next) style from the current one
+	function right_style(section_id) {
+		
+	}
+
+	Element.prototype.remove = function() {
+	    this.parentElement.removeChild(this);
+	}
+	NodeList.prototype.remove = HTMLCollection.prototype.remove = function() {
+	    for(var i = this.length - 1; i >= 0; i--) {
+	        if(this[i] && this[i].parentElement) {
+	            this[i].parentElement.removeChild(this[i]);
+	        }
+	    }
+	}
+
 </script>
 @endsection
