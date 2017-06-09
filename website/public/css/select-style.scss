@@ -258,3 +258,36 @@
         }
     }
 }
+
+#image-popover {
+    position:fixed;
+    width:100%;
+    height:100%;
+    background-color:rgba(0,0,0,0.7);
+    z-index:100;
+    display:flex;
+    justify-content:center;
+    &>span#close-icon {
+        position:absolute;
+        width:100%;
+        height:54px;
+        color:white;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        &>i {
+            z-index:1000;
+            margin-left:15px; 
+            text-shadow: rgb(36, 36, 36) 2px 0px 0px, rgb(36, 36, 36) 1.75517px 0.958851px 0px, rgb(36, 36, 36) 1.0806px 1.68294px 0px, rgb(36, 36, 36) 0.141474px 1.99499px 0px, rgb(36, 36, 36) -0.832294px 1.81859px 0px, rgb(36, 36, 36) -1.60229px 1.19694px 0px, rgb(36, 36, 36) -1.97998px 0.28224px 0px, rgb(36, 36, 36) -1.87291px -0.701566px 0px, rgb(36, 36, 36) -1.30729px -1.5136px 0px, rgb(36, 36, 36) -0.421592px -1.95506px 0px, rgb(36, 36, 36) 0.567324px -1.91785px 0px, rgb(36, 36, 36) 1.41734px -1.41108px 0px, rgb(36, 36, 36) 1.92034px -0.558831px 0px;
+        }
+    }
+    &>div {
+        max-height:80%;
+        width:auto;
+        overflow:hidden;
+        margin: auto 0px;
+        &>img {
+            width: auto;
+        }
+    }
+}

@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Lang;
+use URL;
 
 class EditorController extends Controller
 {
@@ -23,7 +25,7 @@ class EditorController extends Controller
             'center_y_deg' => 3.3332,
             'width_mm' => 210,
             'height_mm' => 219,
-            'scale' => 5100,
+            'scale' => 7000,
             'status' => 'BEFORE_ORDERING',
             'services_id' => null,
         ]);
@@ -35,15 +37,39 @@ class EditorController extends Controller
             'center_y_deg' => 3.3332,
             'width_mm' => 320,
             'height_mm' => 219,
-            'scale' => 7000,
+            'scale' => 5000,
             'status' => 'BEFORE_ORDERING',
             'services_id' => null,
         ]);
 
-        $map_array = [$map1, $map2];
+        $map3 = new \App\Map([
+            'id' => 2, 
+            'nice_name' => "Map 3",
+            'center_x_deg' => 23.234324,
+            'center_y_deg' => 3.3332,
+            'width_mm' => 320,
+            'height_mm' => 219,
+            'scale' => 8000,
+            'status' => 'BEFORE_ORDERING',
+            'services_id' => null,
+        ]);
 
+        $map_array = [$map1, $map2, $map3];
+
+        // get available styles for the maps
         foreach ($map_array as $index => $map) {
-            $map_styles = \App\MapStyle::getAvailableStyles($map1);
+            $map_styles = \App\MapStyle::getAvailableStyles($map);
+
+            // replace language translations
+            // replace the relative image paths with absolute ones
+            if(!empty($map_styles)) {
+                for ($i=0; $i < sizeof($map_styles); $i++) { 
+                    $map_styles[$i]["description"] = Lang::get($map_styles[0]["description"]);
+                    $map_styles[$i]["name"] = Lang::get($map_styles[0]["name"]);
+                    $map_styles[$i]["preview_image_url"] = URL::asset($map_styles[0]["preview_image_url"]);
+                }
+            }
+
             $map["available_styles"] = $map_styles;
         }
 

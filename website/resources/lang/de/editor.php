@@ -16,6 +16,10 @@ return [
     'order_map' => 'Bestelldetails',
     'next_step' => 'Nächster Schritt',
     
+    'could_not_find_style' => "Wir konnten leider keinen passenden Kartenstil für diese Karte finden",
+    'please_try_again' => "Bitte versuchen Sie es erneut mit einem anderen Maßstab. Wir haben leider
+                           keinen passenden Kartenstil für Ihren Maßstab.",
+    'map_style' => 'Kartenstil',
     'map' => 'Karte',
     'pay_with' => 'Bezahlmethode:',
     'credit_card' => 'Kreditkarte',
