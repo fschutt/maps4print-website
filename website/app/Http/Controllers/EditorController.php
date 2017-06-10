@@ -92,4 +92,31 @@ class EditorController extends Controller
     public function orderMap() {
         return view('editor.order-map');
     }
+
+    /// --------------- POST ROUTES ------------------ ///
+
+    ///
+    public function selectMapFinished()
+    {
+
+    }
+
+    /// 
+    public function selectStyleFinished()
+    {
+
+    }
+
+    /// 
+    public function loginFinished()
+    {
+
+    }
+
+    /// 
+    public function orderMapFinished()
+    {
+
+    }
 }
+

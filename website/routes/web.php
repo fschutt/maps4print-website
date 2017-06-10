@@ -26,7 +26,26 @@ Route::group(['middleware' => 'web'], function() {
             'as' => 'editor.login']);
         Route::get('/order-map',        [
             'uses' => 'EditorController@orderMap',
-            'as' => 'editor.order-map']);   
+            'as' => 'editor.order-map']); 
+
+        // post routes (for data verification during the editor)
+        // they have the same name to protect against MethodNotAllowed errors.
+        // basically, after the user is done with a site via GET request, 
+        // he posts the result to the same site, which will first store all 
+        // data in a session / cookie so that it doesn't get lost and then 
+        // processes it / redirects / redirects to the same page with errors etc.
+        Route::post('/select-map',     [
+            'uses' => 'EditorController@selectMapFinished',
+            'as' => 'editor.select-map-finished']);
+        Route::post('/select-style', [
+            'uses' => 'EditorController@selectStyleFinished',
+            'as' => 'editor.select-style-finished']);
+        Route::post('/login',  [
+            'uses' => 'EditorController@loginFinished',
+            'as' => 'editor.login-finished']); 
+        Route::post('/order-map',  [
+            'uses' => 'EditorController@orderMapFinished',
+            'as' => 'editor.order-map-finished']); 
     });
     
     // Auth routes for FB / Google etc. login
