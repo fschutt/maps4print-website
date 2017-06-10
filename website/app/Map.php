@@ -12,7 +12,6 @@ class Map extends Model
      * @var array
      */
     protected $fillable = [
-        'id', 
         'nice_name',
         'center_x_deg',
         'center_y_deg',
@@ -63,7 +62,7 @@ class Map extends Model
         }
 
         if ($current_options["hill_shading"] == 1) {
-            $current_price += 30;
+            $current_price += 20;
         }
 
         return $current_price;

@@ -15,6 +15,7 @@
 		<script>
 			areas[{{ $index }}] = {!! $area !!}
 		</script>
+
 		<section id="section_{{ $index }}">
 			<div>
 				<div class="image-slider noselect">
@@ -85,7 +86,8 @@
 						<option value="none">@lang('editor.symbol_set_none')</option>
 					</select> 
 
-					<span class="checkbox" onclick="toggle_street_index({{ $index }})">
+					<span {!! $area["available_styles"][$area["selected_style"]]["street_index_allowed"] ? "" : "style='display:none;'" !!} 
+						  class="checkbox" onclick="toggle_street_index({{ $index }})">
 						<i id="street_index_{{ $index }}" class="material-icons noselect">
 						@if($area["available_styles"][$area["selected_style"]]["options"]["street_index"])
 							check_box
@@ -95,7 +97,8 @@
 						</i>
 						<p>@lang('editor.street_index')</p>
 					</span>
-					<span class="checkbox" onclick="toggle_hill_shading({{ $index }})">
+					<span {!! $area["available_styles"][$area["selected_style"]]["hill_shading_allowed"] ? "" : "style='display:none;'" !!} 
+						  class="checkbox" onclick="toggle_hill_shading({{ $index }})">
 						<i id="hill_shading_{{ $index }}" class="material-icons noselect">
 						@if($area["available_styles"][$area["selected_style"]]["options"]["hill_shading"])
 							check_box
@@ -105,7 +108,8 @@
 						</i>
 						<p>@lang('editor.hill_shading')</p>
 					</span>
-					<span class="checkbox" onclick="toggle_height_contours({{ $index }})">
+					<span {!! $area["available_styles"][$area["selected_style"]]["height_contours_allowed"] ? "" : "style='display:none;'" !!} 
+						class="checkbox" onclick="toggle_height_contours({{ $index }})">
 						<i id="height_contours_{{ $index }}" class="material-icons noselect">
 						@if($area["available_styles"][$area["selected_style"]]["options"]["height_contours"])
 							check_box

@@ -35,9 +35,9 @@ class MapStylesTableSeeder extends Seeder
             'scale_min' => 15000,
             'scale_max' => 25000,
             'preview_image_url' => 'img/maps/geodressing/vienna_20K.jpg',
-            'street_index_allowed' => false,
+            'street_index_allowed' => true,
             'hill_shading_allowed' => true,
-            'height_contours_allowed' => false,
+            'height_contours_allowed' => true,
         ]);
 
         $vienna_style->save();

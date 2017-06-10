@@ -65,9 +65,30 @@ function update_section(section_id) {
     document.getElementById(("font_density_" + section_id)).value = style_info.options.label_density;
     document.getElementById(("symbol_set_" + section_id)).value = style_info.options.symbol_set;
     
-    document.getElementById(("street_index_" + section_id)).innerHTML = style_info.options.street_index ? "check_box" : "check_box_outline_blank";
-    document.getElementById(("hill_shading_" + section_id)).innerHTML = style_info.options.hill_shading ? "check_box" : "check_box_outline_blank";
-    document.getElementById(("height_contours_" + section_id)).innerHTML = style_info.options.height_contours ? "check_box" : "check_box_outline_blank";
+    var street_index_div = document.getElementById(("street_index_" + section_id));
+    var hill_shading_div = document.getElementById(("hill_shading_" + section_id));
+    var height_contours_div = document.getElementById(("height_contours_" + section_id));
+
+    if (style_info.street_index_allowed) {
+        street_index_div.parentElement.style.display = "flex";
+        street_index_div.innerHTML = style_info.options.street_index ? "check_box" : "check_box_outline_blank";
+    } else {
+        street_index_div.parentElement.style.display = "none";
+    }
+
+    if (style_info.hill_shading_allowed) {
+        hill_shading_div.parentElement.style.display = "flex";
+        hill_shading_div.innerHTML = style_info.options.hill_shading ? "check_box" : "check_box_outline_blank";
+    } else {
+        hill_shading_div.parentElement.style.display = "none";
+    }
+
+    if (style_info.height_contours_allowed) {
+        height_contours_div.parentElement.style.display = "flex";
+        height_contours_div.innerHTML = style_info.options.height_contours ? "check_box" : "check_box_outline_blank";
+    } else {
+        height_contours_div.parentElement.style.display = "none";
+    }
 
     update_price(section_id);
 }
@@ -115,7 +136,7 @@ function update_price(section_id) {
     }
 
     if (current_options.hill_shading) {
-        current_price += 30;
+        current_price += 20;
     }
 
     areas[section_id].price = current_price;

@@ -19,7 +19,6 @@ class EditorController extends Controller
 
         // Testing, these maps should be loaded from session or from cookie
         $map1 = new \App\Map([
-            'id' => 0, 
             'nice_name' => "Hello World Map",
             'center_x_deg' => 23.234324,
             'center_y_deg' => 3.3332,
@@ -31,27 +30,21 @@ class EditorController extends Controller
         ]);
 
         $map2 = new \App\Map([
-            'id' => 1, 
             'nice_name' => "Test 2 Map",
             'center_x_deg' => 23.234324,
             'center_y_deg' => 3.3332,
             'width_mm' => 320,
             'height_mm' => 219,
             'scale' => 20000,
-            'status' => 'BEFORE_ORDERING',
-            'services_id' => null,
         ]);
 
         $map3 = new \App\Map([
-            'id' => 2, 
             'nice_name' => "Map 3",
             'center_x_deg' => 23.234324,
             'center_y_deg' => 3.3332,
             'width_mm' => 320,
             'height_mm' => 219,
             'scale' => 530000,
-            'status' => 'BEFORE_ORDERING',
-            'services_id' => null,
         ]);
 
         $map_array = [$map1, $map2, $map3];
