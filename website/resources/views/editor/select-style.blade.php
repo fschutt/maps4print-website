@@ -38,7 +38,7 @@
 					</div>
 					<div class="bottom">
 						<pre id="scale_{{ $area->id }}">@lang('editor.scale'): 1:{{ $area["available_styles"][0]->scale_min }} - 1:{{ $area["available_styles"][0]->scale_max }}</pre>
-						<h4 id="price_{{ $area->id }}">59€</h4>
+						<h4 id="price_{{ $area->id }}">{{ round($area["price"]) }}€</h4>
 					</div>
 				</div>
 				<div class="style-options" id="style_options_{{ $area->id }}">
@@ -68,9 +68,9 @@
 					'gpx_tracks' => 'Tracks / Routen',
 					'upload_routes' => 'Laden Sie hier Ihre Radrouten hoch',
 				-->
-					<label for="select_{{ $area->id }}_font_density">@lang('editor.font_density')</label>
-					<select id="select_{{ $area->id }}_font_density">
-						<option value="normal">@lang('editor.font_density_default')</option>
+					<label for="font_density_{{ $area->id }}">@lang('editor.font_density')</label>
+					<select id="font_density_{{ $area->id }}" class="noselect" onchange="change_font_density({{ $area->id }})">
+						<option value="default">@lang('editor.font_density_default')</option>
 						<option value="many">@lang('editor.font_density_many')</option>
 						<option value="lesser">@lang('editor.font_density_lesser')</option>
 						<option value="admin">@lang('editor.font_density_only_admin')</option>
@@ -78,8 +78,8 @@
 						<option value="none">@lang('editor.font_density_none')</option>
 					</select> 
 
-					<label for="select_{{ $area->id }}_icons">@lang('editor.symbol_set')</label>
-					<select id="select_{{ $area->id }}_icons">
+					<label for="symbol_set_{{ $area->id }}">@lang('editor.symbol_set')</label>
+					<select id="symbol_set_{{ $area->id }}" class="noselect" onchange="change_symbol_set({{ $area->id }})">
 						<option value="default">@lang('editor.symbol_set_default')</option>
 						<option value="tourism">@lang('editor.symbol_set_tourism')</option>
 						<option value="humanitarian">@lang('editor.symbol_set_humanitarian')</option>
@@ -88,16 +88,16 @@
 						<option value="none">@lang('editor.symbol_set_none')</option>
 					</select> 
 
-					<span class="checkbox">
-						<i id="street-directory" class="material-icons">check_box</i>
+					<span class="checkbox" onclick="toggle_street_index({{ $area->id }})">
+						<i id="street_index_{{ $area->id }}" class="material-icons noselect">check_box_outline_blank</i>
 						<p>@lang('editor.street_index')</p>
 					</span>
-					<span class="checkbox">
-						<i id="relief" class="material-icons">check_box_outline_blank</i>
+					<span class="checkbox" onclick="toggle_hill_shading({{ $area->id }})">
+						<i id="hill_shading_{{ $area->id }}" class="material-icons noselect">check_box_outline_blank</i>
 						<p>@lang('editor.hill_shading')</p>
 					</span>
-					<span class="checkbox">
-						<i id="lines" class="material-icons">check_box_outline_blank</i>
+					<span class="checkbox" onclick="toggle_height_contours({{ $area->id }})">
+						<i id="height_contours_{{ $area->id }}" class="material-icons noselect">check_box_outline_blank</i>
 						<p>@lang('editor.height_contours')</p>
 					</span>
 				</div>
@@ -124,86 +124,6 @@
 	</div>
 </div>
 
+<script type="text/javascript" src="{{ URL::asset('js/custom/select_style.js')}}" ></script>
 
-<script type="text/javascript">
-
-	/// Displays a popover with an enlarged version of the image
-	function zoom_picture(id) {
-		var current_area_style = areas[id].selected_style;
-		var current_image_path = areas[id].area.available_styles[current_area_style].preview_image_url;
-
-		document.body.innerHTML += 
-			'<div id="image-popover" onclick="remove_popover()"> \
-				<span id="close-icon" onclick="remove_popover()"> \
-					<i class="material-icons">close</i> \
-				</span> \
-				<div>		\
-					<img src="' + current_image_path + '"></img> \
-				</div> \
-			</div>';
-	}
-
-	/// Removes the popover
-	function remove_popover() {
-		document.getElementById("image-popover").remove();
-	}
-
-	/// Displays the left (previous) style from the current one
-	function left_style(section_id) {
-		var current_style = areas[section_id].selected_style;
-		var max_area_styles = areas[section_id].area.available_styles.length;
-
-		if (current_style == 0) {
-			current_style = max_area_styles - 1;
-		} else {
-			current_style -= 1;
-		}
-
-		areas[section_id].selected_style = current_style;
-		update_section(section_id);
-	}
-
-	/// Displays the right (next) style from the current one
-	function right_style(section_id) {
-		var current_style = areas[section_id].selected_style;
-		var max_area_styles = areas[section_id].area.available_styles.length;
-
-		if (current_style == (max_area_styles - 1)) {
-			current_style = 0;
-		} else {
-			current_style += 1;
-		}
-
-		areas[section_id].selected_style = current_style;
-		update_section(section_id);
-	}
-
-	/// Updates the display of an area 
-	function update_section(section_id) {
-
-		var current_style = areas[section_id].selected_style;
-
-		var current_image_path = areas[section_id].area.available_styles[current_style].preview_image_url;
-		var current_style_description = areas[section_id].area.available_styles[current_style].description;
-		var current_style_name = areas[section_id].area.available_styles[current_style].name;
-
-		document.getElementById(("preview_image_" + section_id)).src = current_image_path;
-		document.getElementById(("heading_" + section_id)).innerHTML = transl_map_style + ": " + current_style_name;
-		document.getElementById(("description_" + section_id)).innerHTML = current_style_description;
-		document.getElementById(("scale_" + section_id));
-	}
-
-	Element.prototype.remove = function() {
-	    this.parentElement.removeChild(this);
-	}
-
-	NodeList.prototype.remove = HTMLCollection.prototype.remove = function() {
-	    for(var i = this.length - 1; i >= 0; i--) {
-	        if(this[i] && this[i].parentElement) {
-	            this[i].parentElement.removeChild(this[i]);
-	        }
-	    }
-	}
-
-</script>
 @endsection

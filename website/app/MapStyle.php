@@ -19,6 +19,9 @@ class MapStyle extends Model
         'scale_min',
         'scale_max',
         'preview_image_url',
+        'height_contours_allowed',
+        'hill_shading_allowed',
+        'street_index_allowed',
     ];
 
     public $timestamps = false;

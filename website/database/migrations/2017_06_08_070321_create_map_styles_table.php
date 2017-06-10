@@ -20,6 +20,9 @@ class CreateMapStylesTable extends Migration
             $table->integer('scale_min');  // same for description
             $table->integer('scale_max');
             $table->string('preview_image_url');
+            $table->boolean('street_index_allowed');
+            $table->boolean('hill_shading_allowed');
+            $table->boolean('height_contours_allowed');
         });
     }
 

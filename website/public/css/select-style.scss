@@ -46,7 +46,7 @@
                         flex: 0;
                         position: relative;
                         align-items: center;
-                        background-color: green;
+                        background-color: #545454;
                         height: 100%;
                         .image-slider-controls {
                             &>i {
@@ -273,7 +273,7 @@
                         flex-direction: column;
                         padding: 0px;
                         .image-slider {
-                            background-color: red;
+                            background-color: #545454;
                             min-height: none;
                             .images {
                                 max-width: none;
