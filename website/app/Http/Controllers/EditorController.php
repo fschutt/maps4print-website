@@ -68,19 +68,20 @@ class EditorController extends Controller
                     $map_styles[$i]["name"] = Lang::get($map_styles[$i]["name"]);
                     $map_styles[$i]["preview_image_url"] = URL::asset($map_styles[$i]["preview_image_url"]);
 
-                    // todo: check if map style is allowed to have street index, hill shading or height_contours
-                    // some styles may look bad if a user accidentally selects this
+                    // set hill shading if available for this style
                     $map_styles[$i]["options"] = [
                         'label_density' => 'default',
                         'symbol_set' => 'default',
                         'street_index' => false,
-                        'hill_shading' => false,
+                        'hill_shading' => $map_styles[$i]["hill_shading_allowed"],
                         'height_contours' => false,
                     ];
                 }
             }
 
             $map["available_styles"] = $map_styles;
+
+            $map["selected_style"] = 0;
 
             // calculate initial price. after user submits, check options again
             $map["price"] = $map->getPrice();

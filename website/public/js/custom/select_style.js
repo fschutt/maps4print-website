@@ -2,7 +2,7 @@
 /// Displays a popover with an enlarged version of the image
 function zoom_picture(id) {
     var current_area_style = areas[id].selected_style;
-    var current_image_path = areas[id].area.available_styles[current_area_style].preview_image_url;
+    var current_image_path = areas[id].available_styles[current_area_style].preview_image_url;
 
     document.body.innerHTML += 
         '<div id="image-popover" onclick="remove_popover()"> \
@@ -26,7 +26,7 @@ function remove_popover() {
 /// Displays the left (previous) style from the current one
 function left_style(section_id) {
     var current_style = areas[section_id].selected_style;
-    var max_area_styles = areas[section_id].area.available_styles.length;
+    var max_area_styles = areas[section_id].available_styles.length;
 
     if (current_style == 0) {
         current_style = max_area_styles - 1;
@@ -41,7 +41,7 @@ function left_style(section_id) {
 /// Displays the right (next) style from the current one
 function right_style(section_id) {
     var current_style = areas[section_id].selected_style;
-    var max_area_styles = areas[section_id].area.available_styles.length;
+    var max_area_styles = areas[section_id].available_styles.length;
 
     if (current_style == (max_area_styles - 1)) {
         current_style = 0;
@@ -56,7 +56,7 @@ function right_style(section_id) {
 /// Updates the display of an area 
 function update_section(section_id) {
     var current_style = areas[section_id].selected_style;
-    var style_info = areas[section_id].area.available_styles[current_style];
+    var style_info = areas[section_id].available_styles[current_style];
 
     document.getElementById(("preview_image_" + section_id)).src = style_info.preview_image_url;
     document.getElementById(("heading_" + section_id)).innerHTML = transl_map_style + ": " + style_info.name;
@@ -76,9 +76,9 @@ function update_section(section_id) {
 /// checked on the server side to prevent fraud
 function update_price(section_id) {
 
-    var current_price = areas[section_id].area.width_mm * areas[section_id].area.height_mm / 900;
+    var current_price = areas[section_id].width_mm * areas[section_id].height_mm / 900;
     var current_style = areas[section_id].selected_style;
-    var current_options = areas[section_id].area.available_styles[current_style].options;
+    var current_options = areas[section_id].available_styles[current_style].options;
     
     switch(current_options.label_density) {
         case "default":
@@ -124,7 +124,7 @@ function update_price(section_id) {
 
 function change_font_density(section_id) {
     var current_style = areas[section_id].selected_style;
-    var current_options = areas[section_id].area.available_styles[current_style].options;
+    var current_options = areas[section_id].available_styles[current_style].options;
     var current_value = document.getElementById("font_density_" + section_id).value;
     current_options.label_density = current_value;
     update_price(section_id); 
@@ -132,16 +132,15 @@ function change_font_density(section_id) {
 
 function change_symbol_set(section_id) {
     var current_style = areas[section_id].selected_style;
-    var current_options = areas[section_id].area.available_styles[current_style].options;
+    var current_options = areas[section_id].available_styles[current_style].options;
     var current_value = document.getElementById("symbol_set_" + section_id).value;
     current_options.symbol_set = current_value;
     update_price(section_id);
 }
 
 function toggle_street_index(section_id) {
-    console.log("street_index called!");
     var current_style = areas[section_id].selected_style;
-    var current_options = areas[section_id].area.available_styles[current_style].options;
+    var current_options = areas[section_id].available_styles[current_style].options;
     current_options.street_index = !current_options.street_index;
     document.getElementById(("street_index_" + section_id)).innerHTML = current_options.street_index ? "check_box" : "check_box_outline_blank";
     update_price(section_id); 
@@ -149,7 +148,7 @@ function toggle_street_index(section_id) {
 
 function toggle_hill_shading(section_id) {
     var current_style = areas[section_id].selected_style;
-    var current_options = areas[section_id].area.available_styles[current_style].options;
+    var current_options = areas[section_id].available_styles[current_style].options;
     current_options.hill_shading = !current_options.hill_shading;
     document.getElementById(("hill_shading_" + section_id)).innerHTML = current_options.hill_shading ? "check_box" : "check_box_outline_blank";
     update_price(section_id); 
@@ -157,7 +156,7 @@ function toggle_hill_shading(section_id) {
 
 function toggle_height_contours(section_id) {
     var current_style = areas[section_id].selected_style;
-    var current_options = areas[section_id].area.available_styles[current_style].options;
+    var current_options = areas[section_id].available_styles[current_style].options;
     current_options.height_contours = !current_options.height_contours;
     document.getElementById(("height_contours_" + section_id)).innerHTML = current_options.height_contours ? "check_box" : "check_box_outline_blank";
     update_price(section_id);

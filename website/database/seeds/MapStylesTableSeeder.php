@@ -21,7 +21,7 @@ class MapStylesTableSeeder extends Seeder
             'scale_min' => 5000,
             'scale_max' => 15000,
             'preview_image_url' => 'img/maps/geodressing/berlin_10K.jpg',
-            'street_index_allowed' => false,
+            'street_index_allowed' => true,
             'hill_shading_allowed' => false,
             'height_contours_allowed' => false,
         ]);
@@ -36,7 +36,7 @@ class MapStylesTableSeeder extends Seeder
             'scale_max' => 25000,
             'preview_image_url' => 'img/maps/geodressing/vienna_20K.jpg',
             'street_index_allowed' => false,
-            'hill_shading_allowed' => false,
+            'hill_shading_allowed' => true,
             'height_contours_allowed' => false,
         ]);
 
@@ -78,8 +78,8 @@ class MapStylesTableSeeder extends Seeder
             'scale_max' => 300000,
             'preview_image_url' => 'img/maps/geodressing/cycling_outdoors_250K.jpg',
             'street_index_allowed' => false,
-            'hill_shading_allowed' => false,
-            'height_contours_allowed' => false,
+            'hill_shading_allowed' => true,
+            'height_contours_allowed' => true,
         ]);
 
         $cycle_outdoors->save();
@@ -92,8 +92,8 @@ class MapStylesTableSeeder extends Seeder
             'scale_max' => 250000,
             'preview_image_url' => 'img/maps/geodressing/swiss_mountains_200K.jpg',
             'street_index_allowed' => false,
-            'hill_shading_allowed' => false,
-            'height_contours_allowed' => false,
+            'hill_shading_allowed' => true,
+            'height_contours_allowed' => true,
         ]);
 
         $swiss_mountain_style->save();
@@ -105,7 +105,7 @@ class MapStylesTableSeeder extends Seeder
             'scale_min' => 5000,
             'scale_max' => 15000,
             'preview_image_url' => 'img/maps/geodressing/london_10K.jpg',
-            'street_index_allowed' => false,
+            'street_index_allowed' => true,
             'hill_shading_allowed' => false,
             'height_contours_allowed' => false,
         ]);

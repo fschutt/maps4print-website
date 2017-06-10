@@ -10,38 +10,35 @@
 
 <div id="m4p-select-style">
 	<!--Map section-->
-	@foreach($map_areas as $area)
-		@if(isset($area["available_styles"][0]))
+	@foreach($map_areas as $index => $area)
+		@if(isset($area["available_styles"][$area["selected_style"]]))
 		<script>
-			areas[{{ $area->id }}] = {
-				area: {!! $area !!},
-				selected_style: 0,
-			};
+			areas[{{ $index }}] = {!! $area !!}
 		</script>
-		<section id="section_{{ $area->id }}">
+		<section id="section_{{ $index }}">
 			<div>
 				<div class="image-slider noselect">
 					<div class="image-slider-controls noselect">
-						<i class="material-icons left noselect" id="arrow_left_{{ $area->id }}" onclick="left_style({{ $area->id }})">keyboard_arrow_left</i>
-						<i class="material-icons right noselect" id="arrow_right_{{ $area->id }}" onclick="right_style({{ $area->id }})">keyboard_arrow_right</i>
+						<i class="material-icons left noselect" id="arrow_left_{{ $index }}" onclick="left_style({{ $index }})">keyboard_arrow_left</i>
+						<i class="material-icons right noselect" id="arrow_right_{{ $index }}" onclick="right_style({{ $index }})">keyboard_arrow_right</i>
 					</div>
-					<i class="material-icons zoom-control noselect" id="zoom_in_{{ $area->id }}" onclick="zoom_picture({{ $area->id }})">zoom_in</i>
+					<i class="material-icons zoom-control noselect" id="zoom_in_{{ $index }}" onclick="zoom_picture({{ $index }})">zoom_in</i>
 					<div class="images noselect" >
-						<img src="{{ $area['available_styles'][0]->preview_image_url }}" id="preview_image_{{ $area->id }}"/>
+						<img src="{{ $area['available_styles'][0]->preview_image_url }}" id="preview_image_{{ $index }}"/>
 					</div> 
 				</div>
 				<div class="style-description">
 					<div class="top">
-						<h3 id="name_{{ $area->id }}">{{ $area->nice_name }}</h3>
-						<h4 id="heading_{{ $area->id }}">@lang('editor.map_style'): {{ $area["available_styles"][0]->name }}</h4>
-						<p id="description_{{ $area->id }}">{{ $area["available_styles"][0]->description }}</p>
+						<h3 id="name_{{ $index }}">{{ $area->nice_name }}</h3>
+						<h4 id="heading_{{ $index }}">@lang('editor.map_style'): {{ $area["available_styles"][0]->name }}</h4>
+						<p id="description_{{ $index }}">{{ $area["available_styles"][0]->description }}</p>
 					</div>
 					<div class="bottom">
-						<pre id="scale_{{ $area->id }}">@lang('editor.scale'): 1:{{ $area["available_styles"][0]->scale_min }} - 1:{{ $area["available_styles"][0]->scale_max }}</pre>
-						<h4 id="price_{{ $area->id }}">{{ round($area["price"]) }}€</h4>
+						<pre id="scale_{{ $index }}">@lang('editor.scale'): 1:{{ $area["available_styles"][0]->scale_min }} - 1:{{ $area["available_styles"][0]->scale_max }}</pre>
+						<h4 id="price_{{ $index }}">{{ round($area["price"]) }}€</h4>
 					</div>
 				</div>
-				<div class="style-options" id="style_options_{{ $area->id }}">
+				<div class="style-options" id="style_options_{{ $index }}">
 				<!--
 					<label for="select_1_font">Schrift</label>
 					<select id="select_1_font">
@@ -68,8 +65,8 @@
 					'gpx_tracks' => 'Tracks / Routen',
 					'upload_routes' => 'Laden Sie hier Ihre Radrouten hoch',
 				-->
-					<label for="font_density_{{ $area->id }}">@lang('editor.font_density')</label>
-					<select id="font_density_{{ $area->id }}" class="noselect" onchange="change_font_density({{ $area->id }})">
+					<label for="font_density_{{ $index }}">@lang('editor.font_density')</label>
+					<select id="font_density_{{ $index }}" class="noselect" onchange="change_font_density({{ $index }})">
 						<option value="default">@lang('editor.font_density_default')</option>
 						<option value="many">@lang('editor.font_density_many')</option>
 						<option value="lesser">@lang('editor.font_density_lesser')</option>
@@ -78,8 +75,8 @@
 						<option value="none">@lang('editor.font_density_none')</option>
 					</select> 
 
-					<label for="symbol_set_{{ $area->id }}">@lang('editor.symbol_set')</label>
-					<select id="symbol_set_{{ $area->id }}" class="noselect" onchange="change_symbol_set({{ $area->id }})">
+					<label for="symbol_set_{{ $index }}">@lang('editor.symbol_set')</label>
+					<select id="symbol_set_{{ $index }}" class="noselect" onchange="change_symbol_set({{ $index }})">
 						<option value="default">@lang('editor.symbol_set_default')</option>
 						<option value="tourism">@lang('editor.symbol_set_tourism')</option>
 						<option value="humanitarian">@lang('editor.symbol_set_humanitarian')</option>
@@ -88,27 +85,45 @@
 						<option value="none">@lang('editor.symbol_set_none')</option>
 					</select> 
 
-					<span class="checkbox" onclick="toggle_street_index({{ $area->id }})">
-						<i id="street_index_{{ $area->id }}" class="material-icons noselect">check_box_outline_blank</i>
+					<span class="checkbox" onclick="toggle_street_index({{ $index }})">
+						<i id="street_index_{{ $index }}" class="material-icons noselect">
+						@if($area["available_styles"][$area["selected_style"]]["options"]["street_index"])
+							check_box
+						@else
+							check_box_outline_blank
+						@endif
+						</i>
 						<p>@lang('editor.street_index')</p>
 					</span>
-					<span class="checkbox" onclick="toggle_hill_shading({{ $area->id }})">
-						<i id="hill_shading_{{ $area->id }}" class="material-icons noselect">check_box_outline_blank</i>
+					<span class="checkbox" onclick="toggle_hill_shading({{ $index }})">
+						<i id="hill_shading_{{ $index }}" class="material-icons noselect">
+						@if($area["available_styles"][$area["selected_style"]]["options"]["hill_shading"])
+							check_box
+						@else
+							check_box_outline_blank
+						@endif
+						</i>
 						<p>@lang('editor.hill_shading')</p>
 					</span>
-					<span class="checkbox" onclick="toggle_height_contours({{ $area->id }})">
-						<i id="height_contours_{{ $area->id }}" class="material-icons noselect">check_box_outline_blank</i>
+					<span class="checkbox" onclick="toggle_height_contours({{ $index }})">
+						<i id="height_contours_{{ $index }}" class="material-icons noselect">
+						@if($area["available_styles"][$area["selected_style"]]["options"]["height_contours"])
+							check_box
+						@else
+							check_box_outline_blank
+						@endif
+						</i>
 						<p>@lang('editor.height_contours')</p>
 					</span>
 				</div>
 			</div>
 		</section>
 		@else
-		<section id="section_{{ $area->id }}">
+		<section id="section_{{ $index }}">
 			<div>
 				<div class="style-description">
 					<div class="top">
-						<h3 id="name_{{ $area->id }}">{{ $area->nice_name }}</h3>
+						<h3 id="name_{{ $index }}">{{ $area->nice_name }}</h3>
 						<h4>@lang('editor.could_not_find_style')</h4>
 						<p>@lang('editor.please_try_again')</p>
 					</div>

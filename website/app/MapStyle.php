@@ -33,8 +33,16 @@ class MapStyle extends Model
      */
     public static function getAvailableStyles(Map $map)
     {
-        return MapStyle::where([
+        $map_styles =  MapStyle::where([
                 ['scale_min', '<=', $map->scale],
                 ['scale_max', '>=', $map->scale]])->get();
+
+        foreach ($map_styles as $i => $map) {
+            $map_styles[$i]["hill_shading_allowed"] = ($map_styles[$i]["hill_shading_allowed"] == 1);
+            $map_styles[$i]["height_contours_allowed"] = ($map_styles[$i]["height_contours_allowed"] == 1);
+            $map_styles[$i]["street_index_allowed"] = ($map_styles[$i]["street_index_allowed"] == 1);
+        }
+
+        return $map_styles;
     }
 }

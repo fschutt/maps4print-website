@@ -9,7 +9,7 @@ return [
     'height' => 'Height',
     'scale' => 'Scale',
     'enter_scale' => 'Enter scale',
-    'add_map' => 'Add another map',
+    'add_map' => 'Add map',
     'choose_map' => 'Map region',
     'select_style' => 'Map style',
     'register_page' => 'Register',
