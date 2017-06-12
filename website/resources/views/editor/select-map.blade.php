@@ -2,13 +2,20 @@
 
 @section('editor-content')
 <link rel="stylesheet" type="text/css" href="{{ URL::asset('css/leaflet.css') }}" />
-<script type="text/javascript" scr="{{ URL::asset('js/select-map.js') }}"></script>
 <script type="text/javascript" src="{{ URL::asset('js/leaflet/leaflet.js') }}"></script>
 <link rel="stylesheet" type="text/css" href="{{ URL::asset('css/select-map-clean.css') }}" />
 <meta name="csrf-token" content="{{ csrf_token() }}" />
 
 <script>
     var lang_select_one_map_error = "@lang('editor.select_one_map')";
+    var lang_enter_map_name = "@lang('editor.enter_map_name')";
+    var lang_width = "@lang('editor.width')";
+    var lang_height = "@lang('editor.height')";
+    var lang_scale = "@lang('editor.scale')";
+    var lang_enter_scale = "@lang('editor.enter_scale')";
+    // if there are maps from a cookie / session, this will be filled
+    var init_maps = {!! $maps !!};
+    var order_process_maps = [];
 </script>
 
 <!--Background map-->
@@ -54,7 +61,7 @@
     <div id="m4p-map-list-container">
         <ul id="m4p-map-list"></ul>
         
-        <a href="javascript:void(0)" id="m4p-order-add-map" class="round-corners-all noselect" onclick="add_map()">
+        <a href="javascript:void(0)" id="m4p-order-add-map" class="round-corners-all noselect" onclick="add_new_empty_map()">
             <i class="material-icons">add</i>@lang('editor.add_map')
         </a>
     </div>
