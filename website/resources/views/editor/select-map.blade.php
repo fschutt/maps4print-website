@@ -5,6 +5,11 @@
 <script type="text/javascript" scr="{{ URL::asset('js/select-map.js') }}"></script>
 <script type="text/javascript" src="{{ URL::asset('js/leaflet/leaflet.js') }}"></script>
 <link rel="stylesheet" type="text/css" href="{{ URL::asset('css/select-map-clean.css') }}" />
+<meta name="csrf-token" content="{{ csrf_token() }}" />
+
+<script>
+    var lang_select_one_map_error = "@lang('editor.select_one_map')";
+</script>
 
 <!--Background map-->
 <div id="mapid" class="noselect">
@@ -31,8 +36,14 @@
 
     <!-- Attribution -->
     <div class="m4p-map-attribution noselect">
+        <a href="https://www.mapbox.com/about/maps/" class="noselect">
+            &copy; Mapbox |
+        </a>
         <a href="http://www.openstreetmap.org/copyright" class="noselect">
-            &copy; OpenStreetMap contributors
+            &copy; OpenStreetMap contributors |
+        </a>
+        <a href="https://www.mapbox.com/feedback/" target="_blank" class="noselect">
+            Improve this map
         </a>
     </div>
 </div> 
@@ -93,5 +104,5 @@
 </script>
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA1E7snYF4pXFFqU3sRYQUE3i8TDciv0YI&libraries=places&language=@lang('messages.app_lang')"></script>
 <script type="text/javascript" src="{{ URL::asset('js/custom/utmconvert.js')}}"></script>
-<script type="text/javascript" src="{{ URL::asset('js/custom/search_google_maps.js')}}"></script>
+<script type="text/javascript" src="{{ URL::asset('js/custom/select_map.js')}}"></script>
 @endsection

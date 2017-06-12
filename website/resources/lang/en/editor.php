@@ -16,6 +16,7 @@ return [
     'order_map' => 'Order details',
     'next_step' => 'Next step',
 
+    'select_one_map' => 'Please add at least one map.',
     'could_not_find_style' => "Sorry, we couldn't find a matching style for this map",
     'please_try_again' => "Please try again with a different scale. We sadly don't have a 
                            matching style for the selected scale",

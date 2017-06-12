@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use Lang;
 use URL;
+use Request;
+use Illuminate\Support\Facades\Input;
 
 class EditorController extends Controller
 {
@@ -95,22 +96,25 @@ class EditorController extends Controller
 
     /// --------------- POST ROUTES ------------------ ///
 
-    ///
+    /// User has finished selecting his map
     public function selectMapFinished()
     {
-
+        $raw_data = Input::get('maps');
+        $data = json_decode($raw_data);
+        dd($data);
+        return redirect()->route('editor.select-style');
     }
 
     /// 
     public function selectStyleFinished()
     {
-
+        $data = json_decode(Request::all());
     }
 
     /// 
     public function loginFinished()
     {
-
+        
     }
 
     /// 

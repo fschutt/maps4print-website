@@ -524,34 +524,51 @@ function check_more_than_one_map() {
     }
 }
 
+/*---------------------- FORM SUBMISSION // POST -------------------------------------------- */
+
 /// Serializes the chosen maps and markers, passing them on via GET to the next page
 function proceed_checkout() {
     if (order_process_maps.length > 0) {
-        var checkout_get_json_string = "";
-        var map_array_has_error = false;
+        var checkout_maps = [];
 
-        var cur_map_id = 0;
         for (i = 0; i < order_process_maps.length; i++) { 
             var cur_data = order_process_maps[i].data;
             if (cur_data === null) { continue; }
-            cur_map_id += 1;
-
-            if (cur_data.name.length <= 0) {
-                // no name entered
-                error_div.innerHTML = ("<p>No name entered for map " + cur_map_id + 
-                                       "! Please enter a valid name for your map.</p>");
-                map_array_has_error = true;
-            } else {
-                checkout_get_json_string += JSON.stringify(cur_data);
-            }
-
-            // send via GET and redirect to next page
-            if (!map_array_has_error) {
-                // todo!!
-                console.log("all checks passed, redirecting now, JSON string: " + checkout_get_json_string);
-            }
+            // check for errors on backend sie
+            checkout_maps.push(cur_data);
         }
+    
+        // todo: real URL construction
+        post_json('http://laravel.dev/editor/select-map', JSON.stringify(checkout_maps), 'maps');
+
     } else {
-        error_div.innerHTML = ("<p>Please add at least one map.</p>"); // todo
+        error_div.innerHTML = ("<p>" + lang_select_one_map_error + "</p>");
     }
+}
+
+/// Helper method to submit invisible form
+/// Requires an 'csrf-token' meta element on the website
+function post_json(path, json, json_key) {
+    
+
+    var form = document.createElement("form");
+    form.setAttribute("method", "post");
+    form.setAttribute("action", path);
+
+    var hiddenField = document.createElement("input");
+    hiddenField.setAttribute("type", "hidden");
+    hiddenField.setAttribute("name", json_key);
+    hiddenField.setAttribute("value", json);
+
+    var csrf_token = document.querySelector("meta[name='csrf-token']").content;
+    var csrfField = document.createElement("input");
+    csrfField.setAttribute("type", "hidden");
+    csrfField.setAttribute("name", "_token");
+    csrfField.setAttribute("value", csrf_token);
+
+    form.appendChild(hiddenField);
+    form.appendChild(csrfField);
+
+    document.body.appendChild(form);
+    form.submit();
 }
