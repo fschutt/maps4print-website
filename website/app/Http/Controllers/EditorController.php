@@ -11,7 +11,6 @@ use \Illuminate\Http\Request;
 
 class EditorController extends Controller
 {
-    
     /// First page: select map
     public function selectMap(Request $request) {
         $map_data = "[]";
@@ -35,7 +34,7 @@ class EditorController extends Controller
     /// Second page: select style
     public function selectStyle(Request $request) {
 
-        $map_data;
+        $map_data = null;
         $data_session = $request->session()->get('maps');
         $data_cookie = $request->cookie('maps');
 
@@ -109,7 +108,6 @@ class EditorController extends Controller
                 array_push($map_errors, "Please enter at least one map.");
             }
         }
-
 
         if (!empty($map_errors) && !empty($map_data_clean)) {
             return redirect(route('editor.select-map'))->with('errors', $map_errors);

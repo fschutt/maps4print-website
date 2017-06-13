@@ -1,180 +1,175 @@
 /* -------------------------------- SEARCH BOX ----------------------------------*/
 
-// Page setup
-var autocomplete_results = {};
-var quick_search = new google.maps.places.AutocompleteService();
-var geocoder = new google.maps.Geocoder;
-var search_typing_timeout = null;
-var page_language = document.documentElement.lang;
+    // Page setup
+    var autocomplete_results = {};
+    var quick_search = new google.maps.places.AutocompleteService();
+    var geocoder = new google.maps.Geocoder;
+    var search_typing_timeout = null;
+    var page_language = document.documentElement.lang;
 
-var search_results_id = "m4p-search-results";
-var search_result_class = "m4p-search-result";
-var map_div = document.getElementById("mapid");
-var search_form_wrapper = document.getElementById("m4p-search");
-var search_form = document.getElementById("m4p-search-box-form");
-var search_box_div = document.getElementById("m4p-search-text");
-var search_results_div = document.getElementById("m4p-search-results");
+    var search_results_id = "m4p-search-results";
+    var search_result_class = "m4p-search-result";
+    var map_div = document.getElementById("mapid");
+    var search_form_wrapper = document.getElementById("m4p-search");
+    var search_form = document.getElementById("m4p-search-box-form");
+    var search_box_div = document.getElementById("m4p-search-text");
+    var search_results_div = document.getElementById("m4p-search-results");
 
-var mouse_is_over_search_results = false;
+    var mouse_is_over_search_results = false;
 
-// listen for search box input
-search_box_div.addEventListener('keyup', function (e) {
-    e.preventDefault();
-    clearTimeout(search_typing_timeout);
-    search_typing_timeout = setTimeout(google_maps_autocomplete_search, 750);
-});
+    // listen for search box input
+    search_box_div.addEventListener('keyup', function (e) {
+        e.preventDefault();
+        clearTimeout(search_typing_timeout);
+        search_typing_timeout = setTimeout(google_maps_autocomplete_search, 750);
+    });
 
-// listen for search button click
-search_form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    google_maps_autocomplete_search();
-});
+    // listen for search button click
+    search_form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        google_maps_autocomplete_search();
+    });
 
-search_form_wrapper.onmouseover = function () {
-    mouse_is_over_search_results = true;
-}
-
-search_form_wrapper.onmouseout = function () {
-    mouse_is_over_search_results = false;
-}
-
-// listen for clicks on the map, close the search box
-search_box_div.addEventListener('focusout', function (e) {
-    e.preventDefault();
-    if (!mouse_is_over_search_results) {
-        clear_search_results();
-    }
-});
-
-map_div.addEventListener('click', function (e) {
-    e.preventDefault();
-    if (!mouse_is_over_search_results) {
-        clear_search_results();
-    }
-});
-
-search_box_div.addEventListener('focusin', function (e) {
-    e.preventDefault();
-    show_search_results();
-});
-
-/// Initial call for autocomplete search
-function google_maps_autocomplete_search() {
-    var search_str = search_box_div.value;
-    if (search_str.length > 0) {
-        var autocomplete_request = { input: search_str,  types: ['geocode'] };
-        quick_search.getPlacePredictions(autocomplete_request, google_autocomplete_search_callback);
-    } else {
-        clear_search_results();
-    }
-}
-
-// Callback for autocomplete search
-function google_autocomplete_search_callback(results, status) {
-    if (status == google.maps.places.PlacesServiceStatus.OK) {
-        autocomplete_results = results;
-        update_autocomplete_search_results();
-    } else {
-        var error_string = "<li>";
-
-        if (page_language == 'de') {
-            error_string += "Keine Ergebnisse";
-        } else {
-            error_string += "No results";
-        }
-        error_string += "</li>";
-
-        search_results_div.innerHTML = error_string;
-    }
-}
-
-// Displays the autocomplete results to the user
-function update_autocomplete_search_results() {
-    if (autocomplete_results !== undefined && !is_object_empty(autocomplete_results)) {
-        show_search_results();
-    }
-}
-
-// shows the search results
-function show_search_results() {
-    var inner_string = "";
-
-    for (var j = 0; j < autocomplete_results.length; j++){
-        let res = autocomplete_results[j];
-        inner_string += "<li onclick='search_event_clicked(\"" + res.place_id + "\")'" + ">";
-        inner_string += "<p class='main_text'>" + 
-                            res.structured_formatting.main_text 
-                     + "</p>";
-        inner_string += "<p class='secondary_text'>";
-            var secondary_text = res.structured_formatting.secondary_text;
-            if (secondary_text !== undefined) { inner_string += secondary_text; }
-        inner_string += "</p>";
-        inner_string += "</li>";
+    search_form_wrapper.onmouseover = function () {
+        mouse_is_over_search_results = true;
     }
 
-    search_results_div.innerHTML = inner_string;
-}
+    search_form_wrapper.onmouseout = function () {
+        mouse_is_over_search_results = false;
+    }
 
-// Called if a search event is clicked.
-// Looks up the position, zooms the map to the point
-function search_event_clicked(place_id) {
-    geocoder.geocode({'placeId': place_id}, function(results, status) {
-        var place_details = null;
-        if (status === 'OK') {
-            if (results[0] !== undefined) {
-                place_details = results[0];
-            } else {
-                console.log('invalid place id');
-            }
-        } else {
-            console.log("Geocode failed with status "+ status);
-        }
-
-        if (place_details !== null && place_details !== undefined) {
-            // js does not define the object until we do this
-            var cur_str = JSON.stringify(place_details.geometry.viewport); 
-            var cur_obj = JSON.parse(cur_str); 
-            map.fitBounds([
-                [cur_obj.south, cur_obj.east],
-                [cur_obj.north, cur_obj.west]
-            ]);
+    // listen for clicks on the map, close the search box
+    search_box_div.addEventListener('focusout', function (e) {
+        e.preventDefault();
+        if (!mouse_is_over_search_results) {
             clear_search_results();
-        } else {
-            console.log("error: null place_ids");
         }
     });
-}
 
-// Clears the search results div
-function clear_search_results() {
-    search_results_div.innerHTML = "";
-}
+    map_div.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (!mouse_is_over_search_results) {
+            clear_search_results();
+        }
+    });
 
-// Check if object is empty
-function is_object_empty(obj) {
-     for(var prop in obj) {
-         if(obj.hasOwnProperty(prop))
-             return false;
-     }
+    search_box_div.addEventListener('focusin', function (e) {
+        e.preventDefault();
+        show_search_results();
+    });
 
-     return JSON.stringify(obj) === JSON.stringify({});
-}
+    /// Initial call for autocomplete search
+    function google_maps_autocomplete_search() {
+        var search_str = search_box_div.value;
+        if (search_str.length > 0) {
+            var autocomplete_request = { input: search_str,  types: ['geocode'] };
+            quick_search.getPlacePredictions(autocomplete_request, google_autocomplete_search_callback);
+        } else {
+            clear_search_results();
+        }
+    }
 
-// helper function to only allow numbers
-function only_accept_number(e) {
-    return ((e.charCode >= 48 && e.charCode <= 57) || e.charCode == 0);
-}
+    // Callback for autocomplete search
+    function google_autocomplete_search_callback(results, status) {
+        if (status == google.maps.places.PlacesServiceStatus.OK) {
+            autocomplete_results = results;
+            update_autocomplete_search_results();
+        } else {
+            var error_string = "<li>";
 
-/* -------------------------- SET AND REMOVE MARKER ---------------------------*/
+            if (page_language == 'de') {
+                error_string += "Keine Ergebnisse";
+            } else {
+                error_string += "No results";
+            }
+            error_string += "</li>";
 
-var order_process_markers = [];
+            search_results_div.innerHTML = error_string;
+        }
+    }
 
-function add_marker() {
-    var marker = new L.marker(map.getCenter()).addTo(map);
-    order_process_markers.push(marker);
-}
+    // Displays the autocomplete results to the user
+    function update_autocomplete_search_results() {
+        if (autocomplete_results !== undefined && !is_object_empty(autocomplete_results)) {
+            show_search_results();
+        }
+    }
 
-// there is currently no way to set the ID of a marker
+    // shows the search results
+    function show_search_results() {
+        var inner_string = "";
+
+        for (var j = 0; j < autocomplete_results.length; j++){
+            let res = autocomplete_results[j];
+            inner_string += "<li onclick='search_event_clicked(\"" + res.place_id + "\")'" + ">";
+            inner_string += "<p class='main_text'>" + 
+                                res.structured_formatting.main_text 
+                         + "</p>";
+            inner_string += "<p class='secondary_text'>";
+                var secondary_text = res.structured_formatting.secondary_text;
+                if (secondary_text !== undefined) { inner_string += secondary_text; }
+            inner_string += "</p>";
+            inner_string += "</li>";
+        }
+
+        search_results_div.innerHTML = inner_string;
+    }
+
+    // Called if a search event is clicked.
+    // Looks up the position, zooms the map to the point
+    function search_event_clicked(place_id) {
+        geocoder.geocode({'placeId': place_id}, function(results, status) {
+            var place_details = null;
+            if (status === 'OK') {
+                if (results[0] !== undefined) {
+                    place_details = results[0];
+                } else {
+                    console.log('invalid place id');
+                }
+            } else {
+                console.log("Geocode failed with status "+ status);
+            }
+
+            if (place_details !== null && place_details !== undefined) {
+                // js does not define the object until we do this
+                var cur_str = JSON.stringify(place_details.geometry.viewport); 
+                var cur_obj = JSON.parse(cur_str); 
+                map.fitBounds([
+                    [cur_obj.south, cur_obj.east],
+                    [cur_obj.north, cur_obj.west]
+                ]);
+                clear_search_results();
+            } else {
+                console.log("error: null place_ids");
+            }
+        });
+    }
+
+    // Clears the search results div
+    function clear_search_results() {
+        search_results_div.innerHTML = "";
+    }
+
+    // Check if object is empty
+    function is_object_empty(obj) {
+         for(var prop in obj) {
+             if(obj.hasOwnProperty(prop))
+                 return false;
+         }
+
+         return JSON.stringify(obj) === JSON.stringify({});
+    }
+
+    /* -------------------------- SET AND REMOVE MARKER ---------------------------*/
+
+    var order_process_markers = [];
+
+    function add_marker() {
+        var marker = new L.marker(map.getCenter()).addTo(map);
+        order_process_markers.push(marker);
+    }
+
+    // there is currently no way to set the ID of a marker
 
 /* ------------------------------ MAP HANDLING -------------------------------*/
 
@@ -215,12 +210,15 @@ function initialize_maps() {
     }
 }
 
+// initialize the map list on document load
 document.onreadystatechange = function () {
   if (document.readyState == "complete") {
     initialize_maps();
   }
 }
 
+/// Function called when the button "Add map" is clicked
+/// Adds a new, empty map to the maplist and the map itself
 function add_new_empty_map() {
     var map_id = last_map_id;
     last_map_id += 1;
@@ -233,9 +231,11 @@ function add_new_empty_map() {
 function add_map(ordered_map, map_id) {
 
     var coords_init = ordered_map.get_initial_coordinates();
-    var map_rect = L.rectangle(coords_init, {color: "#1c92f2", weight: 2}).addTo(map);
+    var map_rect = L.rectangle(coords_init, {color: "#999999", weight: 2}).addTo(map);
+    map_rect.on('click', function(){ activate_map(map_id); });
+    map_rect.on('mouseover', function(){ activate_map(map_id) });
 
-    // add drag markers
+    // add drag markers, register event handlers
     var map_center = [((coords_init[0][0] + coords_init[1][0]) / 2),
                       ((coords_init[0][1] + coords_init[1][1]) / 2)];
     var marker_mm = L.marker(map_center, { draggable: true, icon: drag_icon_middle });
@@ -253,6 +253,11 @@ function add_map(ordered_map, map_id) {
     marker_tr.on('drag', marker_drag_callback);
     marker_bl.on('drag', marker_drag_callback);
     marker_br.on('drag', marker_drag_callback);
+    marker_mm.on('mouseover', function(){ activate_map(map_id) });
+    marker_tl.on('mouseover', function(){ activate_map(map_id) });
+    marker_tr.on('mouseover', function(){ activate_map(map_id) });
+    marker_bl.on('mouseover', function(){ activate_map(map_id) });
+    marker_br.on('mouseover', function(){ activate_map(map_id) });
     marker_mm.addTo(map);
     marker_tl.addTo(map);
     marker_tr.addTo(map);
@@ -263,12 +268,14 @@ function add_map(ordered_map, map_id) {
     var li = document.createElement("li");
         li.setAttribute("id", map_id);
         li.setAttribute("onclick", "activate_map( " + map_id + ")");
+        li.setAttribute("onmouseover", "activate_map( " + map_id + ")");
 
         // map name row
         var map_name_div = document.createElement("div");
-            map_name_div.innerHTML += "<input type='text' required='' placeholder='" + lang_enter_map_name + "' \
+            map_name_div.innerHTML += "<input type='text' required='' id='name_" + map_id + "' \
+                                        placeholder='" + lang_enter_map_name + "' \
                                         onkeyup='map_edit_name(event, "+ map_id +")' \
-                                        maxlength='50' />";
+                                        maxlength='50' value='" + ordered_map.name + "' />";
             map_name_div.innerHTML += "<i class=\"m4p-map-remove-map noselect\" \
                                        onclick='remove_map("+ map_id +")'>clear</i>";
 
@@ -277,16 +284,17 @@ function add_map(ordered_map, map_id) {
 
         // map dimension (width, height) row
         var map_name_dimension = document.createElement("div");
-            map_name_dimension.innerHTML += "<input type='tel' required='' maxlength='4' \
-                                             placeholder='" + lang_width + "' value='" + 
-                                             ordered_map.width_mm +"' onkeyup='map_edit_width(event, " + 
+            map_name_dimension.innerHTML += "<input type='tel' required='' id='width_" + 
+                                             map_id + "' maxlength='4' placeholder='" + 
+                                             lang_width + "' value='" + 
+                                             ordered_map.width_mm +"' onkeydown='map_edit_width(event, " + 
                                              map_id +")' />";
             map_name_dimension.innerHTML += "<p>mm&nbsp;x&nbsp;</p>";
-            map_name_dimension.innerHTML += "<input type='tel' required='' maxlength='4' \
-                                             placeholder='" + lang_height +"' value='" + 
-                                            ordered_map.height_mm
-                                            + "' onkeyup='map_edit_height(event, " + 
-                                            map_id +")' />";
+            map_name_dimension.innerHTML += "<input type='tel' required='' id='height_" + 
+                                             map_id + "' maxlength='4' placeholder='" + 
+                                             lang_height + "' value='" + 
+                                             ordered_map.height_mm +"' onkeydown='map_edit_height(event, " + 
+                                             map_id +")' />";
             map_name_dimension.innerHTML += "<p>mm</p>";
 
         li.appendChild(map_name_dimension)
@@ -295,8 +303,8 @@ function add_map(ordered_map, map_id) {
         // map scale row
         var map_scale_div = document.createElement("div");
             map_scale_div.innerHTML += "<p>" + lang_scale + ": 1:</p>";
-            map_scale_div.innerHTML += "<input type='tel' placeholder='" + lang_scale +"' value='"+ 
-                                        ordered_map.scale +"' onkeyup='map_edit_scale(event, "+ map_id +")' />";
+            map_scale_div.innerHTML += "<input type='tel' required='' placeholder='" + lang_scale + "' value='"+ 
+                                        ordered_map.scale +"' onkeydown='map_edit_scale(event, "+ map_id +")' />";
             map_scale_div.innerHTML += "<i id='lock_" + map_id +"'class='noselect' \
                                         onclick='lock_map("+ map_id +")' >lock_open</i>";
             // map_scale_div.innerHTML += "<i class='m4p-locked noselect'>lock</i>";
@@ -320,32 +328,39 @@ function add_map(ordered_map, map_id) {
     check_more_than_one_map();
 }
 
-/// Removes an element from the map
+/// Removes a map from the maplist and the map
 function remove_map(map_id) {
 
-    if (map_id > -1) {
-        // todo: remove markers
-        map.removeLayer(order_process_maps[map_id].leaflet);
-        map.removeLayer(order_process_maps[map_id].markers.mm);
-        map.removeLayer(order_process_maps[map_id].markers.tl);
-        map.removeLayer(order_process_maps[map_id].markers.tr);
-        map.removeLayer(order_process_maps[map_id].markers.br);
-        map.removeLayer(order_process_maps[map_id].markers.bl);
-        map_list_div.removeChild(document.getElementById(map_id));
-        order_process_maps[map_id].data = null;
-    }
+    if (map_id < 0) { return; }
 
+    map.removeLayer(order_process_maps[map_id].leaflet);
+    map.removeLayer(order_process_maps[map_id].markers.mm);
+    map.removeLayer(order_process_maps[map_id].markers.tl);
+    map.removeLayer(order_process_maps[map_id].markers.tr);
+    map.removeLayer(order_process_maps[map_id].markers.br);
+    map.removeLayer(order_process_maps[map_id].markers.bl);
+    map_list_div.removeChild(document.getElementById(map_id));
+    order_process_maps[map_id].data = null;
+    
     check_more_than_one_map();
 }
 
+/// Locks the map scale. This does not lock the actual rectangle, just the scale
 function lock_map(map_id) {
-    // todo: display unlock button
     order_process_maps[map_id].data.is_locked = true;
+    var lock = document.getElementById(("lock_" + map_id));
+    lock.innerHTML = "lock";
+    lock.style.color = "#1549c0";
+    lock.onclick = function(){ unlock_map(map_id); };
 }
 
+/// Unlocks the map scale
 function unlock_map(map_id) {
-    // todo: display lock button
     order_process_maps[map_id].data.is_locked = false;
+    var lock = document.getElementById(("lock_" + map_id));
+    lock.innerHTML = "lock_open";
+    lock.style.color = "#333";
+    lock.onclick = function(){ lock_map(map_id); };
 }
 
 /// Returns an approximate scale for this zoomlevel
@@ -414,39 +429,55 @@ Map.prototype.get_initial_coordinates = function() {
         return circumference_horizontal;
     }
 
+    /// Converts degrees to radians
+    function deg_to_rad(deg)
+    {
+        return (deg * Math.PI  / 180.0);
+    }
 
 
-/// Converts degrees to radians
-function deg_to_rad(deg)
-{
-    return (deg * Math.PI  / 180.0);
-}
-
-
-/// Converts radians to degrees
-function rad_to_deg(rad)
-{
-  return (rad * 180.0 / Math.PI);
-}
+    /// Converts radians to degrees
+    function rad_to_deg(rad)
+    {
+      return (rad * 180.0 / Math.PI);
+    }
 */
 
+/// Called when map height is edited. Must be called from onkeydown, otherwise 
+/// the event isn't cancelable.
 function map_edit_height(event, map_id) {
-    // todo check input = number
-    order_process_maps[map_id].data.height = event.srcElement.value;
+
+    if (only_accept_number(event)) {
+        order_process_maps[map_id].data.height_mm = parseInt(event.srcElement.value);
+    } else {
+        event.preventDefault();
+        return false;
+    }
 }
 
+/// Called when the name of a map is edited
 function map_edit_width(event, map_id) {
-    // todo check input = number
-    order_process_maps[map_id].data.width = event.srcElement.value;
+    if (only_accept_number(event)) {
+        order_process_maps[map_id].data.width_mm = parseInt(event.srcElement.value);
+    } else {
+        event.preventDefault();
+        return false;
+    }
 }
 
+/// Called when the name of a map is edited
 function map_edit_name(event, map_id) {
     order_process_maps[map_id].data.name = event.srcElement.value;
 }
 
 /// Called when the scale of a map is edited
 function map_edit_scale(event, map_id) {
-    order_process_maps[map_id].data.scale = event.srcElement.value;
+    if (only_accept_number(event)) {
+        order_process_maps[map_id].data.scale = parseInt(event.srcElement.value);
+    } else {
+        event.preventDefault();
+        return false;
+    }
 }
 
 /// Callback function for markers
@@ -457,7 +488,9 @@ function marker_drag_callback(e) {
     var lat = e.target._latlng.lat;
     var lon = e.target._latlng.lng;
     var map_data = order_process_maps[marker_id[2]];
+    activate_map(marker_id[2]);
 
+    if (map_data.data.is_locked) { return; }
     var map_center = map_data.leaflet.getCenter();
 
     /// change the leaflet data
@@ -476,7 +509,6 @@ function marker_drag_callback(e) {
 
     } else if (marker_id[1] == 'right') {
         var delta_lon = lon - map_center.lng;
-
     }
 
     update_map_leaflet(marker_id[2]);
@@ -485,22 +517,23 @@ function marker_drag_callback(e) {
 
 /// Updates the map sidebar (scale, width, height), handles HTML updating (todo)
 function update_map_sidebar(map_id) {
-    console.log("map_div_to_update");
-    let map_div_to_update = document.getElementById(mapid);
+    var map_div_to_update = document.getElementById(mapid);
     console.log(map_div_to_update);
-    // todo
 }
 
 /// Updates the map in the view as well as markers
 function update_map_leaflet(map_id) {
-    /// redraw rect + markers
+
     var map_to_change = order_process_maps[map_id];
     var new_bounds = map_to_change.data.get_initial_coordinates();
     map_to_change.leaflet.setBounds(new_bounds);
 
     var map_center = [((new_bounds[0][0] + new_bounds[1][0]) / 2),
                       ((new_bounds[0][1] + new_bounds[1][1]) / 2)];
+
     map_to_change.markers.mm.setLatLng(map_center);
+
+    console.log(map_center);
 
     map_to_change.markers.tl.setLatLng([new_bounds[0][0], new_bounds[1][1]]);
     map_to_change.markers.tr.setLatLng([new_bounds[0][0], new_bounds[0][1]]);
@@ -519,12 +552,18 @@ function activate_map(map_id) {
         map_item.className = map_item.className.replace(new RegExp('(?:^|\\s)'+ 'active' + '(?:\\s|$)'), ' ');
     }
 
+    for (var i = 0; i < order_process_maps.length; i++) {
+        var map_item = order_process_maps[i];
+        map_item.leaflet.setStyle({ color: "#999999"});
+    }
+
+    // activate the map with the map id
     var current_active_map = document.getElementById(map_id);
     if (current_active_map !== null && current_active_map !== undefined) {
         current_active_map.className += ' active';
     }
 
-    // todo: do the same thing in the map
+    var map_to_change = order_process_maps[map_id].leaflet.setStyle({ color: "#1549c0"});
 }
 
 /// Checks if more than one map is present and if yes, unlocks the "proceed" button
@@ -545,51 +584,96 @@ function check_more_than_one_map() {
     }
 }
 
-/*---------------------- FORM SUBMISSION // POST -------------------------------------------- */
+/*------------------------------- FORM SUBMISSION // POST -------------------------------- */
 
-/// Serializes the chosen maps and markers, passing them on via GET to the next page
-function proceed_checkout() {
-    if (order_process_maps.length > 0) {
-        var checkout_maps = [];
+    /// Serializes the chosen maps and markers, passing them on via POST to the next page
+    function proceed_checkout(event) {
 
-        for (i = 0; i < order_process_maps.length; i++) { 
-            var cur_data = order_process_maps[i].data;
-            if (cur_data === null) { continue; }
-            // check for errors on backend sie
-            checkout_maps.push(cur_data);
+        var submit_form = document.getElementById("submit-form-maps");
+
+        if (submit_form.checkValidity()) {
+            if (order_process_maps.length > 0) {
+                var checkout_maps = [];
+
+                for (i = 0; i < order_process_maps.length; i++) { 
+                    var cur_data = order_process_maps[i].data;
+                    if (cur_data === null) { continue; }
+                    // check for errors on backend sie
+                    checkout_maps.push(cur_data);
+                }
+            
+                // todo: real URL construction
+                post_json('http://laravel.dev/editor/select-map', JSON.stringify(checkout_maps), 'maps');
+
+            } else {
+                error_div.innerHTML = ("<p>" + lang_select_one_map_error + "</p>");
+            }
         }
-    
-        // todo: real URL construction
-        post_json('http://laravel.dev/editor/select-map', JSON.stringify(checkout_maps), 'maps');
-
-    } else {
-        error_div.innerHTML = ("<p>" + lang_select_one_map_error + "</p>");
     }
-}
 
-/// Helper method to submit invisible form
-/// Requires an 'csrf-token' meta element on the website
-function post_json(path, json, json_key) {
-    
+    /// Helper method to submit invisible form
+    /// Requires an 'csrf-token' meta element on the website
+    function post_json(path, json, json_key) {
+        
+        var form = document.createElement("form");
+        form.setAttribute("method", "post");
+        form.setAttribute("action", path);
 
-    var form = document.createElement("form");
-    form.setAttribute("method", "post");
-    form.setAttribute("action", path);
+        var hiddenField = document.createElement("input");
+        hiddenField.setAttribute("type", "hidden");
+        hiddenField.setAttribute("name", json_key);
+        hiddenField.setAttribute("value", json);
 
-    var hiddenField = document.createElement("input");
-    hiddenField.setAttribute("type", "hidden");
-    hiddenField.setAttribute("name", json_key);
-    hiddenField.setAttribute("value", json);
+        var csrf_token = document.querySelector("meta[name='csrf-token']").content;
+        var csrfField = document.createElement("input");
+        csrfField.setAttribute("type", "hidden");
+        csrfField.setAttribute("name", "_token");
+        csrfField.setAttribute("value", csrf_token);
 
-    var csrf_token = document.querySelector("meta[name='csrf-token']").content;
-    var csrfField = document.createElement("input");
-    csrfField.setAttribute("type", "hidden");
-    csrfField.setAttribute("name", "_token");
-    csrfField.setAttribute("value", csrf_token);
+        form.appendChild(hiddenField);
+        form.appendChild(csrfField);
 
-    form.appendChild(hiddenField);
-    form.appendChild(csrfField);
+        document.body.appendChild(form);
+        form.submit();
+    }
 
-    document.body.appendChild(form);
-    form.submit();
-}
+/* ------------------------------ JS HELPERS ----------------------------- */
+
+    /// Look if array contains a value
+    function array_contains(haystack, needle) {
+
+        var index = -1;
+
+        for(i = -1; i < haystack.length; i++) {
+            var item = haystack[i];
+
+            if(item === needle) {
+                index = i;
+                break;
+            }
+        }
+
+        return (index > -1);
+    };
+
+    ///  helper function to only allow numbers, returns a boolean to see if 
+    /// the input is allowed in a number field
+    function is_a_number(e) {
+
+        var allowed_keys = [46, 8, 9, 27, 13, 110];
+        if (array_contains(allowed_keys, e.keyCode) ||
+            // Allow: Ctrl+A
+            (e.keyCode == 65 && (e.ctrlKey === true || e.metaKey === true)) ||
+            // Allow: Ctrl+C
+            (e.keyCode == 67 && (e.ctrlKey === true || e.metaKey === true)) ||
+            // Allow: Ctrl+X
+            (e.keyCode == 88 && (e.ctrlKey === true || e.metaKey === true)) ||
+            // Allow: home, end, left, right
+            (e.keyCode >= 35 && e.keyCode <= 39) ||
+            //Allow numbers and numbers + shift key
+            ((!e.shiftKey && (e.keyCode >= 48 && e.keyCode <= 57)) || (e.keyCode >= 96 && e.keyCode <= 105))) {
+            return true;
+        } else {
+            return false;
+        }
+    }

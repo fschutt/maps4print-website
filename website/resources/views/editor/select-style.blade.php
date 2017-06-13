@@ -138,8 +138,11 @@
 	@endforeach
 
 	<div id="checkout-container">
+		<a href="{{ route('editor.select-map') }}" id="m4p-order-prev-step" class="round-corners-all noselect">
+		<i class="material-icons">keyboard_arrow_left</i>@lang('editor.back_to_map_select')</a>
 		<a href="javascript:void(0)" id="m4p-order-next-step" class="round-corners-all noselect" 
-		   onclick="proceed_checkout()">@lang('editor.next_step')</a>
+		   onclick="proceed_checkout()">
+		   @lang('editor.next_step')</a>
 	</div>
 </div>
 

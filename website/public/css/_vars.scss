@@ -5,18 +5,17 @@ $black: #000000;
 $light-grey: #555555;
 $dark-grey: #333333;
 $light-blue: rgb(100, 181, 246);
-$darker-blue: #1c92f2;
-$middle-blue: rgb(21, 101, 192);
+$middle-blue: #1565c0;
+$darker-blue: #1549c0;
 $dark-blue: rgb(13, 71, 161);
 $light-green: #009415;
-$middle-green: #00610e;
-$dark-green: rgb(0, 138, 11);
+$middle-green: rgb(0, 138, 11);
+$dark-green: #00610e;
 
 /// GRADIENTS
 @mixin primary-blue-gradient($offset) {
   background-image: radial-gradient(ellipse farthest-side at 100% $offset , $light-blue 20%, $middle-blue 75%, $dark-blue 100%)
 }
-
 
 /// FONTS
 $font-cursive:    'Patua One', cursive;

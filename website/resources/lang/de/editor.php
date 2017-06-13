@@ -16,6 +16,10 @@ return [
     'order_map' => 'Bestelldetails',
     'next_step' => 'Nächster Schritt',
     
+    'go_to_paypal' => 'Zu PayPal',
+    'bic' => 'BIC',
+    'iban' => 'IBAN',
+    'back_to_map_select' => 'Zurück zum Editor',
     'select_one_map' => 'Bitte fügen Sie mindestens eine Karte hinzu.',
     'could_not_find_style' => "Wir konnten leider keinen passenden Kartenstil für diese Karte finden",
     'please_try_again' => "Bitte versuchen Sie es erneut mit einem anderen Maßstab. Wir haben leider

@@ -70,12 +70,16 @@ dd, dt, dl, input{
                         }
                     }
 
-                    input, select {
+                    input:not([disabled]):not([type="submit"]), select {
                         border: 1px solid $dark-blue;
                         padding: $order-line-padding ($order-line-padding * 2);
                         width: 100%;
                     }
 
+                    input[type="submit"] {
+                        cursor: pointer;
+                    }
+                    
                     select {
                         min-width: 50px;
                     }
@@ -85,6 +89,7 @@ dd, dt, dl, input{
                         flex-direction: column;
                         max-width: 500px;
                         margin-bottom: $offset-regular * 2;
+
                         &>div {
                             display: flex;
                             flex-direction: column;
