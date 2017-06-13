@@ -191,7 +191,7 @@ var Map = function(name, width_mm, height_mm, lat, lon, scale) {
     this.name =  name;
     this.width_mm = width_mm;
     this.height_mm = height_mm;
-    this.scale = get_scale_for_zoomlevel(map.getZoom());
+    this.scale = scale;
     this.lat = lat;
     this.lon = lon;
     this.is_locked = false;
@@ -222,7 +222,7 @@ document.onreadystatechange = function () {
 function add_new_empty_map() {
     var map_id = last_map_id;
     last_map_id += 1;
-    var cur_map = new Map("", 297, 210, map.getCenter().lat, map.getCenter().lng, 2000000);
+    var cur_map = new Map("", 297, 210, map.getCenter().lat, map.getCenter().lng, get_scale_for_zoomlevel(map.getZoom()));
     add_map(cur_map, map_id);
 }
 
@@ -387,6 +387,8 @@ Map.prototype.get_initial_coordinates = function() {
     var total_map_meter_horz = (this.width_mm / 1000) * this.scale;
     var utm_result = LatLonToUTMXY(this.lat, this.lon);
 
+    console.log(utm_result);
+
     var north_utm = utm_result.y + (total_map_meter_vert / 2);
     var south_utm = utm_result.y - (total_map_meter_vert / 2);
     var east_utm = utm_result.x + (total_map_meter_horz / 2);
@@ -447,7 +449,7 @@ Map.prototype.get_initial_coordinates = function() {
 /// the event isn't cancelable.
 function map_edit_height(event, map_id) {
 
-    if (only_accept_number(event)) {
+    if (is_a_number(event)) {
         order_process_maps[map_id].data.height_mm = parseInt(event.srcElement.value);
     } else {
         event.preventDefault();
@@ -457,7 +459,7 @@ function map_edit_height(event, map_id) {
 
 /// Called when the name of a map is edited
 function map_edit_width(event, map_id) {
-    if (only_accept_number(event)) {
+    if (is_a_number(event)) {
         order_process_maps[map_id].data.width_mm = parseInt(event.srcElement.value);
     } else {
         event.preventDefault();
@@ -472,7 +474,7 @@ function map_edit_name(event, map_id) {
 
 /// Called when the scale of a map is edited
 function map_edit_scale(event, map_id) {
-    if (only_accept_number(event)) {
+    if (is_a_number(event)) {
         order_process_maps[map_id].data.scale = parseInt(event.srcElement.value);
     } else {
         event.preventDefault();
@@ -490,16 +492,14 @@ function marker_drag_callback(e) {
     var map_data = order_process_maps[marker_id[2]];
     activate_map(marker_id[2]);
 
-    if (map_data.data.is_locked) { return; }
     var map_center = map_data.leaflet.getCenter();
 
     /// change the leaflet data
     if (marker_id[0] == 'middle' && marker_id[1] == 'middle') {
         map_data.data.lat = lat;
-        map_data.data.lng = lon;
-    } else if (marker_id[0] == 'top') {
+        map_data.data.lon = lon;
+    } /* else if (marker_id[0] == 'top') {
         var delta_lat = lat - map_center.lat;
-
     } else if (marker_id[0] == 'bottom') {
         var delta_lat = map_center.lat - lat;
     }
@@ -509,7 +509,9 @@ function marker_drag_callback(e) {
 
     } else if (marker_id[1] == 'right') {
         var delta_lon = lon - map_center.lng;
-    }
+    } */
+
+    console.log(map_data);
 
     update_map_leaflet(marker_id[2]);
     update_map_sidebar(marker_id[2]);
@@ -517,8 +519,7 @@ function marker_drag_callback(e) {
 
 /// Updates the map sidebar (scale, width, height), handles HTML updating (todo)
 function update_map_sidebar(map_id) {
-    var map_div_to_update = document.getElementById(mapid);
-    console.log(map_div_to_update);
+    var map_div_to_update = document.getElementById(map_id);
 }
 
 /// Updates the map in the view as well as markers
@@ -531,10 +532,9 @@ function update_map_leaflet(map_id) {
     var map_center = [((new_bounds[0][0] + new_bounds[1][0]) / 2),
                       ((new_bounds[0][1] + new_bounds[1][1]) / 2)];
 
-    map_to_change.markers.mm.setLatLng(map_center);
-
     console.log(map_center);
 
+    map_to_change.markers.mm.setLatLng(map_center);
     map_to_change.markers.tl.setLatLng([new_bounds[0][0], new_bounds[1][1]]);
     map_to_change.markers.tr.setLatLng([new_bounds[0][0], new_bounds[0][1]]);
     map_to_change.markers.bl.setLatLng([new_bounds[1][0], new_bounds[0][1]]);

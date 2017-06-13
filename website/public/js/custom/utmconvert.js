@@ -85,7 +85,7 @@ function ArcLengthOfMeridian(phi) {
 
 // Determines the central meridian for the given UTM zone.
 // zone - An integer value designating the UTM zone, range [1,60].
-function UTMCentralMeridian(zone) { return DegToRad (-183.0 + (zone * 6.0)); }
+function UTMCentralMeridian(zone) { return DegToRad(-183.0 + (zone * 6.0)); }
 
 /// Computes the footpoint latitude for use in converting transverse
 /// Mercator coordinates to ellipsoidal coordinates.
