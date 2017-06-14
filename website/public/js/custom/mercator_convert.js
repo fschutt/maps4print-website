@@ -82,7 +82,7 @@ function PjPhi2(ts, e) {
 }
 
 /// Wrapper: calculates meter in mercator from a lon and lat pair
-function LatLonToMercatorXY(lon, lat) {
+function LatLonToMercatorXY(lat, lon) {
     return [ToMercatorX(lon),ToMercatorY(lat)];
 }
 
@@ -90,3 +90,48 @@ function LatLonToMercatorXY(lon, lat) {
 function MercatorXYToLatLon(x, y) {
     return [FromMercatorX(x), FromMercatorY(y)];
 }
+
+/// Old stuff, maybe needed later
+/*
+    /// Get the horizontal circumference of the earth at a specifi latitude
+    /// lat in degrees
+    /// not needed, utmconvert takes care of correct converting
+    function get_circumference_at_lat(lat) {
+
+        // missing distance of the latitude to the nearest pole, in degrees
+        var lat_to_pole = null;
+
+        if (lat < 0.0) {
+            lat_to_pole = -90.0 - lat;
+        } else {
+            lat_to_pole = 90.0 - lat;
+        }
+
+        lat = deg_to_rad(lat);
+        
+        var f1 = Math.pow((Math.pow(WGS_ELLIPSOID.a, 2) * Math.cos(lat)), 2);
+        var f2 = Math.pow((Math.pow(WGS_ELLIPSOID.b, 2) * Math.sin(lat)), 2);
+        var f3 = Math.pow((WGS_ELLIPSOID.a * Math.cos(lat)), 2);
+        var f4 = Math.pow((WGS_ELLIPSOID.b * Math.sin(lat)), 2);
+
+        // radius of center of earth to surface, on ellipsoid
+        var radius_earth_center =  Math.sqrt((f1 + f2) / (f3 + f4));
+        var radius_lat_horizontal = Math.sin(deg_to_rad(lat_to_pole)) * radius_earth_center;
+        var circumference_horizontal = 2.0 * Math.PI * radius_lat_horizontal;
+
+        return circumference_horizontal;
+    }
+
+    /// Converts degrees to radians
+    function deg_to_rad(deg)
+    {
+        return (deg * Math.PI  / 180.0);
+    }
+
+
+    /// Converts radians to degrees
+    function rad_to_deg(rad)
+    {
+      return (rad * 180.0 / Math.PI);
+    }
+*/

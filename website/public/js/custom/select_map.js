@@ -287,14 +287,14 @@ function add_map(ordered_map, map_id) {
             map_name_dimension.innerHTML += "<input type='tel' required='' id='width_" + 
                                              map_id + "' maxlength='4' placeholder='" + 
                                              lang_width + "' value='" + 
-                                             ordered_map.width_mm +"' onkeydown='map_edit_width(event, " + 
-                                             map_id +")' />";
+                                             ordered_map.width_mm +"' onkeydown='prevent_number_input(event)' \
+                                             onkeyup='map_edit_width(event, " + map_id +")' />";
             map_name_dimension.innerHTML += "<p>mm&nbsp;x&nbsp;</p>";
             map_name_dimension.innerHTML += "<input type='tel' required='' id='height_" + 
                                              map_id + "' maxlength='4' placeholder='" + 
                                              lang_height + "' value='" + 
-                                             ordered_map.height_mm +"' onkeydown='map_edit_height(event, " + 
-                                             map_id +")' />";
+                                             ordered_map.height_mm +"' onkeydown='prevent_number_input(event)' \
+                                             onkeyup='map_edit_height(event, " + map_id +")' />";
             map_name_dimension.innerHTML += "<p>mm</p>";
 
         li.appendChild(map_name_dimension)
@@ -304,10 +304,10 @@ function add_map(ordered_map, map_id) {
         var map_scale_div = document.createElement("div");
             map_scale_div.innerHTML += "<p>" + lang_scale + ": 1:</p>";
             map_scale_div.innerHTML += "<input type='tel' required='' placeholder='" + lang_scale + "' value='"+ 
-                                        ordered_map.scale +"' onkeydown='map_edit_scale(event, "+ map_id +")' />";
+                                        Math.round(ordered_map.scale) +"' onkeydown='prevent_number_input(event)' \
+                                        onkeyup='map_edit_scale(event, "+ map_id +")' />";
             map_scale_div.innerHTML += "<i id='lock_" + map_id +"'class='noselect' \
                                         onclick='lock_map("+ map_id +")' >lock_open</i>";
-            // map_scale_div.innerHTML += "<i class='m4p-locked noselect'>lock</i>";
 
         li.appendChild(map_scale_div)
           .setAttribute("class", "m4p-map-scale");
@@ -371,13 +371,13 @@ function get_scale_for_zoomlevel(level) {
     // when the user changes the scale manually, this is overridden
     // and the lock flag will go up.
 
-    var base_scale = 50000000; // scale at zoomlevel 2, 100 million
+    var base_scale = 100000000; // scale at zoomlevel 2, 100 million
     var rec_zoom = level - 1;
     var rect_scale = base_scale / Math.pow(2, rec_zoom);
     return rect_scale;
 }
 
-const BREAKING_POINT_METER = 600000;
+const BREAKING_POINT_METER = 150000;
 
 /// Returns the initial coordinates for drawing the map
 /// 
@@ -391,8 +391,7 @@ Map.prototype.get_coordinates = function() {
 
     if (total_map_meter_horz > BREAKING_POINT_METER) {
         // use regular mercator projection (not web mercator!) for bigger scales
-        var mercator_result = LatLonToMercatorXY(this.lon, this.lat);
-        console.log(mercator_result);
+        var mercator_result = LatLonToMercatorXY(this.lat, this.lon);
 
         var north_utm = mercator_result[1] + (total_map_meter_vert / 2);
         var south_utm = mercator_result[1] - (total_map_meter_vert / 2);
@@ -420,74 +419,14 @@ Map.prototype.get_coordinates = function() {
         return [[north_east_deg.lat, north_east_deg.lon], 
                 [south_west_deg.lat, south_west_deg.lon]];
     }
-
-
 }
 
-/*
-    /// Get the horizontal circumference of the earth at a specifi latitude
-    /// lat in degrees
-    /// not needed, utmconvert takes care of correct converting
-    function get_circumference_at_lat(lat) {
-
-        // missing distance of the latitude to the nearest pole, in degrees
-        var lat_to_pole = null;
-
-        if (lat < 0.0) {
-            lat_to_pole = -90.0 - lat;
-        } else {
-            lat_to_pole = 90.0 - lat;
-        }
-
-        lat = deg_to_rad(lat);
-        
-        var f1 = Math.pow((Math.pow(WGS_ELLIPSOID.a, 2) * Math.cos(lat)), 2);
-        var f2 = Math.pow((Math.pow(WGS_ELLIPSOID.b, 2) * Math.sin(lat)), 2);
-        var f3 = Math.pow((WGS_ELLIPSOID.a * Math.cos(lat)), 2);
-        var f4 = Math.pow((WGS_ELLIPSOID.b * Math.sin(lat)), 2);
-
-        // radius of center of earth to surface, on ellipsoid
-        var radius_earth_center =  Math.sqrt((f1 + f2) / (f3 + f4));
-        var radius_lat_horizontal = Math.sin(deg_to_rad(lat_to_pole)) * radius_earth_center;
-        var circumference_horizontal = 2.0 * Math.PI * radius_lat_horizontal;
-
-        return circumference_horizontal;
-    }
-
-    /// Converts degrees to radians
-    function deg_to_rad(deg)
-    {
-        return (deg * Math.PI  / 180.0);
-    }
-
-
-    /// Converts radians to degrees
-    function rad_to_deg(rad)
-    {
-      return (rad * 180.0 / Math.PI);
-    }
-*/
-
-/// Called when map height is edited. Must be called from onkeydown, otherwise 
-/// the event isn't cancelable.
-function map_edit_height(event, map_id) {
-
-    if (is_a_number(event)) {
-        order_process_maps[map_id].data.height_mm = parseInt(event.srcElement.value);
-    } else {
+/// Should be called on key down so that the event is cancelable
+function prevent_number_input(event) {
+    if (!is_a_number(event)) {
         event.preventDefault();
         return false;
-    }
-}
-
-/// Called when the name of a map is edited
-function map_edit_width(event, map_id) {
-    if (is_a_number(event)) {
-        order_process_maps[map_id].data.width_mm = parseInt(event.srcElement.value);
-    } else {
-        event.preventDefault();
-        return false;
-    }
+    } 
 }
 
 /// Called when the name of a map is edited
@@ -495,14 +434,22 @@ function map_edit_name(event, map_id) {
     order_process_maps[map_id].data.name = event.srcElement.value;
 }
 
+/// Called when map height is edited. Should be called onkeyup
+function map_edit_height(event, map_id) {
+    order_process_maps[map_id].data.height_mm = parseInt(event.srcElement.value);
+    update_map_leaflet(map_id);
+}
+
+/// Called when the name of a map is edited
+function map_edit_width(event, map_id) {
+    order_process_maps[map_id].data.width_mm = parseInt(event.srcElement.value);
+    update_map_leaflet(map_id);
+}
+
 /// Called when the scale of a map is edited
 function map_edit_scale(event, map_id) {
-    if (is_a_number(event)) {
-        order_process_maps[map_id].data.scale = parseInt(event.srcElement.value);
-    } else {
-        event.preventDefault();
-        return false;
-    }
+    order_process_maps[map_id].data.scale = parseInt(event.srcElement.value);
+    update_map_leaflet(map_id);
 }
 
 /// Callback function for markers
@@ -510,9 +457,13 @@ function marker_drag_callback(e) {
 
     // get what and how the marker was dragged
     var marker_id = e.target._myId.split("_");
+
+    // new coordinates the marker was dragged to
     var lat = e.target._latlng.lat;
     var lon = e.target._latlng.lng;
+
     var map_data = order_process_maps[marker_id[2]];
+
     activate_map(marker_id[2]);
 
     var map_center = map_data.leaflet.getCenter();
@@ -521,8 +472,26 @@ function marker_drag_callback(e) {
     if (marker_id[0] == 'middle' && marker_id[1] == 'middle') {
         map_data.data.lat = lat;
         map_data.data.lon = lon;
-    }  else if (marker_id[0] == 'top') {
-        var delta_lat = lat - map_center.lat;
+    }
+
+    if (marker_id[0] == 'top') {
+        // where the previous center latitude was, in meter
+        var center_prev = LatLonToMercatorXY(map_center.lat, map_center.lng);
+        // where the top of the map was, previously
+        var top_prev = LatLonToMercatorXY(map_data.markers.tr.getLatLng().lat, map_center.lng); 
+        // where the top of the map will be in the next frame (technically wrong to use map_center for this, 
+        // but we only care about the difference in latitude in meters)
+        var top_next = LatLonToMercatorXY(lat, map_center.lng); 
+        // difference in meter that the map has changed (in vertical direction)
+        var top_diff = top_next[1] - top_prev[1];
+        // add half of the difference to the center 
+        center_prev[1] += (top_diff / 2);
+        console.log(center_prev);
+        center_next = MercatorXYToLatLon(center_prev[0], center_prev[1]);
+        map_data.data.lat = center_next[1];
+        // the other half to the marker (add it to the height of the map)
+        var height_change_mm = (top_diff / 2) * 1000 / map_data.data.scale;
+        map_data.data.height_mm += height_change_mm * 2;
     } else if (marker_id[0] == 'bottom') {
         var delta_lat = map_center.lat - lat;
     }
@@ -533,8 +502,6 @@ function marker_drag_callback(e) {
     } else if (marker_id[1] == 'right') {
         var delta_lon = lon - map_center.lng;
     }
-
-    console.log(map_data);
 
     update_map_leaflet(marker_id[2]);
     update_map_sidebar(marker_id[2]);
@@ -555,9 +522,9 @@ function update_map_leaflet(map_id) {
     var map_center = [((new_bounds[0][0] + new_bounds[1][0]) / 2),
                       ((new_bounds[0][1] + new_bounds[1][1]) / 2)];
 
-    console.log(map_center);
+    // prevent middle marker to displace from the middle
+    map_to_change.markers.mm.setLatLng(map_to_change.leaflet.getCenter());
 
-    map_to_change.markers.mm.setLatLng(map_center);
     map_to_change.markers.tl.setLatLng([new_bounds[0][0], new_bounds[1][1]]);
     map_to_change.markers.tr.setLatLng([new_bounds[0][0], new_bounds[0][1]]);
     map_to_change.markers.bl.setLatLng([new_bounds[1][0], new_bounds[0][1]]);
