@@ -303,7 +303,7 @@ function add_map(ordered_map, map_id) {
         // map scale row
         var map_scale_div = document.createElement("div");
             map_scale_div.innerHTML += "<p>" + lang_scale + ": 1:</p>";
-            map_scale_div.innerHTML += "<input type='tel' required='' placeholder='" + lang_scale + "' value='"+ 
+            map_scale_div.innerHTML += "<input type='tel' required='' id='scale_" + map_id + "' placeholder='" + lang_scale + "' value='"+ 
                                         Math.round(ordered_map.scale) +"' onkeydown='prevent_number_input(event)' \
                                         onkeyup='map_edit_scale(event, "+ map_id +")' />";
             map_scale_div.innerHTML += "<i id='lock_" + map_id +"'class='noselect' \
@@ -436,20 +436,23 @@ function map_edit_name(event, map_id) {
 
 /// Called when map height is edited. Should be called onkeyup
 function map_edit_height(event, map_id) {
-    order_process_maps[map_id].data.height_mm = parseInt(event.srcElement.value);
+    order_process_maps[map_id].data.height_mm = parseInt(document.getElementById("height_" + map_id).value);
     update_map_leaflet(map_id);
+    update_map_sidebar(map_id);
 }
 
 /// Called when the name of a map is edited
 function map_edit_width(event, map_id) {
-    order_process_maps[map_id].data.width_mm = parseInt(event.srcElement.value);
+    order_process_maps[map_id].data.width_mm = parseInt(document.getElementById("width_" + map_id).value);
     update_map_leaflet(map_id);
+    update_map_sidebar(map_id);
 }
 
 /// Called when the scale of a map is edited
 function map_edit_scale(event, map_id) {
-    order_process_maps[map_id].data.scale = parseInt(event.srcElement.value);
+    order_process_maps[map_id].data.scale = parseInt(document.getElementById("scale_" + map_id).value);
     update_map_leaflet(map_id);
+    update_map_sidebar(map_id);
 }
 
 /// Callback function for markers
@@ -486,7 +489,6 @@ function marker_drag_callback(e) {
         var top_diff = top_next[1] - top_prev[1];
         // add half of the difference to the center 
         center_prev[1] += (top_diff / 2);
-        console.log(center_prev);
         center_next = MercatorXYToLatLon(center_prev[0], center_prev[1]);
         map_data.data.lat = center_next[1];
         // the other half to the marker (add it to the height of the map)
@@ -503,13 +505,16 @@ function marker_drag_callback(e) {
         var delta_lon = lon - map_center.lng;
     }
 
+    update_map_sidebar(marker_id[2]); // must come after update_leaflet ???
     update_map_leaflet(marker_id[2]);
-    update_map_sidebar(marker_id[2]);
 }
 
 /// Updates the map sidebar (scale, width, height), handles HTML updating (todo)
 function update_map_sidebar(map_id) {
-    var map_div_to_update = document.getElementById(map_id);
+    var cur_map_to_change = order_process_maps[map_id];
+    document.getElementById("width_" + map_id).value = Math.round(cur_map_to_change.data.width_mm);
+    document.getElementById("height_" + map_id).value = Math.round(cur_map_to_change.data.height_mm);
+    document.getElementById("scale_" + map_id).value = Math.round(cur_map_to_change.data.scale);
 }
 
 /// Updates the map in the view as well as markers
