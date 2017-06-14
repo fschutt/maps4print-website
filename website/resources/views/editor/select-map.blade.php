@@ -115,5 +115,6 @@
 </script>
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA1E7snYF4pXFFqU3sRYQUE3i8TDciv0YI&libraries=places&language=@lang('messages.app_lang')"></script>
 <script type="text/javascript" src="{{ URL::asset('js/custom/utmconvert.js')}}"></script>
+<script type="text/javascript" src="{{ URL::asset('js/custom/mercator_convert.js')}}"></script>
 <script type="text/javascript" src="{{ URL::asset('js/custom/select_map.js')}}"></script>
 @endsection

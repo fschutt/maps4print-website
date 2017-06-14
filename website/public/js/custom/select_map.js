@@ -230,7 +230,7 @@ function add_new_empty_map() {
 /// Input: The map to add + the ID this map will have (for adressing the various HTML elements)
 function add_map(ordered_map, map_id) {
 
-    var coords_init = ordered_map.get_initial_coordinates();
+    var coords_init = ordered_map.get_coordinates();
     var map_rect = L.rectangle(coords_init, {color: "#999999", weight: 2}).addTo(map);
     map_rect.on('click', function(){ activate_map(map_id); });
     map_rect.on('mouseover', function(){ activate_map(map_id) });
@@ -377,28 +377,51 @@ function get_scale_for_zoomlevel(level) {
     return rect_scale;
 }
 
+const BREAKING_POINT_METER = 600000;
+
 /// Returns the initial coordinates for drawing the map
-/// This should be extended to a generic function that simply 
-/// calculates the UTM coordinates from the map after we updated 
-/// the data model
-Map.prototype.get_initial_coordinates = function() {
+/// 
+/// NOTE: the projection is switched from UTM (for smaller scales)
+/// to an accurate mercator projection (for bigger scales)
+/// The breaking point is 600 km (which is enough to fit in one UTM zone) 
+Map.prototype.get_coordinates = function() {
 
     var total_map_meter_vert = (this.height_mm / 1000) * this.scale;
     var total_map_meter_horz = (this.width_mm / 1000) * this.scale;
-    var utm_result = LatLonToUTMXY(this.lat, this.lon);
 
-    console.log(utm_result);
+    if (total_map_meter_horz > BREAKING_POINT_METER) {
+        // use regular mercator projection (not web mercator!) for bigger scales
+        var mercator_result = LatLonToMercatorXY(this.lon, this.lat);
+        console.log(mercator_result);
 
-    var north_utm = utm_result.y + (total_map_meter_vert / 2);
-    var south_utm = utm_result.y - (total_map_meter_vert / 2);
-    var east_utm = utm_result.x + (total_map_meter_horz / 2);
-    var west_utm = utm_result.x - (total_map_meter_horz / 2);
+        var north_utm = mercator_result[1] + (total_map_meter_vert / 2);
+        var south_utm = mercator_result[1] - (total_map_meter_vert / 2);
+        var east_utm = mercator_result[0] + (total_map_meter_horz / 2);
+        var west_utm = mercator_result[0] - (total_map_meter_horz / 2);
 
-    var north_east_deg = UTMXYToLatLon(east_utm, north_utm, utm_result.zone);
-    var south_west_deg = UTMXYToLatLon(west_utm, south_utm, utm_result.zone);
+        var north_east_deg = MercatorXYToLatLon(east_utm, north_utm);
+        var south_west_deg = MercatorXYToLatLon(west_utm, south_utm);
 
-    return [[north_east_deg.lat, north_east_deg.lon], 
-            [south_west_deg.lat, south_west_deg.lon]];
+        return [[north_east_deg[1], north_east_deg[0]], 
+                [south_west_deg[1], south_west_deg[0]]];
+    } else {
+
+        // use UTM projection for smaller scales
+        var utm_result = LatLonToUTMXY(this.lat, this.lon);
+
+        var north_utm = utm_result.y + (total_map_meter_vert / 2);
+        var south_utm = utm_result.y - (total_map_meter_vert / 2);
+        var east_utm = utm_result.x + (total_map_meter_horz / 2);
+        var west_utm = utm_result.x - (total_map_meter_horz / 2);
+
+        var north_east_deg = UTMXYToLatLon(east_utm, north_utm, utm_result.zone);
+        var south_west_deg = UTMXYToLatLon(west_utm, south_utm, utm_result.zone);
+        
+        return [[north_east_deg.lat, north_east_deg.lon], 
+                [south_west_deg.lat, south_west_deg.lon]];
+    }
+
+
 }
 
 /*
@@ -498,7 +521,7 @@ function marker_drag_callback(e) {
     if (marker_id[0] == 'middle' && marker_id[1] == 'middle') {
         map_data.data.lat = lat;
         map_data.data.lon = lon;
-    } /* else if (marker_id[0] == 'top') {
+    }  else if (marker_id[0] == 'top') {
         var delta_lat = lat - map_center.lat;
     } else if (marker_id[0] == 'bottom') {
         var delta_lat = map_center.lat - lat;
@@ -509,7 +532,7 @@ function marker_drag_callback(e) {
 
     } else if (marker_id[1] == 'right') {
         var delta_lon = lon - map_center.lng;
-    } */
+    }
 
     console.log(map_data);
 
@@ -526,7 +549,7 @@ function update_map_sidebar(map_id) {
 function update_map_leaflet(map_id) {
 
     var map_to_change = order_process_maps[map_id];
-    var new_bounds = map_to_change.data.get_initial_coordinates();
+    var new_bounds = map_to_change.data.get_coordinates();
     map_to_change.leaflet.setBounds(new_bounds);
 
     var map_center = [((new_bounds[0][0] + new_bounds[1][0]) / 2),
