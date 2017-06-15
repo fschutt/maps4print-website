@@ -57,7 +57,7 @@
 
 <!--Order process sidebar-->
 <div id="m4p-sidebar">
-    <form id="submit-form-maps">
+    <form id="submit-form-maps" onsubmit="proceed_checkout(event)">
         
     <h3 class="subheading">@lang('editor.my_maps')</h3>
     <div id="m4p-map-list-container">
@@ -72,7 +72,7 @@
         @endforeach
     </div>
     <input type="submit" href="javascript:void(0)" id="m4p-order-next-step" class="round-corners-all disabled noselect" 
-           onclick="proceed_checkout(event)" value="@lang('editor.next_step')" />
+           value="@lang('editor.next_step')" />
     </form>
 </div>
 

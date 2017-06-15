@@ -1,5 +1,7 @@
 /* -------------------------------- SEARCH BOX ----------------------------------*/
 
+"use strict";
+
     // Page setup
     var autocomplete_results = {};
     var quick_search = new google.maps.places.AutocompleteService();
@@ -238,7 +240,7 @@ function add_map(ordered_map, map_id) {
     // add drag markers, register event handlers
     var map_center = [((coords_init[0][0] + coords_init[1][0]) / 2),
                       ((coords_init[0][1] + coords_init[1][1]) / 2)];
-    var marker_mm = L.marker(map_center, { draggable: true, icon: drag_icon_middle });
+    var marker_mm = L.marker(map_rect.getCenter(), { draggable: true, icon: drag_icon_middle });
     var marker_tl = L.marker([coords_init[0][0], coords_init[1][1]], { draggable: true, icon: drag_icon_normal });
     var marker_tr = L.marker([coords_init[0][0], coords_init[0][1]], { draggable: true, icon: drag_icon_normal });
     var marker_bl = L.marker([coords_init[1][0], coords_init[0][1]], { draggable: true, icon: drag_icon_normal });
@@ -287,13 +289,13 @@ function add_map(ordered_map, map_id) {
             map_name_dimension.innerHTML += "<input type='tel' required='' id='width_" + 
                                              map_id + "' maxlength='4' placeholder='" + 
                                              lang_width + "' value='" + 
-                                             ordered_map.width_mm +"' onkeydown='prevent_number_input(event)' \
+                                             Math.round(ordered_map.width_mm) +"' onkeydown='prevent_number_input(event)' \
                                              onkeyup='map_edit_width(event, " + map_id +")' />";
             map_name_dimension.innerHTML += "<p>mm&nbsp;x&nbsp;</p>";
             map_name_dimension.innerHTML += "<input type='tel' required='' id='height_" + 
                                              map_id + "' maxlength='4' placeholder='" + 
                                              lang_height + "' value='" + 
-                                             ordered_map.height_mm +"' onkeydown='prevent_number_input(event)' \
+                                             Math.round(ordered_map.height_mm) +"' onkeydown='prevent_number_input(event)' \
                                              onkeyup='map_edit_height(event, " + map_id +")' />";
             map_name_dimension.innerHTML += "<p>mm</p>";
 
@@ -436,23 +438,32 @@ function map_edit_name(event, map_id) {
 
 /// Called when map height is edited. Should be called onkeyup
 function map_edit_height(event, map_id) {
-    order_process_maps[map_id].data.height_mm = parseInt(document.getElementById("height_" + map_id).value);
-    update_map_leaflet(map_id);
-    update_map_sidebar(map_id);
+    var cur_height = parseInt(document.getElementById("height_" + map_id).value);
+    if (!isNaN(cur_height)) {
+        order_process_maps[map_id].data.height_mm = cur_height;
+        update_map_leaflet(map_id);
+        update_map_sidebar(map_id);
+    }
 }
 
 /// Called when the name of a map is edited
 function map_edit_width(event, map_id) {
-    order_process_maps[map_id].data.width_mm = parseInt(document.getElementById("width_" + map_id).value);
-    update_map_leaflet(map_id);
-    update_map_sidebar(map_id);
+    var cur_width = parseInt(document.getElementById("width_" + map_id).value);
+    if (!isNaN(cur_width)) {
+        order_process_maps[map_id].data.width_mm = cur_width;
+        update_map_leaflet(map_id);
+        update_map_sidebar(map_id);
+    }
 }
 
-/// Called when the scale of a map is edited
+    /// Called when the scale of a map is edited
 function map_edit_scale(event, map_id) {
-    order_process_maps[map_id].data.scale = parseInt(document.getElementById("scale_" + map_id).value);
-    update_map_leaflet(map_id);
-    update_map_sidebar(map_id);
+    var cur_scale = parseInt(document.getElementById("scale_" + map_id).value);
+    if (!isNaN(cur_scale)) {
+        order_process_maps[map_id].data.scale = cur_scale;
+        update_map_leaflet(map_id);
+        update_map_sidebar(map_id);
+    }
 }
 
 /// Callback function for markers
@@ -489,7 +500,7 @@ function marker_drag_callback(e) {
         var top_diff = top_next[1] - top_prev[1];
         // add half of the difference to the center 
         center_prev[1] += (top_diff / 2);
-        center_next = MercatorXYToLatLon(center_prev[0], center_prev[1]);
+        var center_next = MercatorXYToLatLon(center_prev[0], center_prev[1]);
         map_data.data.lat = center_next[1];
         // the other half to the marker (add it to the height of the map)
         var height_change_mm = (top_diff / 2) * 1000 / map_data.data.scale;
@@ -565,7 +576,7 @@ function activate_map(map_id) {
 function check_more_than_one_map() {
 
     var actual_map_count = 0;
-    for (i = 0; i < order_process_maps.length; i++) { 
+    for (var i = 0; i < order_process_maps.length; i++) { 
         if (order_process_maps[i].data !== null) {
             actual_map_count += 1;
         }
@@ -584,6 +595,7 @@ function check_more_than_one_map() {
     /// Serializes the chosen maps and markers, passing them on via POST to the next page
     function proceed_checkout(event) {
 
+        event.preventDefault();
         var submit_form = document.getElementById("submit-form-maps");
 
         if (submit_form.checkValidity()) {
@@ -639,7 +651,7 @@ function check_more_than_one_map() {
 
         var index = -1;
 
-        for(i = -1; i < haystack.length; i++) {
+        for(var i = -1; i < haystack.length; i++) {
             var item = haystack[i];
 
             if(item === needle) {
@@ -661,6 +673,9 @@ function check_more_than_one_map() {
             (e.keyCode == 65 && (e.ctrlKey === true || e.metaKey === true)) ||
             // Allow: Ctrl+C
             (e.keyCode == 67 && (e.ctrlKey === true || e.metaKey === true)) ||
+            (e.keyCode == 17 && (e.ctrlKey === true || e.metaKey === true)) ||
+            // Allow: Ctrl+V
+            (e.keyCode == 86 && (e.ctrlKey === true || e.metaKey === true)) ||
             // Allow: Ctrl+X
             (e.keyCode == 88 && (e.ctrlKey === true || e.metaKey === true)) ||
             // Allow: home, end, left, right
@@ -669,6 +684,7 @@ function check_more_than_one_map() {
             ((!e.shiftKey && (e.keyCode >= 48 && e.keyCode <= 57)) || (e.keyCode >= 96 && e.keyCode <= 105))) {
             return true;
         } else {
+            console.log(e.keyCode);
             return false;
         }
     }

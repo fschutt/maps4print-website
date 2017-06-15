@@ -109,9 +109,10 @@ class EditorController extends Controller
             }
         }
 
-        if (!empty($map_errors) && !empty($map_data_clean)) {
+        if (!empty($map_errors) || empty($map_data_clean)) {
             return redirect(route('editor.select-map'))->with('errors', $map_errors);
         }
+
         // get available styles for the maps
         foreach ($map_data_clean as $index => $map) {
             $map_styles = \App\MapStyle::getAvailableStyles($map);
