@@ -1,3 +1,4 @@
+"use strict";
 
 /// Displays a popover with an enlarged version of the image
 function zoom_picture(id) {
@@ -183,6 +184,66 @@ function toggle_height_contours(section_id) {
     update_price(section_id);
 }
 
+/// Initializes the maps on document load (there may be maps to 
+/// instantiate maps from a cookie / session)
+function initialize_maps() {
+    for (var i = init_styles.length - 1; i >= 0; i--) {
+        var cur_style = init_styles[i];
+        if (cur_style === null || cur_style === undefined) { continue; }
+        areas[i] = cur_style;
+        update_section(i);
+    }
+}
+
+// initialize the map list on document load
+document.onreadystatechange = function () {
+  if (document.readyState == "complete") {
+    initialize_maps();
+  }
+}
+
 function proceed_checkout() {
 
+    if (areas.length > 0) {
+        var checkout_styles = [];
+
+        for (var i = 0; i < areas.length; i++) {
+            var cur_data = areas[i];
+            if (cur_data === null || cur_data === undefined) { continue; }
+            checkout_styles.push(cur_data);
+        }
+        
+        console.log(checkout_styles);
+        post_json('http://laravel.dev/editor/select-style', JSON.stringify(checkout_styles), 'maps_with_styles');
+
+    } else {
+        error_div.innerHTML = ("<p>" + lang_select_one_map_error + "</p>");
+    }
+} 
+
+
+/// Helper method to submit invisible form
+/// Requires an 'csrf-token' meta element on the website
+function post_json(path, json, json_key) {
+    
+    var form = document.createElement("form");
+    form.setAttribute("method", "post");
+    form.setAttribute("action", path);
+
+    var hiddenField = document.createElement("input");
+    hiddenField.setAttribute("type", "hidden");
+    hiddenField.setAttribute("name", json_key);
+    hiddenField.setAttribute("value", json);
+
+    var csrf_token = document.querySelector("meta[name='csrf-token']").content;
+    var csrfField = document.createElement("input");
+    csrfField.setAttribute("type", "hidden");
+    csrfField.setAttribute("name", "_token");
+    csrfField.setAttribute("value", csrf_token);
+
+    form.appendChild(hiddenField);
+    form.appendChild(csrfField);
+
+    document.body.appendChild(form);
+    form.submit();
 }

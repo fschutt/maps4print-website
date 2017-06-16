@@ -469,54 +469,70 @@ function map_edit_scale(event, map_id) {
 /// Callback function for markers
 function marker_drag_callback(e) {
 
+
     // get what and how the marker was dragged
     var marker_id = e.target._myId.split("_");
-
-    // new coordinates the marker was dragged to
-    var lat = e.target._latlng.lat;
-    var lon = e.target._latlng.lng;
-
-    var map_data = order_process_maps[marker_id[2]];
-
     activate_map(marker_id[2]);
 
+    // new coordinates the marker was dragged to
+    var next_lat = e.target.getLatLng().lat;
+    var next_lon = e.target.getLatLng().lng;
+
+    // we need to get the previous marker position, so we need to call get_coordinates before we update any data
+    var map_data = order_process_maps[marker_id[2]];
+    var prev_data = map_data.data.get_coordinates();
+
+    // should the reprojection use utm?
+    var use_utm = ((map_data.data.width_mm / 1000) * map_data.data.scale) < BREAKING_POINT_METER;
+    
+    // var map_center = {lat: (prev_data[0][0] + prev_data[1][0]) / 2, lng: (prev_data[0][1] + prev_data[1][1]) / 2 };
     var map_center = map_data.leaflet.getCenter();
 
     /// change the leaflet data
     if (marker_id[0] == 'middle' && marker_id[1] == 'middle') {
-        map_data.data.lat = lat;
-        map_data.data.lon = lon;
+        map_data.data.lat = next_lat;
+        map_data.data.lon = next_lon;
+    } else {
+
+        if (marker_id[0] == 'top') {
+
+            // where the previous center latitude was, in meter
+            var center_prev = (use_utm ? LatLonToUTMXY(map_center.lat, map_center.lng) : LatLonToMercatorXY(map_center.lat, map_center.lng));
+            
+            var prev_lat = prev_data[0][0];
+            var prev_lon = (marker_id[1] == 'left' ? prev_data[0][1] : prev_data[1][1]);
+            var top_prev = (use_utm ? LatLonToUTMXY(prev_lat, prev_lon) : LatLonToMercatorXY(prev_lat, prev_lon)); 
+            
+            // where the top of the map will be in the next frame (technically wrong to use map_center for this, 
+            // but we only care about the difference in latitude in meters)
+            var top_next = (use_utm ? LatLonToUTMXY(next_lat, next_lon) : LatLonToMercatorXY(next_lat, next_lon));
+
+            // difference in meter that the map has changed (in vertical direction)
+            var top_diff = (use_utm ? (top_next.y - top_prev.y) : (top_next[1] - top_prev[1]));
+
+            // add half of the difference to the center 
+            use_utm ? center_prev.y += (top_diff / 4) : center_prev[1] += ( top_diff / 4);
+            var center_next = (use_utm ? UTMXYToLatLon(center_prev.x, center_prev.y, top_next.zone) : MercatorXYToLatLon(center_prev[0], center_prev[1]));
+            map_data.data.lat = (use_utm ? center_next.lat : center_next[1]);
+
+            // the other half to the marker (add it to the height of the map)
+            var height_change_mm = (top_diff * 1000) / map_data.data.scale;
+            map_data.data.height_mm += (height_change_mm / 2);
+
+        } else if (marker_id[0] == 'bottom') {
+            var delta_lat = map_center.lat - next_lat;
+        }
+
+        if (marker_id[1] == 'left') {
+            var delta_lon = map_center.lng - next_lon;
+
+        } else if (marker_id[1] == 'right') {
+            var delta_lon = next_lon - map_center.lng;
+        }
     }
 
-    if (marker_id[0] == 'top') {
-        // where the previous center latitude was, in meter
-        var center_prev = LatLonToMercatorXY(map_center.lat, map_center.lng);
-        // where the top of the map was, previously
-        var top_prev = LatLonToMercatorXY(map_data.markers.tr.getLatLng().lat, map_center.lng); 
-        // where the top of the map will be in the next frame (technically wrong to use map_center for this, 
-        // but we only care about the difference in latitude in meters)
-        var top_next = LatLonToMercatorXY(lat, map_center.lng); 
-        // difference in meter that the map has changed (in vertical direction)
-        var top_diff = top_next[1] - top_prev[1];
-        // add half of the difference to the center 
-        center_prev[1] += (top_diff / 2);
-        var center_next = MercatorXYToLatLon(center_prev[0], center_prev[1]);
-        map_data.data.lat = center_next[1];
-        // the other half to the marker (add it to the height of the map)
-        var height_change_mm = (top_diff / 2) * 1000 / map_data.data.scale;
-        map_data.data.height_mm += height_change_mm * 2;
-    } else if (marker_id[0] == 'bottom') {
-        var delta_lat = map_center.lat - lat;
-    }
 
-    if (marker_id[1] == 'left') {
-        var delta_lon = map_center.lng - lon;
-
-    } else if (marker_id[1] == 'right') {
-        var delta_lon = lon - map_center.lng;
-    }
-
-    update_map_sidebar(marker_id[2]); // must come after update_leaflet ???
+    update_map_sidebar(marker_id[2]);
     update_map_leaflet(marker_id[2]);
 }
 
@@ -535,9 +551,10 @@ function update_map_leaflet(map_id) {
     var new_bounds = map_to_change.data.get_coordinates();
     map_to_change.leaflet.setBounds(new_bounds);
 
+/*
     var map_center = [((new_bounds[0][0] + new_bounds[1][0]) / 2),
                       ((new_bounds[0][1] + new_bounds[1][1]) / 2)];
-
+*/
     // prevent middle marker to displace from the middle
     map_to_change.markers.mm.setLatLng(map_to_change.leaflet.getCenter());
 
@@ -602,7 +619,7 @@ function check_more_than_one_map() {
             if (order_process_maps.length > 0) {
                 var checkout_maps = [];
 
-                for (i = 0; i < order_process_maps.length; i++) { 
+                for (var i = 0; i < order_process_maps.length; i++) { 
                     var cur_data = order_process_maps[i].data;
                     if (cur_data === null) { continue; }
                     // check for errors on backend sie
@@ -616,7 +633,7 @@ function check_more_than_one_map() {
                 error_div.innerHTML = ("<p>" + lang_select_one_map_error + "</p>");
             }
         }
-    }
+    } 
 
     /// Helper method to submit invisible form
     /// Requires an 'csrf-token' meta element on the website

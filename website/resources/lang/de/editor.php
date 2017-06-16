@@ -64,4 +64,11 @@ return [
     'vat_id' => 'Ust.Id',
     'us_only' => '(nur USA)',
     'sample_vat_id' => '(DE000000000)',
+
+    'err_no_map' => 'Please enter at least one map',
+    'err_invalid_scale' => 'Please enter a valid scale for map ":map_name"',
+    'err_invalid_width' => 'Please enter a valid width for map ":map_name"',
+    'err_invalid_height' => 'Please enter a valid height for map ":map_name"',
+    'err_invalid_latitude' => 'Please enter a valid latitude for map ":map_name"',
+    'err_invalid_longitude' => 'Please enter a valid longitude for map ":map_name"',
 ];

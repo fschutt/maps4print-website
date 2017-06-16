@@ -6,15 +6,19 @@
 	var transl_map_style = "@lang('editor.map_style')";
 	var transl_map_scale = "@lang('editor.scale')";
 	var areas = [];
+	// if there are styles from a cookie / session, this will be filled
+	var init_styles = {!! $maps_with_styles !!};
 </script>
+<meta name="csrf-token" content="{{ csrf_token() }}" />
 
 <div id="m4p-select-style">
 	<!--Map section-->
 	@foreach($map_areas as $index => $area)
 		@if(isset($area["available_styles"][$area["selected_style"]]))
-		<script>
-			areas[{{ $index }}] = {!! $area !!}
-		</script>
+
+			<script>
+				areas[{{ $index }}] = {!! $area !!}
+			</script>
 
 		<section id="section_{{ $index }}">
 			<div>
@@ -136,6 +140,12 @@
 		</section>
 		@endif
 	@endforeach
+
+	<div id="m4p-checkout-errors">
+	    @foreach($errors as $error)
+	    <p>{{ $error }}</p>
+	    @endforeach
+	</div>
 
 	<div id="checkout-container">
 		<a href="{{ route('editor.select-map') }}" id="m4p-order-prev-step" class="round-corners-all noselect">
