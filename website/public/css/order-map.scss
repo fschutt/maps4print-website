@@ -36,59 +36,61 @@ dd, dt, dl, input{
                     display: flex;
                     flex: 1;
                     flex-direction: column;
-                    /* line for choosing payment method*/
-                    &>#payment-method-toggle {
-                        display: flex;
-                        flex-direction: row;
-                        &>span {
-                            padding: $order-line-padding ($order-line-padding * 2);
-                            border: 1px solid $dark-blue;
-                            white-space: nowrap;
-                            &:hover {
-                                background-color: $dark-blue;
-                                color: $white;
-                            }
-                            &:first-child {
-                                -webkit-border-top-left-radius: 5px;
-                                -webkit-border-bottom-left-radius: 5px;
-                                -moz-border-radius-topleft: 5px;
-                                -moz-border-radius-bottomleft: 5px;
-                                border-top-left-radius: 5px;
-                                border-bottom-left-radius: 5px;
-                            }
-                            &:not(:last-child) {
-                                margin-right: -1px;
-                            }
-                            &:last-child {
-                                -webkit-border-top-right-radius: 5px;
-                                -webkit-border-bottom-right-radius: 5px;
-                                -moz-border-radius-topright: 5px;
-                                -moz-border-radius-bottomright: 5px;
-                                border-top-right-radius: 5px;
-                                border-bottom-right-radius: 5px;
-                            }
-                        }
-                    }
-
-                    input:not([disabled]):not([type="submit"]), select {
-                        border: 1px solid $dark-blue;
-                        padding: $order-line-padding ($order-line-padding * 2);
-                        width: 100%;
-                    }
-
-                    input[type="submit"] {
-                        cursor: pointer;
-                    }
-                    
-                    select {
-                        min-width: 50px;
-                    }
-
                     &>form {
                         display: flex;
                         flex-direction: column;
                         max-width: 500px;
                         margin-bottom: $offset-regular * 2;
+                        
+                        /* line for choosing payment method*/
+                        &>#payment-method-toggle {
+                            display: flex;
+                            flex-direction: row;
+                            &>span {
+                                padding: $order-line-padding ($order-line-padding * 2);
+                                border: 1px solid $dark-blue;
+                                white-space: nowrap;
+                                &:hover {
+                                    background-color: $dark-blue;
+                                    color: $white;
+                                }
+                                &:first-child {
+                                    -webkit-border-top-left-radius: 5px;
+                                    -webkit-border-bottom-left-radius: 5px;
+                                    -moz-border-radius-topleft: 5px;
+                                    -moz-border-radius-bottomleft: 5px;
+                                    border-top-left-radius: 5px;
+                                    border-bottom-left-radius: 5px;
+                                }
+                                &:not(:last-child) {
+                                    margin-right: -1px;
+                                }
+                                &:last-child {
+                                    -webkit-border-top-right-radius: 5px;
+                                    -webkit-border-bottom-right-radius: 5px;
+                                    -moz-border-radius-topright: 5px;
+                                    -moz-border-radius-bottomright: 5px;
+                                    border-top-right-radius: 5px;
+                                    border-bottom-right-radius: 5px;
+                                }
+                            }
+                        }
+
+                        input:not([disabled]):not([type="submit"]), select {
+                            border: 1px solid $dark-blue;
+                            padding: $order-line-padding ($order-line-padding * 2);
+                            width: 100%;
+                        }
+
+                        input[type="submit"] {
+                            cursor: pointer;
+                        }
+
+                        select {
+                            min-width: 50px;
+                        }
+
+
 
                         &>div {
                             display: flex;
