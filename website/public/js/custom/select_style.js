@@ -216,8 +216,6 @@ function proceed_checkout() {
         console.log(checkout_styles);
         post_json('http://laravel.dev/editor/select-style', JSON.stringify(checkout_styles), 'maps_with_styles');
 
-    } else {
-        error_div.innerHTML = ("<p>" + lang_select_one_map_error + "</p>");
     }
 } 
 

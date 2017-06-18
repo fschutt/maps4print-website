@@ -35,12 +35,12 @@
 				<div class="style-description">
 					<div class="top">
 						<h3 id="name_{{ $index }}">{{ $area->nice_name }}</h3>
-						<h4 id="heading_{{ $index }}">@lang('editor.map_style'): {{ $area["available_styles"][0]->name }}</h4>
-						<p id="description_{{ $index }}">{{ $area["available_styles"][0]->description }}</p>
+						<h4 id="heading_{{ $index }}">@lang('editor.map_style'): {{ $area->available_styles[0]->name }}</h4>
+						<p id="description_{{ $index }}">{{ $area->available_styles[0]->description }}</p>
 					</div>
 					<div class="bottom">
-						<pre id="scale_{{ $index }}">@lang('editor.scale'): 1:{{ $area["available_styles"][0]->scale_min }} - 1:{{ $area["available_styles"][0]->scale_max }}</pre>
-						<h4 id="price_{{ $index }}">{{ round($area["price"]) }}€</h4>
+						<pre id="scale_{{ $index }}">@lang('editor.scale'): 1:{{ $area->available_styles[0]->scale_min }} - 1:{{ $area->available_styles[0]->scale_max }}</pre>
+						<h4 id="price_{{ $index }}">{{ round($area->price) }}€</h4>
 					</div>
 				</div>
 				<div class="style-options" id="style_options_{{ $index }}">
@@ -90,10 +90,10 @@
 						<option value="none">@lang('editor.symbol_set_none')</option>
 					</select> 
 
-					<span {!! $area["available_styles"][$area["selected_style"]]["street_index_allowed"] ? "" : "style='display:none;'" !!} 
+					<span {!! $area->available_styles[$area->selected_style]->street_index_allowed ? "" : "style='display:none;'" !!} 
 						  class="checkbox" onclick="toggle_street_index({{ $index }})">
 						<i id="street_index_{{ $index }}" class="material-icons noselect">
-						@if($area["available_styles"][$area["selected_style"]]["options"]["street_index"])
+						@if($area->available_styles[$area->selected_style]->options->street_index)
 							check_box
 						@else
 							check_box_outline_blank
@@ -101,10 +101,10 @@
 						</i>
 						<p>@lang('editor.street_index')</p>
 					</span>
-					<span {!! $area["available_styles"][$area["selected_style"]]["hill_shading_allowed"] ? "" : "style='display:none;'" !!} 
+					<span {!! $area->available_styles[$area->selected_style]->hill_shading_allowed ? "" : "style='display:none;'" !!} 
 						  class="checkbox" onclick="toggle_hill_shading({{ $index }})">
 						<i id="hill_shading_{{ $index }}" class="material-icons noselect">
-						@if($area["available_styles"][$area["selected_style"]]["options"]["hill_shading"])
+						@if($area->available_styles[$area->selected_style]->options->hill_shading)
 							check_box
 						@else
 							check_box_outline_blank
@@ -112,10 +112,10 @@
 						</i>
 						<p>@lang('editor.hill_shading')</p>
 					</span>
-					<span {!! $area["available_styles"][$area["selected_style"]]["height_contours_allowed"] ? "" : "style='display:none;'" !!} 
+					<span {!! $area->available_styles[$area->selected_style]->height_contours_allowed ? "" : "style='display:none;'" !!} 
 						class="checkbox" onclick="toggle_height_contours({{ $index }})">
 						<i id="height_contours_{{ $index }}" class="material-icons noselect">
-						@if($area["available_styles"][$area["selected_style"]]["options"]["height_contours"])
+						@if($area->available_styles[$area->selected_style]->options->height_contours)
 							check_box
 						@else
 							check_box_outline_blank

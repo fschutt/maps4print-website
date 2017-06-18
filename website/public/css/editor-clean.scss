@@ -50,14 +50,14 @@
     }
 }
 
-#m4p-order-next-step {
+#m4p-order-next-step, .m4p-order-next-step {
     display: flex;
     text-decoration: none;
     color: $white;
     background-color: $middle-blue;
     padding: ($offset-regular / 2) 0px;
     border: 1px solid transparent;
-    text-align: center;
+    text-align: center; 
     display: flex;
     align-items: center;
     justify-content: center;
@@ -81,7 +81,7 @@
     }
 }
 
-#m4p-order-prev-step {
+#m4p-order-prev-step, .m4p-order-prev-step {
     margin: 0px;
     display: flex;
     text-decoration: none;

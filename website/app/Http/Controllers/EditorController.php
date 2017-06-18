@@ -139,22 +139,22 @@ class EditorController extends Controller
                     $map_styles[$i]["preview_image_url"] = URL::asset($map_styles[$i]["preview_image_url"]);
 
                     // set hill shading if available for this style
-                    $map_styles[$i]["options"] = [
+                    $map_styles[$i]->options = (object) array(
                         'label_density' => 'default',
                         'symbol_set' => 'default',
                         'street_index' => false,
-                        'hill_shading' => $map_styles[$i]["hill_shading_allowed"],
+                        'hill_shading' => $map_styles[$i]->hill_shading_allowed,
                         'height_contours' => false,
-                    ];
+                    );
                 }
 
-                $map["available_styles"] = $map_styles;
-                $map["selected_style"] = 0;
+                $map->available_styles = $map_styles;
+                $map->selected_style = 0;
                 // calculate initial price. after user submits, check options again
-                $map["price"] = $map->getPrice();
+                $map->price = $map->getPrice();
             }
         }
-
+        
         // check if a cookie contains information about the styles
         $maps_with_styles = [];
         $styles_session = $request->session()->get('maps_with_styles');
@@ -247,6 +247,8 @@ class EditorController extends Controller
                     continue;
                 }
 
+                $current_map["selected_style"] = $map->selected_style;
+
                 if (!isset($map->available_styles) || 
                     !isset($map->available_styles[$map->selected_style]) || 
                     !isset($map->available_styles[$map->selected_style]->options) || 
@@ -254,6 +256,8 @@ class EditorController extends Controller
                     array_push($map_errors, Lang::get("editor.err_no_style", ['map_name' => $map->name]));
                     continue;
                 }
+
+                $current_map["available_styles"] = $map->available_styles;
 
                 $cur_selected_style = $map->available_styles[$map->selected_style];
                 $cur_selected_options = $cur_selected_style->options;
@@ -274,7 +278,9 @@ class EditorController extends Controller
                     continue;
                 }
 
-                array_push($map_data_clean, $current_map);
+                $cur_map = new \App\Map($current_map);
+
+                array_push($map_data_clean, $cur_map);
 
             } else {
                 array_push($map_errors, Lang::get("editor.err_no_map"));
@@ -285,7 +291,7 @@ class EditorController extends Controller
             return redirect(route('editor.select-style'))->with('errors', $map_errors);
         }
 
-        return view('editor.order-map')->with('maps_with_styles', json_encode($map_data))->withCookie(cookie('maps_with_styles', json_encode($map_data), 45000));
+        return view('editor.order-map')->with('maps_with_styles', $map_data_clean)->withCookie(cookie('maps_with_styles', json_encode($map_data_clean), 45000));
 
     }
 
@@ -328,19 +334,45 @@ class EditorController extends Controller
         
     }
 
-    /// 
+    /// User wants to pay after filling out form
     public function orderMapFinished(Request $request)
     {
-        if (Input::has('maps_with_styles')) {
-            $raw_data = Input::get('maps_with_styles');
-            if ($data = json_decode($raw_data)) {
-                // validate array
-                $request->session()->put('maps_with_styles', json_encode($data));
-                return redirect()->route('editor.order-map')->withCookie(cookie('maps_with_styles', json_encode($data), 45000));
-            }
+        $map_data = null;
+        $data_session = $request->session()->get('maps_with_styles');
+        $data_cookie = $request->cookie('maps_with_styles');
+
+        if ($data_session !== null) {
+            $map_data = json_decode($data_session);
+        } else if ($data_cookie !== null) {
+            $map_data = json_decode($data_cookie);
         }
-        
-        return redirect()->route('editor.select-style');
+
+        if ($map_data === null) {
+            return redirect(route('editor.select-style'));
+        }
+
+        // Set your secret key: remember to change this to your live secret key in production
+        // See your keys here: https://dashboard.stripe.com/account/apikeys
+        \Stripe\Stripe::setApiKey("sk_test_Pw8sEm3wSrcjFoTvmThaWlff");
+
+        // Token is created using Stripe.js or Checkout!
+        // Get the payment token submitted by the form:
+        $token = $request->input('stripeToken');
+
+        // Charge the user's card:
+        $customer = \Stripe\Customer::create(array(
+            'email' => 'customer@example.com',
+            'source'  => $token
+        ));
+
+        $charge = \Stripe\Charge::create(array(
+            'customer' => $customer->id,
+            'amount'   => 5000,
+            'currency' => 'usd'
+        ));
+
+        echo "charged customer successfully!";
+        dd($charge);
     }
 }
 

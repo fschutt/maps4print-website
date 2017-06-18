@@ -20,14 +20,16 @@ class Map extends Model
         'scale',
         'status',
         'services_id',
+        'available_styles',
+        'selected_style',
     ];
 
     public function getPrice()
     {
         $current_price = $this->width_mm * $this->height_mm / 900;
-        $current_options = $this["available_styles"][$this["selected_style"]]["options"];
-
-        switch($current_options["label_density"]) {
+        $current_options = $this->available_styles[$this->selected_style]->options;
+        
+        switch($current_options->label_density) {
             case 'default':
             break;
             case 'many':
@@ -47,21 +49,21 @@ class Map extends Model
             break;
         }
 
-        switch($current_options["symbol_set"]) {
+        switch($current_options->symbol_set) {
             case 'none':
                 $current_price *= 0.8;
             break;
         }
 
-        if ($current_options["height_contours"] == 1) {
+        if ($current_options->height_contours == 1) {
             $current_price += 20;
         }
 
-        if ($current_options["street_index"] == 1) {
+        if ($current_options->street_index == 1) {
             $current_price += 10;
         }
 
-        if ($current_options["hill_shading"] == 1) {
+        if ($current_options->hill_shading == 1) {
             $current_price += 20;
         }
 
