@@ -12,6 +12,7 @@ class VerifyCsrfToken extends BaseVerifier
      * @var array
      */
     protected $except = [
-        //
+        '/editor/checkout-paypal-begin',
+        '/editor/checkout-paypal-done',
     ];
 }

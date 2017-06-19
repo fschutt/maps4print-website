@@ -43,9 +43,26 @@ Route::group(['middleware' => 'web'], function() {
         Route::post('/login',  [
             'uses' => 'EditorController@loginFinished',
             'as' => 'editor.login-finished']); 
-        Route::post('/order-map',  [
-            'uses' => 'EditorController@orderMapFinished',
-            'as' => 'editor.order-map-finished']); 
+
+        // special routes for SEPA checkout
+        Route::post('/checkout-sepa-begin', [
+            'uses' => 'SepaController@sepaCheckoutBegin',
+            'as' => 'editor.checkout-sepa-begin',
+            ]);
+
+        // special routes for credit card checkout
+        Route::post('/checkout-credit-card-begin', [
+            'uses' => 'CreditCardController@creditCardCheckoutBegin',
+            'as' => 'editor.checkout-credit-card-begin',
+            ]);
+
+        // special routes for paypal
+        Route::post('/checkout-paypal-begin',  [
+            'uses' => 'PayPalController@paypalCheckoutBegin',
+            'as' => 'editor.checkout-paypal-begin']); 
+        Route::post('/checkout-paypal-done',  [
+            'uses' => 'PayPalController@paypalCheckoutDone',
+            'as' => 'editor.checkout-paypal-done']);
     });
     
     // Auth routes for FB / Google etc. login
@@ -61,6 +78,16 @@ Route::group(['middleware' => 'web'], function() {
         Route::get('/admin', [
             'uses' => 'AdminAuthController@show_admin_panel',
             'as' => 'user.admin']);
+    });
+
+    Route::get('/test-fpdf', function (Codedge\Fpdf\Fpdf\Fpdf $fpdf) {
+
+        define('EURO',chr(128));
+        $fpdf->AddPage();
+        $fpdf->SetFont('Courier', 'B', 18);
+        $fpdf->Cell(50, 25, 'Hello World!');
+        $fpdf->Output('hello.pdf', 'D');
+
     });
 
 });

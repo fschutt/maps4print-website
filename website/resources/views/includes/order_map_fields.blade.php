@@ -1,7 +1,13 @@
 @section('vat-id-notice')
     <small class="credit-card-vat-notice">
     <strong>@lang('editor.note')</strong>
-    &nbsp;@lang('editor.vat_notice')</small>
+    <p>@lang('editor.vat_notice')</p></small>
+@endsection
+
+@section('sepa-notice')
+    <small class="credit-card-vat-notice">
+    <strong>@lang('editor.note')</strong>
+    <p>@lang('editor.sepa_notice')</p></small>
 @endsection
 
 @section('select-cvc-month')

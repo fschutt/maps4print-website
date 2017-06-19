@@ -16,9 +16,26 @@ return [
     'order_map' => 'Bestelldetails',
     'next_step' => 'Nächster Schritt',
     
+    // todo: change from paypal to maps4print
+    'legal_notice' => 'Ich bin volljährig, habe die PayPal-Nutzungsbedingungen und 
+                       Datenschutzgrundsätze (inklusive Datenverarbeitung und -weitergabe) 
+                       gelesen, gespeichert und stimme diesen zu. 
+                       Benachrichtigungseinstellungen kann ich jederzeit in meinem 
+                       PayPal-Konto ändern. Weitere Informationen über PayPal finde 
+                       ich unter Wesentliche Hinweise zu unserem Service.',
+
+    'sepa_notice' => 'Ich ermächtige/ Wir ermächtigen die Maps4Print Einzelunternehmung, 
+                      Zahlungen von meinem/ unserem Konto mittels Lastschrift einzuziehen. 
+                      Zugleich weise ich mein/ weisen wir unser Kreditinstitut an, die von 
+                      Maps4Print auf mein/ unser Konto gezogenen Lastschriften einzulösen. 
+                      Hinweis: Ich kann/ Wir können innerhalb von acht Wochen, beginnend 
+                      mit dem Belastungsdatum, die Erstattung des belasteten Betrages verlangen. 
+                      Es gelten dabei die mit meinem/ unserem Kreditinstitut vereinbarten Bedingungen.',
+
+    'required' => 'erforderlich',
     'items' => 'Ihre Bestellung',
     'go_to_paypal' => 'Zu PayPal',
-    'bic' => 'BIC',
+    'name' => 'Name des Kontoinhabers',
     'iban' => 'IBAN',
     'back_to_map_select' => 'Zurück zum Editor',
     'select_one_map' => 'Bitte fügen Sie mindestens eine Karte hinzu.',

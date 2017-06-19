@@ -234,6 +234,7 @@
                             }
 
                             &>p {
+                                white-space: nowrap;
                                 margin-left: $offset-regular / 4;
                             }
                         }
@@ -249,15 +250,23 @@
                 margin-bottom: $offset-regular;
                 &>a {
                     max-width: 400px;
-                    min-width: 300px;
+                    min-width: 200px;
                     width: 100%;
+                }
+
+                &>a:first-child {
+                    margin-right: 0px;
+                }
+
+                &>a:last-child {
+                    margin-left: 0px;
                 }
             }
         }
     }
 }
 
-@media only screen and (max-width: $max-desktop-text-width) {
+@media only screen and (max-width: $break-lg) {
     #order-switch {
         .order-switch-page {
             #m4p-select-style {
@@ -299,7 +308,20 @@
                     }
                 }
                 #checkout-container {
-                    padding: $offset-regular / 2;
+                    padding: 0px;
+                    flex-direction: column;
+                    &>a {
+                        max-width: none;
+                        width: 100%;
+                    }
+                    &>a:first-child {
+                        margin-right: 0px;
+                        margin-bottom: $offset-regular;
+                    }
+
+                    &>a:last-child {
+                        margin-left: 0px;
+                    }
                 }
             }
         }
@@ -338,3 +360,4 @@
         }
     }
 }
+

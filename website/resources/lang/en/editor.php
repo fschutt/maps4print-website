@@ -18,7 +18,7 @@ return [
 
     'items' => 'Your order:',
     'go_to_paypal' => 'Continue with PayPal',
-    'bic' => 'BIC',
+    'name' => 'Account holders name',
     'iban' => 'IBAN',
     'back_to_map_select' => 'Back to map editor',
     'select_one_map' => 'Please add at least one map.',
@@ -29,6 +29,16 @@ return [
     'germany' => 'Germany',
     'cvc' => 'Card Validation Code',
     
+    'sepa_notice' => 'By providing your IBAN and confirming this payment, you are 
+                      authorizing Maps4Print and Stripe, our payment service provider, 
+                      to send instructions to your bank to debit your account and your 
+                      bank to debit your account in accordance with those instructions. 
+                      You are entitled to a refund from your bank under the terms and 
+                      conditions of your agreement with your bank. A refund must be 
+                      claimed within 8 weeks starting from the date on which your 
+                      account was debited.',
+
+    'required' => 'required',
     // note: in the following block, don't make any line breaks (JS hates this)
     'incorrect_number' => "The card number is incorrect.",
     'invalid_number' => "The card number is not a valid credit card number.",
@@ -40,8 +50,12 @@ return [
     'incorrect_zip' => "The card's zip code failed validation.",
     'card_declined' => "The card was declined.",
     'missing' => "Missing credit card - the card is not present, invalid or it was locked due to fraud.",
-    'processing_error' => "An error occurred while processing the card.",
+    'processing_error' => "An error occurred while processing the payment.",
     'rate_limit' => "An error occurred due to requests hitting the API too quickly. Please let us know if you're consistently running into this error.",
+
+    'payment_method_not_available' => 'The payment method is currently not available. You should invite your customer to fallback to another payment method to proceed.',
+    'invalid_bank_account_iban' => 'The IBAN provided appears to be invalid. Request the customer to check their information and try again.',
+    'invalid_owner_name' => 'The owner name is invalid. It must be at least three characters in length.',
 
     'font_density' => 'Labeling density',
     'font_density_default' => 'Default',

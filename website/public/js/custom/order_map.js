@@ -1,15 +1,12 @@
 
 "use strict";
 
-// stripe v2.js must be included before this file
-Stripe.setPublishableKey('pk_test_9XDMLkqRlBHHlrdP6JpvJq4h');
-
 var form_wrapper = document.getElementById("form-wrapper");
 
 // transfer form fields
 var transfer_form = document.getElementById("transfer-form");
 var transfer_select_payment = document.getElementById("payment-method-transfer");
-var transfer_bic = document.getElementById("transfer-bic");
+var transfer_name = document.getElementById("transfer-name");
 var transfer_iban = document.getElementById("transfer-iban");
 var transfer_country = document.getElementById("transfer-country");
 var transfer_errors = document.getElementById("transfer-errors");
@@ -38,9 +35,6 @@ var paypal_vat_id = document.getElementById("paypal-vat-id");
 var paypal_form_submit = document.getElementById("paypal-form-submit");
 
 window.onload = function () {
-    disable_checkout(transfer_form_submit);
-    disable_checkout(credit_card_form_submit);
-    disable_checkout(paypal_form_submit);
     select_payment();
 }
 
@@ -112,11 +106,11 @@ function hide_all_forms() {
 function show_transfer_form() {
     transfer_form.style.display = "flex";
 
-    transfer_bic.addEventListener("keyup", function() { check_proceed_checkout_btn('transfer'); });
+    transfer_name.addEventListener("keyup", function() { check_proceed_checkout_btn('transfer'); });
     transfer_iban.addEventListener("keyup", function() { check_proceed_checkout_btn('transfer'); });
     transfer_country.addEventListener("keyup", function() { check_proceed_checkout_btn('transfer'); });
 
-    transfer_bic.required = true;
+    transfer_name.required = true;
     transfer_iban.required = true;
     transfer_country.required = true;
 
@@ -154,111 +148,62 @@ function show_paypal_form() {
 // sets the display to 
 function check_proceed_checkout_btn(name) {
 
-    // validate transfer form as far as possible
-    var should_validate = true;
-
     if (name == 'transfer') {
 
-        if (check_is_bic(transfer_bic.value)) { 
-            mark_green(transfer_bic);
-        } else {
-            mark_red(transfer_bic);
-            should_validate = false; 
-        } 
-
-        if (transfer_bic.value == "") { 
-            mark_normal(transfer_bic);
-            should_validate = false; 
+        if (transfer_name.value == "") { 
+            mark_normal(transfer_name);
         }
 
         if (check_is_iban(transfer_iban.value) === 1) {
             mark_green(transfer_iban); 
         } else {
             mark_red(transfer_iban);
-            should_validate = false;
         }
 
         if (transfer_iban.value == "") { 
             mark_normal(transfer_iban);
-            should_validate = false; 
         }
 
         if (get_selected(transfer_country) == "") {
             mark_normal(transfer_country);
-            should_validate = false; 
-        }
-
-        // disable or enable checkout button
-        if (should_validate) {
-            enable_checkout(transfer_form_submit);
-            return;
-        } else {
-            disable_checkout(transfer_form_submit);
-            return;
         }
 
     } else if (name == 'credit-card') {
 
         if (credit_card_number.value == "") { 
             mark_normal(credit_card_number);
-            should_validate = false; 
         }
 
         if (get_selected(credit_card_expiration_year) == "") { 
             mark_normal(credit_card_expiration_year);
-            should_validate = false; 
         }
 
         if (get_selected(credit_card_expiration_year) == "") {
             mark_normal(credit_card_expiration_year);
-            should_validate = false; 
         }
 
         if (credit_card_cvc.value == "") {
             mark_normal(credit_card_cvc);
-            should_validate = false; 
         }
 
         if (credit_card_postal_code.value == "") {
             mark_normal(credit_card_postal_code);
-            should_validate = false; 
-        }
-
-        // disable or enable checkout button
-        if (should_validate) {
-            enable_checkout(credit_card_form_submit);
-            return;
-        } else {
-            disable_checkout(credit_card_form_submit);
-            return;
         }
 
     } else if (name == 'paypal') {
 
         if (paypal_country.value == "") { 
             mark_normal(paypal_country);
-            should_validate = false; 
-        }
-
-        // disable or enable checkout button
-        if (should_validate) {
-            enable_checkout(paypal_form_submit);
-            return;
-        } else {
-            disable_checkout(paypal_form_submit);
-            return;
         }
     }
 }
 
 function enable_checkout(checkout_btn) {
     checkout_btn.disabled = false;
-    remove_class(checkout_btn, 'disabled');
 }
 
 function disable_checkout(checkout_btn) {
     checkout_btn.disabled = true;
-    add_class(checkout_btn, 'disabled');
 }
 
 function mark_red(element) {
@@ -286,10 +231,32 @@ function proceed_checkout(event) {
     if (cur_payment_method === 'credit-card') {
         proceed_checkout_credit_card();
     } else if (cur_payment_method === 'transfer') {
-
+        proceed_checkout_iban();
     } else if (cur_payment_method === 'paypal') {
-
+        // todo: paypal button handles submission itself?
     }
+}
+
+/// PayPal checkout button setup
+paypal.Button.render({
+    env: 'sandbox',
+    locale: cur_locale,
+    style: { size: 'responsive', color: 'blue', shape: 'rect', label: 'pay' },
+    payment: function() { proceed_checkout_paypal(); },
+    onAuthorize: function(data, actions) { paypal_handle_server_response_paypal(data, actions); }
+}, '#paypal-form-submit');
+
+function proceed_checkout_iban() {
+    Stripe.source.create({
+      type: 'sepa_debit',
+      sepa_debit: {
+        iban: 'DE89370400440532013000',
+      },
+      currency: 'eur',
+      owner: {
+        name: 'Jenny Rosen',
+      },
+    }, stripe_handle_server_response_iban);
 }
 
 function proceed_checkout_credit_card() {
@@ -302,21 +269,63 @@ function proceed_checkout_credit_card() {
     }, stripe_handle_server_response_credit_card);
 }
 
+function proceed_checkout_paypal(argument) {
+    return paypal.request.post(PAYPAL_POST_URL_BEGIN)
+        .then(function(res) {
+            if (res.error) {
+                paypal_errors.innerHTML = res.error;
+            } else {
+                return res.paymentID;
+            }
+        });
+}
+
 // handles callback from 
 function stripe_handle_server_response_credit_card(status, response) {
     if (response.error) {
         var transl_error = errorMessages[response.error.code];
         // todo: match error and mark field red that didn't match
         credit_card_errors.innerHTML = "<span><p>" + transl_error + "</p></span>";
-        disable_checkout(credit_card_form_submit);
         return;
     } else {
         var token = response.id;
         form_wrapper.innerHTML += ('<input type="hidden" name="stripeToken" value="' + token + '">');
+        form_wrapper.action = CREDIT_CARD_POST_URL_BEGIN;
         form_wrapper.submit();
     }
 }
 
+function paypal_handle_server_response_paypal(data, actions) {
+        // Set up the data you need to pass to your server
+        var data = {
+            paymentID: data.paymentID,
+            payerID: data.payerID
+        };
+        // Make a call to your server to execute the payment
+        return paypal.request.post(PAYPAL_POST_URL_DONE, data)
+            .then(function (res) {
+                // window.alert('Payment Complete!');
+            });
+}
+
+function stripe_handle_server_response_iban(status, response) {
+
+    console.log("stripe_handle_server_response_iban!");
+    console.log(status);
+    console.log(response);
+
+    if (response.error) {
+        var transl_error = errorMessagesSepa[response.error.type];
+        // todo: match error and mark field red that didn't match
+        transfer_errors.innerHTML = "<span><p>" + transl_error + "</p></span>";
+        return;
+    } else {
+        var token = response.id;
+        form_wrapper.innerHTML += ('<input type="hidden" name="stripeToken" value="' + token + '">');
+        form_wrapper.action = SEPA_POST_URL_BEGIN;
+        form_wrapper.submit();
+    }
+}
 
 /* ------------------------------- HELPERS ---------------------------------- */
 function has_class(ele,cls) {
@@ -362,24 +371,6 @@ function get_selected(select) {
     }
 
     return result;
-}
-
-// https://gist.github.com/Fedik/f050c65fa6cc93973fc65df9d00357f5
-/**
- * BIC is the business identifier code (ISO 9362). This BIC check is not a guarantee for authenticity.
- *
- * BIC pattern: BBBBCCLLbbb (8 or 11 characters long; bbb is optional)
- *
- * BIC definition in detail:
- * - First 4 characters - bank code (only letters)
- * - Next 2 characters - ISO 3166-1 alpha-2 country code (only letters)
- * - Next 2 characters - location code (letters and digits)
- *   a. shall not start with '0' or '1'
- *   b. second character must be a letter ('O' is not allowed) or one of the following digits ('0' for test (therefore not allowed), '1' for passive participant and '2' for active participant)
- * - Last 3 characters - branch code, optional (shall not start with 'X' except in case of 'XXX' for primary office) (letters and digits)
- */
-function check_is_bic(value) {
-    return /^([A-Z]{6}[A-Z2-9][A-NP-Z1-2])(X{3}|[A-WY-Z0-9][A-Z0-9]{2})?$/.test( value.toUpperCase() );
 }
 
 // https://stackoverflow.com/questions/21928083

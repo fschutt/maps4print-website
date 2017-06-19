@@ -20,6 +20,14 @@ return [
     'key' => env('APP_KEY'),
     'cipher' => 'AES-256-CBC',
     
+    // stripe api secrets
+    'stripe_api_secret' => env('STRIPE_SECRET_API_KEY'),
+    'stripe_api_public' => env('STRIPE_PUBLIC_API_KEY'),
+
+    // paypal api secret
+    'paypal_client_id' => env('PAYPAL_CLIENT_ID'),
+    'paypal_client_secret' => env('PAYPAL_CLIENT_SECRET'),
+    
     // logging ("single", "daily", "syslog", "errorlog")
     'log' => env('APP_LOG', 'single'),
     'log_level' => env('APP_LOG_LEVEL', 'debug'),
@@ -60,8 +68,10 @@ return [
         Laravel\Tinker\TinkerServiceProvider::class,
         /// Socialite - log in with FB, etc
         Laravel\Socialite\SocialiteServiceProvider::class,
-        // For "HTML" and "Form" helpers
+        /// For "HTML" and "Form" helpers
         Collective\Html\HtmlServiceProvider::class,
+        /// FPDF library
+        Codedge\Fpdf\FpdfServiceProvider::class,
     ],
 
     // class aliases
@@ -80,6 +90,7 @@ return [
         'Eloquent' => Illuminate\Database\Eloquent\Model::class,
         'Event' => Illuminate\Support\Facades\Event::class,
         'File' => Illuminate\Support\Facades\File::class,
+        'Fpdf' => Codedge\Fpdf\Facades\Fpdf::class, // [2]
         'Input' => Illuminate\Support\Facades\Input::class,
         'Form' => Collective\Html\FormFacade::class,
         'Gate' => Illuminate\Support\Facades\Gate::class,
