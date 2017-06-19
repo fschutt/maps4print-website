@@ -30,8 +30,8 @@
 				<h1>@lang('editor.order_map')</h1>
 				<p>@lang('editor.pay_with')</p>
 
-				<form id="form-wrapper" method="post" onsubmit="proceed_checkout(event)" 
-					  action="{{ route('editor.order-map') }}" accept-charset="UTF-8">
+				<form id="form-wrapper" method="post" action="{{ route('editor.order-map') }}" 
+					  onsubmit="proceed_checkout(event)" accept-charset="UTF-8">
 					<input type="hidden" name="stripeToken" />
 					<input name="utf8" type="hidden" value="✓" />
 					{{ csrf_field() }}
@@ -272,7 +272,7 @@
 
 						<div id="credit-card-errors">
 							@if(isset($credit_card_errors))
-							@foreach($credit_card_errors as $error)
+							@foreach($credit_card_errors as $index => $error)
 							<span>{{ $error }}</span>
 							@endforeach
 							@endif

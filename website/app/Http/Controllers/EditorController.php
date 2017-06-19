@@ -335,6 +335,8 @@ class EditorController extends Controller
     }
 
     /// User wants to pay after filling out form
+
+    // todo: this should only process credit cards
     public function orderMapFinished(Request $request)
     {
         $map_data = null;
@@ -353,11 +355,19 @@ class EditorController extends Controller
 
         // Set your secret key: remember to change this to your live secret key in production
         // See your keys here: https://dashboard.stripe.com/account/apikeys
-        \Stripe\Stripe::setApiKey("sk_test_Pw8sEm3wSrcjFoTvmThaWlff");
+        $api_key_secret = env('STRIPE_SECRET_API_KEY', null);
+        $api_test2 = env('FB_APP_ID', null);
+        dd($api_test2);
+
+        \Stripe\Stripe::setApiKey($api_key_secret);
 
         // Token is created using Stripe.js or Checkout!
         // Get the payment token submitted by the form:
         $token = $request->input('stripeToken');
+
+        if (!isset($token) || $token == null) {
+            return redirect(route('editor.order-map'))->with('credit_card_errors', array("Error: Invalid form sent."));
+        }
 
         // Charge the user's card:
         $customer = \Stripe\Customer::create(array(
@@ -368,11 +378,11 @@ class EditorController extends Controller
         $charge = \Stripe\Charge::create(array(
             'customer' => $customer->id,
             'amount'   => 5000,
-            'currency' => 'usd'
+            'currency' => 'usd',
+            "description" => "Thank you for shopping at Maps4Print.com",
         ));
 
-        echo "charged customer successfully!";
-        dd($charge);
+        return redirect(route('user.account'));
     }
 }
 

@@ -279,40 +279,37 @@ function proceed_checkout(event) {
     var cur_payment_method = get_current_selected_payment();
 
     if (cur_payment_method === null || cur_payment_method === undefined) {
-        cur_payment_method = 'transfer';
+        console.log("Error submitting form");
+        return;
     }
 
-    Stripe.card.createToken({
-        number: 4242424242424242,
-        cvc: 243,
-        exp_month: 12,
-        exp_year: 2020,
-        address_zip: 76726,
-    }, stripe_handle_server_response);
+    if (cur_payment_method === 'credit-card') {
+        proceed_checkout_credit_card();
+    } else if (cur_payment_method === 'transfer') {
+
+    } else if (cur_payment_method === 'paypal') {
+
+    }
 }
 
-function stripe_handle_server_response(status, response) {
+function proceed_checkout_credit_card() {
+    Stripe.card.createToken({
+        number: credit_card_number.value.trim(),
+        cvc: credit_card_cvc.value,
+        exp_month: parseInt(get_selected(credit_card_expiration_month)),
+        exp_year: parseInt(get_selected(credit_card_expiration_year)),
+        address_zip: credit_card_postal_code.value.trim(),
+    }, stripe_handle_server_response_credit_card);
+}
+
+// handles callback from 
+function stripe_handle_server_response_credit_card(status, response) {
     if (response.error) {
-        // translated error message
         var transl_error = errorMessages[response.error.code];
-        var cur_payment_method = get_current_selected_payment();
-
-        var transl_error_span = "<span>" + transl_error + "</span>";
-
-        if (cur_payment_method == 'transfer') {
-            transfer_errors.innerHTML = transl_error_span;
-            disable_checkout(transfer_form_submit);
-        } else if (cur_payment_method == 'credit-card') {
-            transfer_errors.innerHTML = transl_error_span;
-            disable_checkout(credit_card_form_submit);
-        } else if (cur_payment_method == 'paypal') {
-            // this actuall shouldnt happen, todo: seperate error handler for paypal
-            transfer_errors.innerHTML = transl_error_span;
-            disable_checkout(paypal_form_submit); 
-        }
-
-        console.log(transl_error);
-
+        // todo: match error and mark field red that didn't match
+        credit_card_errors.innerHTML = "<span><p>" + transl_error + "</p></span>";
+        disable_checkout(credit_card_form_submit);
+        return;
     } else {
         var token = response.id;
         form_wrapper.innerHTML += ('<input type="hidden" name="stripeToken" value="' + token + '">');
@@ -335,6 +332,17 @@ function remove_class(ele,cls) {
     var reg = new RegExp('(\\s|^)'+cls+'(\\s|$)'); 
     ele.className=ele.className.replace(reg,' ');  
   }
+}
+
+// trim a string
+if (!String.prototype.trim) {
+    (function() {
+        // Make sure we trim BOM and NBSP
+        var rtrim = /^[\s\uFEFF\xA0]+|[\s\uFEFF\xA0]+$/g;
+        String.prototype.trim = function() {
+            return this.replace(rtrim, '');
+        };
+    })();
 }
 
 /// get which payment option was actually selected

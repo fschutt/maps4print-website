@@ -55,8 +55,12 @@ Route::group(['middleware' => 'web'], function() {
     // Private routes
     Route::auth();
     Route::group(['middleware' => 'auth'], function() {
-        Route::get('/account', 'AuthController@show_account');
-        Route::get('/admin', 'AdminAuthController@show_admin_panel');
+        Route::get('/account', [
+            'uses' => 'AuthController@show_account',
+            'as' => 'user.account']);
+        Route::get('/admin', [
+            'uses' => 'AdminAuthController@show_admin_panel',
+            'as' => 'user.admin']);
     });
 
 });
