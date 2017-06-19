@@ -16,6 +16,7 @@ return [
     'order_map' => 'Order details',
     'next_step' => 'Next step',
 
+    'items' => 'Your order:',
     'go_to_paypal' => 'Continue with PayPal',
     'bic' => 'BIC',
     'iban' => 'IBAN',
@@ -24,7 +25,23 @@ return [
     'could_not_find_style' => "Sorry, we couldn't find a matching style for this map",
     'please_try_again' => "Please try again with a different scale. We sadly don't have a 
                            matching style for the selected scale",
-    
+    'choose_country' => 'Choose country...',
+    'germany' => 'Germany',
+
+    // note: in the following block, don't make any line breaks (JS hates this)
+    'incorrect_number' => "The card number is incorrect.",
+    'invalid_number' => "The card number is not a valid credit card number.",
+    'invalid_expiry_month' => "The card's expiration month is invalid.",
+    'invalid_expiry_year' => "The card's expiration year is invalid.",
+    'invalid_cvc' => "The card's security code is invalid.",
+    'expired_card' => "The card has expired.",
+    'incorrect_cvc' => "The card's security code is incorrect.",
+    'incorrect_zip' => "The card's zip code failed validation.",
+    'card_declined' => "The card was declined.",
+    'missing' => "Missing credit card - the card is not present, invalid or it was locked due to fraud.",
+    'processing_error' => "An error occurred while processing the card.",
+    'rate_limit' => "An error occurred due to requests hitting the API too quickly. Please let us know if you're consistently running into this error.",
+
     'font_density' => 'Labeling density',
     'font_density_default' => 'Default',
     'font_density_many' => 'Many labels',

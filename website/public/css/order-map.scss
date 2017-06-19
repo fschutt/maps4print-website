@@ -41,7 +41,7 @@ dd, dt, dl, input{
                         flex-direction: column;
                         max-width: 500px;
                         margin-bottom: $offset-regular * 2;
-                        
+
                         /* line for choosing payment method*/
                         &>#payment-method-toggle {
                             display: flex;
@@ -76,76 +76,90 @@ dd, dt, dl, input{
                             }
                         }
 
-                        input:not([disabled]):not([type="submit"]), select {
+                        input:not([type="submit"]), select {
                             border: 1px solid $dark-blue;
                             padding: $order-line-padding ($order-line-padding * 2);
                             width: 100%;
                         }
 
-                        input[type="submit"] {
+                        input[type="submit"], input[type="submit"]:disabled {
                             cursor: pointer;
+                            &.disabled {
+                                cursor: pointer;
+                            }
                         }
 
                         select {
                             min-width: 50px;
                         }
 
-
-
                         &>div {
                             display: flex;
                             flex-direction: column;
 
-                            &.credit-card-number {
-                                &>dl {    
-                                    &>dd {
-                                        &>img#credit-cards-placeholder {
-                                            margin-top: 4px;
-                                            width:385px; 
-                                            height: 25px;
+                            &>div {
+                                display: flex;
+                                width: 100%;
+                                flex-direction: column;
+
+                                &.credit-card-number {
+                                    width: 100%;
+                                    &>dl {   
+                                        &>dd {
+                                            &>img#credit-cards-placeholder {
+                                                margin-top: 4px;
+                                                width:385px; 
+                                                height: 25px;
+                                            }
                                         }
                                     }
                                 }
-                            }
-                            &.credit-card-extras {
-                                flex-direction: row;
 
-                                &>dl:first-child {
+                                // #credit-card-form > div.credit-card-extras > dl.expiration-form
+                                &.credit-card-extras {
+                                    flex-direction: row;
+                                    width: 100%;
+
+                                    &>dl:first-child {
+                                        display: flex;
+                                        flex-direction: column;
+                                        flex: 2;
+                                        &>div, &>div>dd {
+                                            width: 100%;
+                                        }
+                                    }
+
+                                    &>dl:last-child {
+                                        flex-shrink: 0;
+                                        flex: 5;
+                                        margin-left: $order-line-padding;
+                                    }
+                                }
+
+                                &>dl {
                                     display: flex;
                                     flex-direction: column;
-                                    &>div>dd {
-                                        flex: 1;
-                                    }
-                                }
-
-                                &>dl:last-child {
-                                    flex-grow: 1;
-                                    margin-left: $order-line-padding;
-                                }
-                            }
-
-                            &>dl {
-                                display: flex;
-                                flex-direction: column;
-                                &>dt {
-                                    font-size: 1em !important;
-                                    display: flex;
-                                    flex-direction: row;
-                                    font-weight: bold;
-                                    &>* {
-                                        margin-right: 2px;
-                                    }
-                                    &>label {
-                                        white-space: nowrap;
-                                        &>small {
-                                            font-size: 0.75em;
-                                            color: $light-grey;
+                                    width: 100%;
+                                    &>dt {
+                                        font-size: 1em !important;
+                                        display: flex;
+                                        flex-direction: row;
+                                        font-weight: bold;
+                                        &>* {
+                                            margin-right: 2px;
+                                        }
+                                        &>label {
+                                            white-space: nowrap;
+                                            &>small {
+                                                font-size: 0.75em;
+                                                color: $light-grey;
+                                            }
                                         }
                                     }
-                                }
-                                &>div {
-                                    display: flex;
-                                    flex-direction: row;
+                                    &>div {
+                                        display: flex;
+                                        flex-direction: row;
+                                    }
                                 }
                             }
                         }

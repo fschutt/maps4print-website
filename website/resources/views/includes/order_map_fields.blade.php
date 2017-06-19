@@ -95,10 +95,10 @@
 @endsection
 
 @section('select-country-list')
-    <option value="">Choose country</option>
+    <option value="">@lang('editor.choose_country')</option>
     <option value="USA">United States of America</option>
     <option value="CHN">China</option>
-    <option value="DEU">Germany</option>
+    <option value="DEU">@lang('editor.germany')</option>
     <option value="GBR">United Kingdom</option>
     <option value="IND">India</option>
     <option disabled=""></option>
@@ -161,6 +161,9 @@
     <option value="CYP">Cyprus</option>
     <option value="CZE">Czech Republic</option>
     <option value="DNK">Denmark</option>
+    @if(Lang::get('editor.germany') == 'Deutschland')
+    <option value="DEU">@lang('editor.germany')</option>
+    @endif
     <option value="DJI">Djibouti</option>
     <option value="DMA">Dominica</option>
     <option value="DOM">Dominican Republic</option>
@@ -182,7 +185,9 @@
     <option value="GAB">Gabon</option>
     <option value="GMB">Gambia</option>
     <option value="GEO">Georgia</option>
-    <option value="DEU">Germany</option>
+    @if(Lang::get('editor.germany') == 'Germany')
+    <option value="DEU">@lang('editor.germany')</option>
+    @endif
     <option value="GHA">Ghana</option>
     <option value="GIB">Gibraltar</option>
     <option value="GRC">Greece</option>

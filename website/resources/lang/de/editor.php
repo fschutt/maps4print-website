@@ -16,6 +16,7 @@ return [
     'order_map' => 'Bestelldetails',
     'next_step' => 'Nächster Schritt',
     
+    'items' => 'Ihre Bestellung',
     'go_to_paypal' => 'Zu PayPal',
     'bic' => 'BIC',
     'iban' => 'IBAN',
@@ -24,6 +25,22 @@ return [
     'could_not_find_style' => "Wir konnten leider keinen passenden Kartenstil für diese Karte finden",
     'please_try_again' => "Bitte versuchen Sie es erneut mit einem anderen Maßstab. Wir haben leider
                            keinen passenden Kartenstil für Ihren Maßstab.",
+    'choose_country' => 'Land auswählen...',
+    'germany' => 'Deutschland',
+
+    // note: in the following block, don't make any line breaks (JS hates this)
+    'incorrect_number' => "Die Kreditkartennummer ist falsch.",
+    'invalid_number' => "Die Kreditkartennummer ist ungültig.",
+    'invalid_expiry_month' => "Der Ablaufmonat der Kreditkarte ist ungültig.",
+    'invalid_expiry_year' => "Das Ablaufjahr der Kreditkarte ist ungültig.",
+    'invalid_cvc' => "Der Sicherheitscode der Kreditkarte ist ungültig.",
+    'expired_card' => "Die Kreditkarte ist abgelaufen.",
+    'incorrect_cvc' => "Der Sicherheitscode der Kreditkarte ist falsch.",
+    'incorrect_zip' => "Die Postleitzahl der Kreditkarte konnte nicht bestätigt werden.",
+    'card_declined' => "Die Kreditkarte wurde nicht angenommen.",
+    'missing' => "Diese Kreditkarte existiert nicht.",
+    'processing_error' => "Es ist ein Fehler während der Überweisung aufgetreten",
+    'rate_limit' => "Es ist ein Fehler während der Überweisung aufgetreten, da zu viele Anfragen gestellt wurden. Bitte kontaktieren Sie uns, falls Sie diesen Fehler öfter beobachten.",
 
     'font_density' => 'Beschriftungsdichte',
     'font_density_default' => 'Normal',
