@@ -27,7 +27,8 @@ return [
                            matching style for the selected scale",
     'choose_country' => 'Choose country...',
     'germany' => 'Germany',
-
+    'cvc' => 'Card Validation Code',
+    
     // note: in the following block, don't make any line breaks (JS hates this)
     'incorrect_number' => "The card number is incorrect.",
     'invalid_number' => "The card number is not a valid credit card number.",

@@ -37,15 +37,15 @@
 					{{ csrf_field() }}
 
 					<div id="payment-method-toggle" onchange="select_payment()">
-						<span>
+						<span onclick="select_payment('transfer')">
 							<input type="radio" name="payment[method]" id="payment-method-transfer" value="transfer" checked="checked" />
 							<label for="payment-method-transfer">@lang('editor.transfer')</label>
 						</span>
-						<span>
+						<span onclick="select_payment('credit-card')">
 							<input type="radio" name="payment[method]" id="payment-method-credit-card" value="credit-card" />
 							<label for="payment-method-credit-card">@lang('editor.credit_card')</label>
 						</span>
-						<span>
+						<span onclick="select_payment('paypal')">
 							<input type="radio" name="payment[method]" id="payment-method-paypal" value="paypal" />
 							<label for="payment-method-paypal">@lang('editor.paypal')</label>
 						</span>

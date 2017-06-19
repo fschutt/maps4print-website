@@ -27,6 +27,7 @@ return [
                            keinen passenden Kartenstil für Ihren Maßstab.",
     'choose_country' => 'Land auswählen...',
     'germany' => 'Deutschland',
+    'cvc' => 'Sicherheitscode',
 
     // note: in the following block, don't make any line breaks (JS hates this)
     'incorrect_number' => "Die Kreditkartennummer ist falsch.",

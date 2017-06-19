@@ -8,6 +8,7 @@ var form_wrapper = document.getElementById("form-wrapper");
 
 // transfer form fields
 var transfer_form = document.getElementById("transfer-form");
+var transfer_select_payment = document.getElementById("payment-method-transfer");
 var transfer_bic = document.getElementById("transfer-bic");
 var transfer_iban = document.getElementById("transfer-iban");
 var transfer_country = document.getElementById("transfer-country");
@@ -17,6 +18,7 @@ var transfer_form_submit = document.getElementById("transfer-form-submit");
 
 // credit card fields
 var credit_card_form = document.getElementById("credit-card-form");
+var credit_card_select_payment = document.getElementById("payment-method-credit-card");
 var credit_card_number = document.getElementById("credit-card-number");
 var credit_card_expiration_month = document.getElementById("credit-card-expiration-month");
 var credit_card_expiration_year = document.getElementById("credit-card-expiration-year");
@@ -28,6 +30,7 @@ var credit_card_form_submit = document.getElementById("credit-card-form-submit")
 
 // paypal form fields
 var paypal_form = document.getElementById("paypal-form");
+var paypal_select_payment = document.getElementById("payment-method-paypal");
 var paypal_country = document.getElementById("paypal-country");
 var paypal_region = document.getElementById("paypal-region");
 var paypal_errors = document.getElementById("paypal-errors");
@@ -47,24 +50,39 @@ function get_current_selected_payment() {
     for(var i=0; i<payment_switches.length; i++) {
         if (payment_switches[i].checked) {
             var cur_payment_method = payment_switches[i].value;
-
-            if (cur_payment_method === null || cur_payment_method === undefined) {
-                cur_payment_method = 'transfer';
-            }
-
             return cur_payment_method;
         }
     }
-
-    return 'transfer';
 }
 
 // check that none of them is null
-function select_payment() {
+// takes an optional name if you want to select a specific payment version
+function select_payment(optional_name) {
 
     hide_all_forms();
 
+    // activate option if given
+    if (optional_name !== undefined && optional_name !== null) {
+        if (optional_name == 'transfer') {
+            paypal_select_payment.checked = false;
+            credit_card_select_payment.checked = false;
+            transfer_select_payment.checked = true;
+        } else if (optional_name == 'credit-card') {
+            paypal_select_payment.checked = false;
+            credit_card_select_payment.checked = true;
+            transfer_select_payment.checked = false;
+        } else if (optional_name == 'paypal') {
+            paypal_select_payment.checked = true;
+            credit_card_select_payment.checked = false;
+            transfer_select_payment.checked = false;
+        }
+    }
+
     var cur_payment_method = get_current_selected_payment();
+
+    if (cur_payment_method === null || cur_payment_method === undefined) {
+        cur_payment_method = 'transfer';
+    }
 
     if (cur_payment_method == 'transfer') {
         show_transfer_form();
@@ -257,6 +275,13 @@ function mark_normal(element) {
 
 function proceed_checkout(event) {
     event.preventDefault();
+
+    var cur_payment_method = get_current_selected_payment();
+
+    if (cur_payment_method === null || cur_payment_method === undefined) {
+        cur_payment_method = 'transfer';
+    }
+
     Stripe.card.createToken({
         number: 4242424242424242,
         cvc: 243,

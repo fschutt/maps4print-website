@@ -47,6 +47,7 @@ dd, dt, dl, input{
                             display: flex;
                             flex-direction: row;
                             &>span {
+                                cursor: pointer;
                                 padding: $order-line-padding ($order-line-padding * 2);
                                 border: 1px solid $dark-blue;
                                 white-space: nowrap;
@@ -181,38 +182,45 @@ dd, dt, dl, input{
             &>#m4p-order-map-container {
                 padding: $offset-regular / 2;
                 &>#m4p-order-billing-wrapper {
+                    flex-direction: column;
                     &>#m4p-billing-information {
-                        padding: 0px ($offset-regular / 2);
-                        &>#payment-method-toggle {
-                            flex-direction: column;
-                            &>span {
-                                width: 100%;
-                                &:not(:last-child) {
-                                    margin: 0px;
-                                    margin-bottom: -1px;
-                                }
-                                &:first-child {
-                                    border-radius: 0px;
-                                    -webkit-border-top-left-radius: 5px;
-                                    -webkit-border-top-right-radius: 5px;
-                                    -moz-border-radius-topleft: 5px;
-                                    -moz-border-radius-topright: 5px;
-                                    border-top-left-radius: 5px;
-                                    border-top-right-radius: 5px;
-                                }
-                                &:last-child {
-                                    border-radius: 0px;
-                                    -webkit-border-bottom-right-radius: 5px;
-                                    -webkit-border-bottom-left-radius: 5px;
-                                    -moz-border-radius-bottomright: 5px;
-                                    -moz-border-radius-bottomleft: 5px;
-                                    border-bottom-right-radius: 5px;
-                                    border-bottom-left-radius: 5px;
-                                }
-                            }
-                        }
+                        order: 1;
                         &>form {
                             max-width: none;
+
+                            padding: 0px ($offset-regular / 2);
+                            &>#payment-method-toggle {
+                                flex-direction: column;
+                                cursor: pointer;
+                                &>span {
+                                    cursor: pointer;
+                                    width: 100%;
+                                    &:not(:last-child) {
+                                        margin: 0px;
+                                        margin-bottom: -1px;
+                                    }
+                                    &:first-child {
+                                        border-radius: 0px;
+                                        -webkit-border-top-left-radius: 5px;
+                                        -webkit-border-top-right-radius: 5px;
+                                        -moz-border-radius-topleft: 5px;
+                                        -moz-border-radius-topright: 5px;
+                                        border-top-left-radius: 5px;
+                                        border-top-right-radius: 5px;
+                                    }
+                                    &:last-child {
+                                        border-radius: 0px;
+                                        -webkit-border-bottom-right-radius: 5px;
+                                        -webkit-border-bottom-left-radius: 5px;
+                                        -moz-border-radius-bottomright: 5px;
+                                        -moz-border-radius-bottomleft: 5px;
+
+                                        border-bottom-right-radius: 5px;
+                                        border-bottom-left-radius: 5px;
+                                    }
+                                }
+                            }
+
                             &>div {
                                 &.credit-card-number {
                                     &>dl {    
@@ -227,6 +235,9 @@ dd, dt, dl, input{
                                 }
                             }
                         }
+                    }
+                    &>#checkout-price-overview {
+                        order: 0;
                     }
                 }
             }
