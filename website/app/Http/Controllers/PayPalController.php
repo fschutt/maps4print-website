@@ -43,7 +43,7 @@ class PayPalController extends Controller
         // Set transaction object
         $transaction = new Transaction();
         $transaction->setAmount($amount)
-          ->setDescription("Payment description");
+          ->setDescription("Thank you for shopping at Maps4Print");
 
         // Create the full payment object
         $payment = new Payment();
@@ -61,12 +61,12 @@ class PayPalController extends Controller
 
           // REDIRECT USER TO $approvalUrl
         } catch (PayPal\Exception\PayPalConnectionException $ex) {
-          echo $ex->getCode();
-          echo $ex->getData();
-          die($ex);
+          dd($ex);
         } catch (Exception $ex) {
-          die($ex);
+          dd($ex);
         }
+
+        return $payment;
     }
 
     // checkout for paypal

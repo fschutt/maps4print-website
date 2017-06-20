@@ -364,7 +364,7 @@
 	<script type="text/javascript">
 		// stripe v2.js must be included before this file
 		Stripe.setPublishableKey('{{ config("app.stripe_api_public") }}');
-		console.log('pk: ' + '{{ config("app.stripe_api_public") }}')
+
 		/// error response codes for stripe, todo: translate
 		var errorMessages = {
 		  incorrect_number: "@lang('editor.incorrect_number')",

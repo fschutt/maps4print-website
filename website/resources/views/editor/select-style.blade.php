@@ -2,6 +2,7 @@
 
 @section('editor-content')
 <link rel="stylesheet" type="text/css" href="{{ URL::asset('css/select-style.css') }}" />
+<link href="https://fonts.googleapis.com/css?family=Raleway:800&amp;subset=latin-ext" rel="stylesheet">
 <script type="text/javascript">
 	var transl_map_style = "@lang('editor.map_style')";
 	var transl_map_scale = "@lang('editor.scale')";
@@ -34,7 +35,7 @@
 				</div>
 				<div class="style-description">
 					<div class="top">
-						<h3 id="name_{{ $index }}">{{ $area->nice_name }}</h3>
+						<h3 id="name_{{ $index }}">@lang('editor.map') "{{ $area->nice_name }}"</h3>
 						<h4 id="heading_{{ $index }}">@lang('editor.map_style'): {{ $area->available_styles[0]->name }}</h4>
 						<p id="description_{{ $index }}">{{ $area->available_styles[0]->description }}</p>
 					</div>

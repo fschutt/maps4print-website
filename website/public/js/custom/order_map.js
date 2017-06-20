@@ -239,11 +239,11 @@ function proceed_checkout(event) {
 
 /// PayPal checkout button setup
 paypal.Button.render({
-    env: 'sandbox',
+    env: 'production',
     locale: cur_locale,
     style: { size: 'responsive', color: 'blue', shape: 'rect', label: 'pay' },
-    payment: function() { proceed_checkout_paypal(); },
-    onAuthorize: function(data, actions) { paypal_handle_server_response_paypal(data, actions); }
+    payment: function() { var res_payment = proceed_checkout_paypal();  return res_payment; },
+    onAuthorize: function(data, actions) { var res_onAuthorize = paypal_handle_server_response_paypal(data, actions); return res_onAuthorize; }
 }, '#paypal-form-submit');
 
 function proceed_checkout_iban() {
@@ -269,13 +269,16 @@ function proceed_checkout_credit_card() {
     }, stripe_handle_server_response_credit_card);
 }
 
+// creates the paypal checkout object on the server using the 
+// secret key, then passes the response as an object back to 
+// 
 function proceed_checkout_paypal(argument) {
     return paypal.request.post(PAYPAL_POST_URL_BEGIN)
         .then(function(res) {
             if (res.error) {
-                paypal_errors.innerHTML = res.error;
+                console.log(res.error);
             } else {
-                return res.paymentID;
+                return res;
             }
         });
 }
@@ -304,7 +307,7 @@ function paypal_handle_server_response_paypal(data, actions) {
         // Make a call to your server to execute the payment
         return paypal.request.post(PAYPAL_POST_URL_DONE, data)
             .then(function (res) {
-                // window.alert('Payment Complete!');
+                window.alert('Payment Complete!');
             });
 }
 
