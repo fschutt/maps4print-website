@@ -24,6 +24,8 @@ return [
     'login_with_facebook' => 'Mit Facebook anmelden',
     'login_with_twitter' => 'Mit Twitter anmelden',
     'login_with_google' => 'Mit Google anmelden',
+    'no_account' => 'Haben Sie noch keinen Account?',
+    'have_account' => 'Ich habe bereits einen Account',
     'register_with' => 'Mit anderem Anbieter registrieren',
     'register_with_facebook' => 'Mit Facebook registrieren',
     'register_with_twitter' => 'Mit Twitter registrieren',

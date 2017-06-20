@@ -24,6 +24,8 @@ return [
     'login_with_facebook' => 'Login with Facebook',
     'login_with_twitter' => 'Login with Twitter',
     'login_with_google' => 'Login with Google',
+    'no_account' => "Don't have an account?",
+    'have_account' => 'Already have an account?',
     'register_with' => 'Register with third-party service',
     'register_with_facebook' => 'Register with Facebook',
     'register_with_twitter' => 'Register with Twitter',

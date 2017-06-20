@@ -60,6 +60,12 @@ class Handler extends ExceptionHandler
             return response()->json(['error' => 'Unauthenticated.'], 401);
         }
 
+        // If user was redirected from /editor/checkout page, use the 
+        // /editor/login form instead of the default /login route
+        if ($request->session()->has('before-login-interrupt-url')) {
+            return redirect()->guest(route('editor.login'));
+        }
+
         return redirect()->guest(route('login'));
     }
 }

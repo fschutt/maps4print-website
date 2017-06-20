@@ -1,7 +1,7 @@
 <!-- Partial login form -->
 <link rel="stylesheet" href="{{ URL::asset('css/register.css')}}">
 
-<div id="register-login-wrapper">  
+<div id="login-login-wrapper" @yield('view-hidden')>  
     <div id="login-forms-wrapper">
         <div>
             <h1>@lang('login.login')</h1>
@@ -19,7 +19,7 @@
                 </div>
 
                 <!-- always remember user -->
-                <input type="hidden" name="remember" checked />
+                <input type="hidden" name="remember" checked="checked" />
 
                 @if ($errors->has('email'))
                 <div class="help-block has-error">
@@ -34,10 +34,12 @@
                 @endif
 
                 <!-- Social login-->
-
                 <div>
                     <span>
-                        <a id="forgot-password" href="{{ route('password.request') }}">@lang('login.forgot_password')</a>
+                        <span>
+                            <a id="forgot-password" href="{{ route('password.request') }}">@lang('login.forgot_password')</a>
+                            @yield('no-account-link')
+                        </span>
                         <button id="submit" tabindex="3" class="search round-corners-all" type="submit">@lang('login.login')</button>
                     </span>
                 </div>

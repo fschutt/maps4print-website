@@ -26,7 +26,8 @@ Route::group(['middleware' => 'web'], function() {
             'as' => 'editor.login']);
         Route::get('/order-map',        [
             'uses' => 'EditorController@orderMap',
-            'as' => 'editor.order-map']); 
+            'as' => 'editor.order-map',
+            'middleware' => 'auth']); 
 
         // post routes (for data verification during the editor)
         // they have the same name to protect against MethodNotAllowed errors.
@@ -40,9 +41,6 @@ Route::group(['middleware' => 'web'], function() {
         Route::post('/select-style', [
             'uses' => 'EditorController@selectStyleFinished',
             'as' => 'editor.select-style-finished']);
-        Route::post('/login',  [
-            'uses' => 'EditorController@loginFinished',
-            'as' => 'editor.login-finished']); 
 
         // special routes for SEPA checkout
         Route::post('/checkout-sepa-begin', [
@@ -80,14 +78,6 @@ Route::group(['middleware' => 'web'], function() {
             'as' => 'user.admin']);
     });
 
-    Route::get('/test-fpdf', function (Codedge\Fpdf\Fpdf\Fpdf $fpdf) {
-
-        define('EURO',chr(128));
-        $fpdf->AddPage();
-        $fpdf->SetFont('Courier', 'B', 18);
-        $fpdf->Cell(50, 25, 'Hello World!');
-        $fpdf->Output('hello.pdf', 'D');
-
-    });
+    Route::get('/test-fpdf', 'InvoicePdfController@createInvoice');
 
 });

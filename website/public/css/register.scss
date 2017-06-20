@@ -9,7 +9,7 @@
     }
 }
 
-div#register-login-wrapper {
+div#register-login-wrapper, div#login-login-wrapper {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -124,14 +124,18 @@ div#register-login-wrapper {
                         justify-content: flex-end;
                         width: 100%;
 
-                        &>a#forgot-password {
-                            padding: 0px;
-                            margin-right: auto;
+                        &>span {
+                            display: flex;
+                            flex-direction: column;
+                            &>a {
+                                padding: 0px;
+                            }
                         }
 
                         &>button#submit {
                             text-transform: uppercase;
                             margin: 0px;
+                            margin-left: auto;
                             height: 3em;
                             width: auto;
                             font-size: 1em;

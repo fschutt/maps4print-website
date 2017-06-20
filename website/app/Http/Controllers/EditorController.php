@@ -319,21 +319,15 @@ class EditorController extends Controller
         if (Input::has('maps_with_styles')) {
             $raw_data = Input::get('maps_with_styles');
             if ($data = json_decode($raw_data)) {
-                // validate array
+                // validate array (todo)
                 $request->session()->put('maps_with_styles', json_encode($data));
+                // save that the user wanted to go to the checkout page
+                $request->session()->put('before-login-interrupt-url', route('editor.order-map'));
                 return redirect()->route('editor.order-map')->withCookie(cookie('maps_with_styles', json_encode($data), 45000));
             }
         }
         
         return redirect()->route('editor.select-style');
     }
-
-    /// User has clicked "login" button (todo)
-    public function loginFinished(Request $request)
-    {
-        
-    }
-
-
 }
 

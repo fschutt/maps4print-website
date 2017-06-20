@@ -18,7 +18,12 @@ class RedirectIfAuthenticated
     public function handle($request, Closure $next, $guard = null)
     {
         if (Auth::guard($guard)->check()) {
-            return redirect('/account');
+            if ($request->session()->has('before-login-interrupt-url')) {
+                $url = $request->session()->get('before-login-interrupt-url');
+                $request->session()->forget('before-login-interrupt-url');
+                return redirect($url);
+            }
+            return redirect(route('user.account'));
         }
 
         return $next($request);

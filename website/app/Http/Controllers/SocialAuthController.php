@@ -18,10 +18,17 @@ class SocialAuthController extends Controller
 
     // called on route "site.com/callback/facebook"
     // then provider = "facebook"
-    public function callback(SocialAccountService $service, $provider)
+    public function callback(Request $request, SocialAccountService $service, $provider)
     {
         $user = $service->createOrGetUser(Socialite::driver($provider));
-        auth()->login($user);
-        return redirect()->to('/account');
+        auth()->login($user, true);
+
+        if ($request->session()->has('before-login-interrupt-url')) {
+            $url = $request->session()->get('before-login-interrupt-url');
+            $request->session()->forget('before-login-interrupt-url');
+            return redirect($url);
+        }
+
+        return redirect(route('user.account'));
     }
 }

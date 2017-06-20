@@ -45,6 +45,9 @@
 
             <div>  
                 <span>
+                    <span>
+                        @yield('have-account-link')
+                    </span>
                     <button id="submit" tabindex="5" class="search round-corners-all" type="submit">@lang('login.register')</button>
                 </span>
             </div>
