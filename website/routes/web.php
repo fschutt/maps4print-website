@@ -42,25 +42,31 @@ Route::group(['middleware' => 'web'], function() {
             'uses' => 'EditorController@selectStyleFinished',
             'as' => 'editor.select-style-finished']);
 
-        // special routes for SEPA checkout
-        Route::post('/checkout-sepa-begin', [
-            'uses' => 'SepaController@sepaCheckoutBegin',
-            'as' => 'editor.checkout-sepa-begin',
-            ]);
+        // checkout routes, user must be logged in for this
+        Route::group(['middleware' => 'auth'], function() {
 
-        // special routes for credit card checkout
-        Route::post('/checkout-credit-card-begin', [
-            'uses' => 'CreditCardController@creditCardCheckoutBegin',
-            'as' => 'editor.checkout-credit-card-begin',
-            ]);
+            // special routes for SEPA checkout
+            Route::post('/checkout-sepa-begin', [
+                'uses' => 'SepaController@sepaCheckoutBegin',
+                'as' => 'editor.checkout-sepa-begin',
+                ]);
 
-        // special routes for paypal
-        Route::post('/checkout-paypal-begin',  [
-            'uses' => 'PayPalController@paypalCheckoutBegin',
-            'as' => 'editor.checkout-paypal-begin']); 
-        Route::post('/checkout-paypal-done',  [
-            'uses' => 'PayPalController@paypalCheckoutDone',
-            'as' => 'editor.checkout-paypal-done']);
+            // special routes for credit card checkout
+            Route::post('/checkout-credit-card-begin', [
+                'uses' => 'CreditCardController@creditCardCheckoutBegin',
+                'as' => 'editor.checkout-credit-card-begin',
+                ]);
+
+            // special routes for paypal
+            Route::post('/checkout-paypal-begin',  [
+                'uses' => 'PayPalController@paypalCheckoutBegin',
+                'as' => 'editor.checkout-paypal-begin']); 
+            Route::post('/checkout-paypal-done',  [
+                'uses' => 'PayPalController@paypalCheckoutDone',
+                'as' => 'editor.checkout-paypal-done']);
+            
+        });
+        
     });
     
     // Auth routes for FB / Google etc. login

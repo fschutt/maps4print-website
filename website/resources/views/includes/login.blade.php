@@ -47,15 +47,15 @@
         </div>
         <div id="external-login">
             <h3>@lang('login.login_with')</h3>
-            <a href="redirect/facebook" id="login-facebook" tabindex="4">
+            <a href="{{ url('redirect/facebook') }}" id="login-facebook" tabindex="4">
                 <img src="{{ URL::asset('img/facebook.svg') }}" />
                 <p>@lang('login.login_with_facebook')</p>
             </a>
-            <a href="redirect/twitter" id="login-twitter" tabindex="5">
+            <a href="{{ url('redirect/twitter') }}" id="login-twitter" tabindex="5">
                 <img src="{{ URL::asset('img/twitter.svg') }}" />
                 <p>@lang('login.login_with_twitter')</p>
             </a>
-            <a href="redirect/google" id="login-google" tabindex="6">
+            <a href="{{ url('redirect/google') }}" id="login-google" tabindex="6">
                 <img src="{{ URL::asset('img/google.svg') }}" />
                 <p>@lang('login.login_with_google')</p>
             </a>
