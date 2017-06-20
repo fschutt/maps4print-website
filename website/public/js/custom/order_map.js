@@ -33,6 +33,7 @@ var paypal_region = document.getElementById("paypal-region");
 var paypal_errors = document.getElementById("paypal-errors");
 var paypal_vat_id = document.getElementById("paypal-vat-id");
 var paypal_form_submit = document.getElementById("paypal-form-submit");
+var paypal_form_submit_hidden = document.getElementById("paypal-form-submit-btn");
 
 window.onload = function () {
     select_payment();
@@ -218,6 +219,7 @@ function mark_normal(element) {
     element.style.border = "1px solid #0d47a1";
 }
 
+/// Wrapper function for checkout
 function proceed_checkout(event) {
     event.preventDefault();
 
@@ -233,18 +235,48 @@ function proceed_checkout(event) {
     } else if (cur_payment_method === 'transfer') {
         proceed_checkout_iban();
     } else if (cur_payment_method === 'paypal') {
-        // todo: paypal button handles submission itself?
+        if (!form_wrapper.checkValidity()) {
+            // should fail and trigger popups if the validation is incorrect
+            form_wrapper.submit(); 
+        } else {
+            // paypal button handles submission itself (after payment is complete)
+            return false;
+        }
     }
 }
 
 /// PayPal checkout button setup
 paypal.Button.render({
-    env: 'production',
+    env: 'sandbox',
     locale: cur_locale,
     style: { size: 'responsive', color: 'blue', shape: 'rect', label: 'pay' },
-    payment: function() { var res_payment = proceed_checkout_paypal();  return res_payment; },
+    validate: function (actions) { 
+        validate_paypal_form(actions); 
+        form_wrapper.addEventListener('change', function() { validate_paypal_form(actions); });
+    },
+    onClick: function () { click_paypal_btn(); },
+    payment: function() { var res_payment = proceed_checkout_paypal(); return res_payment; },
     onAuthorize: function(data, actions) { var res_onAuthorize = paypal_handle_server_response_paypal(data, actions); return res_onAuthorize; }
 }, '#paypal-form-submit');
+
+function validate_paypal_form(actions) {
+    // catch the event to not open the paypal form if the form is not valid
+    // will fail to submit, triggering the HTML5 "please fill out this field" message
+    // this will also cancel the paypal form
+    if (!form_wrapper.checkValidity()) { 
+        // submitting the form does not trigger the validity check
+        // you have to find the submit button and click it
+        return actions.disable();
+    } else {
+        return actions.enable();
+    }
+}
+
+function click_paypal_btn() {
+    if (!form_wrapper.checkValidity()) {
+        paypal_form_submit_hidden.click();
+    }
+}
 
 function proceed_checkout_iban() {
     Stripe.source.create({
@@ -270,17 +302,17 @@ function proceed_checkout_credit_card() {
 }
 
 // creates the paypal checkout object on the server using the 
-// secret key, then passes the response as an object back to 
-// 
-function proceed_checkout_paypal(argument) {
+// secret key, then passes the response as an object back
+function proceed_checkout_paypal() {
+
     return paypal.request.post(PAYPAL_POST_URL_BEGIN)
         .then(function(res) {
             if (res.error) {
                 console.log(res.error);
             } else {
-                return res;
+                return res.id;
             }
-        });
+        });  
 }
 
 // handles callback from 
@@ -299,23 +331,17 @@ function stripe_handle_server_response_credit_card(status, response) {
 }
 
 function paypal_handle_server_response_paypal(data, actions) {
-        // Set up the data you need to pass to your server
-        var data = {
-            paymentID: data.paymentID,
-            payerID: data.payerID
-        };
-        // Make a call to your server to execute the payment
-        return paypal.request.post(PAYPAL_POST_URL_DONE, data)
-            .then(function (res) {
-                window.alert('Payment Complete!');
-            });
+        // Submit the form
+        form_wrapper.innerHTML += ('<input type="hidden" name="paypalPaymentID" value="' + data.paymentID + '">');
+        form_wrapper.innerHTML += ('<input type="hidden" name="paypalPayerID" value="' + data.payerID + '">');
+
+        form_wrapper.action = PAYPAL_POST_URL_DONE;
+        form_wrapper.submit();
 }
 
 function stripe_handle_server_response_iban(status, response) {
 
-    console.log("stripe_handle_server_response_iban!");
-    console.log(status);
-    console.log(response);
+    // does not work if account is not eligible for SEPA
 
     if (response.error) {
         var transl_error = errorMessagesSepa[response.error.type];

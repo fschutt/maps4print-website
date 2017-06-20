@@ -84,7 +84,7 @@ return [
 
     'map_style' => 'Kartenstil',
     'map' => 'Karte',
-    'pay_with' => 'Bezahlmethode:',
+    'pay_with' => 'Bezahlmethode',
     'credit_card' => 'Kreditkarte',
     'paypal' => 'PayPal',
     'transfer' => 'Überweisung',

@@ -72,6 +72,7 @@ class PayPalController extends Controller
     // checkout for paypal
     public function paypalCheckoutDone(Request $request)
     {
-        
+        // todo: the paypal form should be in the request 
+        return redirect(route('user.account'));
     }
 }

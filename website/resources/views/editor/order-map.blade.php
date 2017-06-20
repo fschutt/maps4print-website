@@ -32,8 +32,8 @@
 							<h4>{{ number_format((float)$total, 2, '.', '') }}€</h4>
 						</span>
 					</div>
-					<form id="form-wrapper" method="post" onsubmit="proceed_checkout(event)" accept-charset="UTF-8">
-						<p>@lang('editor.pay_with')</p>
+					<form id="form-wrapper" method="post" action="" onsubmit="proceed_checkout(event)" accept-charset="UTF-8">
+						<h3>@lang('editor.pay_with')</h3>
 
 						<input type="hidden" name="stripeToken" />
 						<input name="utf8" type="hidden" value="✓" />
@@ -347,13 +347,11 @@
 							</div>
 
 							<div id="paypal-form-submit"></div>
-							<!--
-							<input type="submit" 
-								   class="m4p-order-next-step round-corners-all noselect disabled" 
+
+							<input type="submit" style="display: none;"
 								   value="@lang('editor.go_to_paypal')"
 								   id="paypal-form-submit-btn">
 							</input>
-							-->
 						</div>
 					</form>
 				</div>
