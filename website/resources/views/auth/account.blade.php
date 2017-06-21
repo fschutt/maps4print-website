@@ -9,10 +9,10 @@
 <link rel="stylesheet" href="{{ URL::asset('css/account.css')}}">
 <div>
     <h1>@lang('account.hi_user') {{ Auth::user()->name }}</h1>
-    <h3>@lang('account.ordered_maps')</h3>
+    <h2>@lang('account.ordered_maps')</h2>
 
     @foreach($orders as $index => $order)
-        <h4>@lang('account.order') #{{ $order->id }}</h4> 
+        <h3>@lang('account.order') #{{ $order->id }}</h3> 
         @foreach($order->maps as $index => $map)
         <section>
             <div>
@@ -41,9 +41,18 @@
                         </section>
                         <section class="download-links">
                             <span>
-                                <a href="#" class="search round-corners-all on-dark-bg inverse">@lang('account.download_zip')</a>
-                                <a href="#" class="search round-corners-all on-dark-bg inverse">@lang('account.invoice')</a>
-                                <a href="#" class="search round-corners-all on-dark-bg inverse">@lang('account.report_error')</a>
+                                <a href="{{ URL::to('account/order/') }}/{{ $order->id }}" 
+                                   class="search round-corners-all on-dark-bg inverse">
+                                   @lang('account.download_zip')
+                                </a>
+                                <a href="{{ URL::to('account/invoice/') }}/{{ $order->id }}" 
+                                   class="search round-corners-all on-dark-bg inverse">
+                                   @lang('account.invoice')
+                                </a>
+                                <a href="mailto:support@maps4print.com?&subject=[COMPLAINT][ORDER:{{ str_pad($order->id, 5,'0', STR_PAD_LEFT) }}] "
+                                   class="search round-corners-all on-dark-bg inverse">
+                                   @lang('account.report_error')
+                                </a>
                             </span>
                         </section>
                     </span>

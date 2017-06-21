@@ -16,7 +16,7 @@
                 <a href="{{ url('/') }}">@lang('login.homepage')</a>
             @endif
 
-            <a href="{{ url('/editor/select-map') }}" {{ (Request::is('editor/select-map') ? 'class=active' : '') }}>@lang('login.editor')</a>
+            <a href="{{ url('/editor/select-map') }}" {{ (Request::is('editor/*') ? 'class=active' : '') }}>@lang('login.editor')</a>
             <a href="{{ url('/services') }}" {{ (Request::is('services') ? 'class=active' : '') }}>@lang('login.services')</a>
             <a href="{{ url('/downloads') }}" {{ (Request::is('downloads') ? 'class=active' : '') }}>@lang('login.downloads')</a>
 
@@ -43,7 +43,7 @@
                     <a href="{{ url('/') }}">@lang('login.homepage')</a>
                 @endif
 
-                <a href="{{ url('/editor/select-map') }}" {{ (Request::is('editor/select-map') ? 'class=active' : '') }}>@lang('login.editor')</a>
+                <a href="{{ url('/editor/select-map') }}" {{ (Request::is('editor/*') ? 'class=active' : '') }}>@lang('login.editor')</a>
                 <a href="{{ url('/services') }}" {{ (Request::is('services') ? 'class=active' : '') }}>@lang('login.services')</a>
                 <a href="{{ url('/downloads') }}" {{ (Request::is('downloads') ? 'class=active' : '') }}>@lang('login.downloads')</a>
 

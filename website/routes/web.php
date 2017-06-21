@@ -82,8 +82,8 @@ Route::group(['middleware' => 'web'], function() {
         Route::get('/admin', [
             'uses' => 'AdminAuthController@show_admin_panel',
             'as' => 'user.admin']);
-        Route::get('/invoice/{id}', 'InvoicePdfController@createInvoice');
-        Route::get('/order/{id}', 'OrderController@downloadOrder');
+        Route::get('/account/invoice/{order_id}', 'InvoicePdfController@createInvoice');
+        Route::get('/account/order/{order_id}', 'OrderController@downloadOrder');
     });
 
 
