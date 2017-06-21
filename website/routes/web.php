@@ -82,8 +82,9 @@ Route::group(['middleware' => 'web'], function() {
         Route::get('/admin', [
             'uses' => 'AdminAuthController@show_admin_panel',
             'as' => 'user.admin']);
+        Route::get('/invoice/{id}', 'InvoicePdfController@createInvoice');
+        Route::get('/order/{id}', 'OrderController@downloadOrder');
     });
 
-    Route::get('/test-fpdf', 'InvoicePdfController@createInvoice');
 
 });

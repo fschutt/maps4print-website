@@ -5,6 +5,9 @@ return [
     'hi_user' => 'Hi, ',
     'ordered_maps' => 'Ordered Maps',
     'search_orders' => 'Search orders / services ...',
+    'order' => 'Order',
+
+    'status' => 'Progress',
 
     'status_ordered' => 'Ordered',
     'status_queued'  => 'In Queue',
@@ -14,7 +17,7 @@ return [
 
     'map_extents' => 'Map extents',
     'map_scale' => 'Scale',
-    'map_delivery_time' => 'Estim. wait time: ',
+    'map_delivery_time' => 'Estim. wait time',
 
     'download_zip' => 'Download ZIP File',
     'download_not_available' => 'Download not available',

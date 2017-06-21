@@ -16,6 +16,8 @@ return [
     'order_map' => 'Order details',
     'next_step' => 'Next step',
 
+    'checkout_thankyou_notice' => 'Thank you for shopping at Maps4Print.com',
+
     'items' => 'Your order:',
     'go_to_paypal' => 'Continue with PayPal',
     'name' => 'Account holders name',

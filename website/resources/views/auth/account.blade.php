@@ -7,63 +7,71 @@
 @section('content')
 <!-- <script type="text/javascript" src="https://unpkg.com/@angular/core@4.1.3"></script> -->
 <link rel="stylesheet" href="{{ URL::asset('css/account.css')}}">
-<div>  
-    <h1>Hallo, $user->surname</h1>
-    <h3>Bestellte Karten</h3>
+<div>
+    <h1>@lang('account.hi_user') {{ Auth::user()->name }}</h1>
+    <h3>@lang('account.ordered_maps')</h3>
 
-    <section>
-        <div>
-            <span class="slanted-right">
-                <span class="heading">
-                    <h4>Bestellung #1</h4> 
-                </span>
-                <span>
-                    <section class="order-information">
-                        <span>
-                            <p>Status: </p>
-                            <p>Bestellt</p>
-                        </span>
-                        <span>
-                            <p>Kartenmaße: </p>
-                            <p>120 x 1283 mm</p>
-                        </span>
-                        <span>
-                            <p>Maßstab: </p>
-                            <p>40000</p>
-                        </span>
-                        <span>
-                            <p>Wartezeit: </p>
-                            <p>ca. 30 min</p>
-                        </span>
-                    </section>
-                    <section class="download-links">
-                        <span>
-                            <a href="#" class="search round-corners-all on-dark-bg inverse">Datei herunterladen</a>
-                            <a href="#" class="search round-corners-all on-dark-bg inverse">Rechnung</a>
-                            <a href="#" class="search round-corners-all on-dark-bg inverse">Reklame</a>
-                        </span>
-                    </section>
-                </span>
+    @foreach($orders as $index => $order)
+        <h4>@lang('account.order') #{{ $order->id }}</h4> 
+        @foreach($order->maps as $index => $map)
+        <section>
+            <div>
+                <span class="slanted-right">
+                    <span class="heading">
+                        <h4>@lang('editor.map') "{{ $map->nice_name }}"</h4> 
+                    </span>
+                    <span>
+                        <section class="order-information">
+                            <span>
+                                <p>@lang('account.status'): </p>
+                                <p>@lang('account.status_ordered')</p>
+                            </span>
+                            <span>
+                                <p>@lang('account.map_extents'): </p>
+                                <p>{{ $map->width_mm }} x {{ $map->height_mm }} mm</p>
+                            </span>
+                            <span>
+                                <p>@lang('account.map_scale'): </p>
+                                <p>{{ $map->scale }}</p>
+                            </span>
+                            <span>
+                                <p>@lang('account.map_delivery_time'): </p>
+                                <p>ca. 30 min</p>
+                            </span>
+                        </section>
+                        <section class="download-links">
+                            <span>
+                                <a href="#" class="search round-corners-all on-dark-bg inverse">@lang('account.download_zip')</a>
+                                <a href="#" class="search round-corners-all on-dark-bg inverse">@lang('account.invoice')</a>
+                                <a href="#" class="search round-corners-all on-dark-bg inverse">@lang('account.report_error')</a>
+                            </span>
+                        </section>
+                    </span>
 
-                <span class="order-process-tracking">
-                    <div class="progress-bar">
-                        <span class="tracking" id="order-1" style="width: 0%;">
-                            <p id="order-1-text">0%</p>
-                        </span>
-                    </div>
-                    <div class="progress-bar tracking-fill round-corners-all">
-                        <span class="bar round-corners-all" id="order-1-fill" style="width: 0%;">
-                            <p>&bull;</p>
-                        </span>
-                    </div>
-                </span>
-            </span>
-            <span class="style-image">
-                <img src="{{ URL::asset('img/maps/map1.png') }}" />
-            </span>
-        </div>
-    </section>
+                    <!-- progress tracker -->
+                    <span class="order-process-tracking">
+                        <div class="progress-bar">
+                            <span class="tracking" id="order-1" style="width: 0%;">
+                                <p id="order-1-text">0%</p>
+                            </span>
+                        </div>
+                        <div class="progress-bar tracking-fill round-corners-all">
+                            <span class="bar round-corners-all" id="order-1-fill" style="width: 0%;">
+                                <p>&bull;</p>
+                            </span>
+                        </div>
+                    </span>
+                    <!-- end progress tracker -->
 
+                </span>
+                <span class="style-image">
+                    <!-- todo: exchange with map style art -->
+                    <img src="{{ URL::asset('img/maps/map1.png') }}" />
+                </span>
+            </div>
+        </section>
+        @endforeach
+    @endforeach
 </div>
 
 

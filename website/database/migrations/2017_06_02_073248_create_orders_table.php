@@ -10,13 +10,13 @@ class CreateOrdersTable extends Migration
      * Run the migrations.
      *
      * @return void
-     */
-    public function up()
-    {
+     */ 
+    public function up() {
         Schema::create('orders', function (Blueprint $table) {
-            $table->integer('id'); /* not unique, one to many */
+            $table->increments('id')->unique();
             $table->integer('user_id');
-            $table->integer('map_id')->unique();
+            $table->string('payment_type')->unique();
+            $table->string('payment_id')->unique();
             $table->timestamps();
         });
     }
@@ -26,8 +26,7 @@ class CreateOrdersTable extends Migration
      *
      * @return void
      */
-    public function down()
-    {
+    public function down() {
         Schema::dropIfExists('orders');
     }
 }

@@ -6,8 +6,8 @@ use Illuminate\Http\Request;
 
 class SepaController extends Controller
 {
-    public function handlePaymentCheckout {
-        \Stripe\Stripe::setApiKey(config('stripe_'));
+    public function sepaCheckoutBegin(Request $request) {
+        \Stripe\Stripe::setApiKey(config('app.stripe_api_public'));
 
         $source = \Stripe\Source::create(array(
           "type" => "sepa_debit",

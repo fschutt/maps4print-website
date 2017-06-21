@@ -16,6 +16,8 @@ return [
     'order_map' => 'Bestelldetails',
     'next_step' => 'Nächster Schritt',
     
+    'checkout_thankyou_notice' => 'Vielen Dank für Ihren Einkauf bei Maps4Print.com',
+
     // todo: change from paypal to maps4print
     'legal_notice' => 'Ich bin volljährig, habe die PayPal-Nutzungsbedingungen und 
                        Datenschutzgrundsätze (inklusive Datenverarbeitung und -weitergabe) 

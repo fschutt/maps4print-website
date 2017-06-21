@@ -168,7 +168,7 @@
 								<dl class="expiration-form">
 									<dt class="input-label">
 										<label for="credit-card-expiration-month">
-											@lang('editor.expiration')<small class="help-text">(MM/YY)</small>
+											@lang('editor.expiration') <small class="help-text">(MM/YY)</small>
 											<i class="material-icons red">error</i>
 										</label>
 									</dt>

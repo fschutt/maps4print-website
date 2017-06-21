@@ -11,12 +11,10 @@ class CreateServicesTable extends Migration
      *
      * @return void
      */
-    public function up()
-    {
+    public function up() {
         Schema::create('services', function (Blueprint $table) {
-            $table->increments('id');
-            $table->integer('user_id');
-            $table->integer('map_id')->unique();
+            $table->increments('id')->unique();
+            $table->integer('map_id');
             $table->enum('service_type', array('map_correction', 'font_exchange', 'symbol_placement', 'graphic_design'));
             $table->timestamps();
         });
@@ -27,8 +25,7 @@ class CreateServicesTable extends Migration
      *
      * @return void
      */
-    public function down()
-    {
+    public function down() {
         Schema::dropIfExists('services');
     }
 }

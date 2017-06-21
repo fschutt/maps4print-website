@@ -5,6 +5,9 @@ return [
     'hi_user' => 'Hallo, ',
     'ordered_maps' => 'Bestellte Karten',
     'search_orders' => 'Bestellungen / Services durchsuchen ...',
+    'order' => 'Bestellung',
+
+    'status' => 'Status',
 
     'status_ordered' => 'Bestellt',
     'status_queued'  => 'In Warteschleife',
@@ -14,7 +17,7 @@ return [
 
     'map_extents' => 'Kartenmaße',
     'map_scale' => 'Maßstab',
-    'map_delivery_time' => 'Vorraussichtl. Fertigstellung: ',
+    'map_delivery_time' => 'Wartezeit',
 
     'download_zip' => 'ZIP-Datei herunterladen',
     'download_not_available' => 'Download nicht verfügbar',

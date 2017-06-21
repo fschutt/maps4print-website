@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Auth;
+use App\Order;
 
 class AuthController extends Controller
 {
@@ -23,6 +25,8 @@ class AuthController extends Controller
      */
     public function show_account()
     {
-        return view('auth.account');
+        // fuck it. can't figure out how eloquent wants its model today
+        $orders = Order::with('maps')->where('user_id', '=', Auth::user()->id)->get();
+        return view('auth.account')->with('orders', $orders);
     }
 }
