@@ -2,4 +2,5 @@
 !./website/public/css/leaflet.css
 *.css.map
 .sass-cache
-
+.sass-cache/*
+*.scssc
