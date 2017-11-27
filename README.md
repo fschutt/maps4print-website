@@ -28,7 +28,7 @@ Then run this from inside the /website folder:
 
 ```
 composer update --no-scripts
-cp ./env.example ./env
+cp ./.env.example ./env
 php artisan key:generate
 ```
 
