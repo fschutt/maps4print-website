@@ -33,27 +33,17 @@ If phpmyadmin is installed, open http://localhost/phpmyadmin . If it isn't, conn
 ```sql
 mysql -u root -p
 CREATE DATABASE testm4p;
-CREATE USER IF NOT EXISTS 'felix'@'localhost' IDENTIFIED WITH sha256_password BY 'password2' REQUIRE X509;
+CREATE USER IF NOT EXISTS 'felix'@'localhost' IDENTIFIED WITH sha256_password BY 'password2' REQUIRE SSL;
 REVOKE ALL PRIVILEGES ON *.* FROM 'felix'@'localhost';
 FLUSH PRIVILEGES;
-GRANT SELECT, INSERT, DELETE on testm4p.* to 'felix' IDENTIFIED BY 'password2';
+GRANT SELECT, INSERT, UPDATE, DELETE on testm4p.* to 'felix'@'localhost' IDENTIFIED BY 'password2';
 FLUSH PRIVILEGES;
 quit
+# To delete: DROP USER IF EXISTS 'felix'@'localhost';
 ```
 ### Configuring SSL
 
 Without SSL you can't connect to the database (as a regular user). 
-First, edit `/etc/mysql/mysql.cnf` to have SSL enabled:
-
-```sh
-sudo nano /etc/mysql/mysql.cnf
-
-# add to the end:
-ssl=1
-ssl-ca=/etc/mysql/ca-cert.pem
-ssl-cert=/etc/mysql/server-cert.pem
-ssl-key=/etc/mysql/server-key.pem
-```
 
 ```sh
 cd /etc/mysql/
@@ -108,6 +98,24 @@ openssl x509 -req -in client-req.pem -days 1095 -CA ca-cert.pem -CAkey ca-key.pe
 chmod 400 /etc/mysql/*.pem
 chown mysql /etc/mysql/*.pem
 ```
+Then, edit `/etc/mysql/mysql.cnf` to have SSL enabled:
+
+```sh
+sudo nano /etc/mysql/mysql.cnf
+
+# add to the end:
+[mysqld]
+ssl=1
+ssl-ca=/etc/mysql/ca-cert.pem
+ssl-cert=/etc/mysql/server-cert.pem
+ssl-key=/etc/mysql/server-key.pem
+
+[client]
+ssl-ca=/etc/mysql/ca-cert.pem
+ssl-cert=/etc/mysql/client-cert.pem
+ssl-key=/etc/mysql/client-key.pem
+```
+.. and do a `sudo service mysql restart`.
 
 ### Setting up the PHP code / populating the database
 
