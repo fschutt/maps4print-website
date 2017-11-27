@@ -40,7 +40,7 @@ GRANT SELECT, INSERT, DELETE on testm4p.* to 'felix' IDENTIFIED BY 'password2';
 FLUSH PRIVILEGES;
 quit
 ```
-# Configuring SSL
+### Configuring SSL
 
 Without SSL you can't connect to the database (as a regular user). 
 First, edit `/etc/mysql/mysql.cnf` to have SSL enabled:
@@ -48,11 +48,68 @@ First, edit `/etc/mysql/mysql.cnf` to have SSL enabled:
 ```sh
 sudo nano /etc/mysql/mysql.cnf
 
+# add to the end:
 ssl=1
 ssl-ca=/etc/mysql/ca-cert.pem
 ssl-cert=/etc/mysql/server-cert.pem
 ssl-key=/etc/mysql/server-key.pem
 ```
+
+```sh
+cd /etc/mysql/
+
+openssl genrsa 2048 > ca-key.pem
+openssl req -new -x509 -nodes -days 1095 -key ca-key.pem > ca-cert.pem
+
+# Country Name (2 letter code) [AU]:DE
+# State or Province Name (full name) [Some-State]:Deutschland
+# Locality Name (eg, city) []:Salmünster
+# Organization Name (eg, company) [Internet Widgits Pty Ltd]:Maps4Print Einzelunternehmung
+# Organizational Unit Name (eg, section) []:
+# Common Name (e.g. server FQDN or YOUR name) []:maps4print.com
+# Email Address []:support@maps4print.com
+
+openssl req -newkey rsa:2048 -days 1095 -nodes -keyout server-key-pkcs8.pem > server-req.pem
+
+# Country Name (2 letter code) [AU]:DE
+# State or Province Name (full name) [Some-State]:Deutschland
+# Locality Name (eg, city) []:Salmünster
+# Organization Name (eg, company) [Internet Widgits Pty Ltd]:Maps4Print Einzelunternehmung
+# Organizational Unit Name (eg, section) []:
+# Common Name (e.g. server FQDN or YOUR name) []:maps4print.com
+# Email Address []:support@maps4print.com
+#
+# Please enter the following 'extra' attributes
+# to be sent with your certificate request
+# A challenge password []: password3
+# An optional company name []:Maps4Print
+
+openssl rsa -in server-key-pkcs8.pem -out server-key.pem
+openssl x509 -req -in server-req.pem -days 1095 -CA ca-cert.pem -CAkey ca-key.pem -set_serial 01 > server-cert.pem
+
+openssl req -newkey rsa:2048 -days 1095 -nodes -keyout client-key-pkcs8.pem > client-req.pem
+
+# Country Name (2 letter code) [AU]:DE
+# State or Province Name (full name) [Some-State]:Deutschland
+# Locality Name (eg, city) []:Salmünster
+# Organization Name (eg, company) [Internet Widgits Pty Ltd]:Maps4Print Einzelunternehmung
+# Organizational Unit Name (eg, section) []:
+# Common Name (e.g. server FQDN or YOUR name) []:maps4print.com
+# Email Address []:support@maps4print.com
+#
+# Please enter the following 'extra' attributes
+# to be sent with your certificate request
+# A challenge password []: password4
+# An optional company name []:Maps4Print
+
+openssl rsa -in client-key-pkcs8.pem -out client-key.pem
+openssl x509 -req -in client-req.pem -days 1095 -CA ca-cert.pem -CAkey ca-key.pem -set_serial 01 > client-cert.pem
+
+chmod 400 /etc/mysql/*.pem
+chown mysql /etc/mysql/*.pem
+```
+
+### Setting up the PHP code / populating the database
 
 Then run this from inside the /website folder:
 
