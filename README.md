@@ -15,7 +15,13 @@ sudo service apache2 start
 
 Note: If apache2 asks which system to install (lighthttpd or apache2), you have to use
 the SPACE BAR to select it, then press tab and enter. Then restart apache and you should
-be able to access `localhost/phpmyadmin`.
+be able to access `localhost/phpmyadmin`. If it happened that you missed it, do this:
+
+```
+sudo ln -s /etc/phpmyadmin/apache.conf /etc/apache2/conf-available/phpmyadmin.conf
+sudo a2enconf phpmyadmin.conf
+sudo service apache2 reload
+```
 
 After the system tools are installed, make a new, empty database (and possibly a user).
 Then run this from inside the /website folder:
