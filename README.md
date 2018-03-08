@@ -31,7 +31,7 @@ After the system tools are installed, make a new, empty database (and possibly a
 If phpmyadmin is installed, open http://localhost/phpmyadmin . If it isn't, connect directly to mysql:
 
 ```sql
-mysql -u root -p
+sudo mysql -u root -p
 CREATE DATABASE testm4p;
 CREATE USER IF NOT EXISTS 'felix'@'localhost' IDENTIFIED WITH sha256_password BY 'password2' REQUIRE SSL;
 REVOKE ALL PRIVILEGES ON *.* FROM 'felix'@'localhost';
