@@ -33,6 +33,7 @@ If phpmyadmin is installed, open http://localhost/phpmyadmin . If it isn't, conn
 ```sql
 sudo mysql -u root -p
 CREATE DATABASE testm4p;
+use testmp4;
 CREATE USER IF NOT EXISTS 'felix'@'localhost' IDENTIFIED WITH sha256_password BY 'password2' REQUIRE SSL;
 REVOKE ALL PRIVILEGES ON *.* FROM 'felix'@'localhost';
 FLUSH PRIVILEGES;
