@@ -123,6 +123,7 @@ ssl-key=/etc/mysql/client-key.pem
 Then run this from inside the /website folder:
 
 ```sh
+composer install
 composer update --no-scripts
 cp ./.env.example ./env
 php artisan key:generate
