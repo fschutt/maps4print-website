@@ -3,8 +3,8 @@
 ```sh
 git clone https://github.com/fschutt/maps4print-website.git
 
-sudo apt install apache2 libapache2-mod-php7.0 php7.0 php7.0-mysql mysql-server \
-                 php-mbstring php-xml php7.0-zip composer php-gettext php-curl
+sudo apt install apache2 libapache2-mod-php7.2 php7.2 php7.2-mysql mysql-server \
+                 php-mbstring php-xml php7.2-zip composer php-gettext php-curl
 
 sudo phpenmod mcrypt
 sudo phpenmod mbstring
