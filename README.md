@@ -154,16 +154,18 @@ Now the last step is to create a virtualenv so that apache knows where to look f
 sudo nano /etc/apache2/sites-available/m4p.conf
 ```
 
+**WARNING: You need to adjust the path in this config from "/home/ubuntu/..." to "/var/var-www/..."!**
+
 ```xml
 <VirtualHost *:80>
     ServerName www.laravel-dev.local
     ServerAlias laravel-dev.local
     ServerAdmin webmaster@localhost
-    DocumentRoot /home/felix/Development/maps4print-website/website/public
+    DocumentRoot /home/ubuntu/Development/maps4print-website/website/public
     LogLevel debug
     ErrorLog ${APACHE_LOG_DIR}/error.log
     SetEnv APPLICATION_ENV "development"
-    <Directory /home/felix/Development/maps4print-website/website >
+    <Directory /home/ubuntu/Development/maps4print-website/website >
         Options Indexes MultiViews FollowSymLinks
         AllowOverride All
         Require all granted
