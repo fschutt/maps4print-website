@@ -155,7 +155,6 @@ sudo nano /etc/apache2/sites-available/m4p.conf
 ```
 
 ```xml
-Listen 80
 <VirtualHost *:80>
     ServerName www.laravel-dev.local
     ServerAlias laravel-dev.local
