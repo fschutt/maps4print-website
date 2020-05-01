@@ -6,7 +6,7 @@ git clone https://github.com/fschutt/maps4print-website.git
 sudo apt install apache2 libapache2-mod-php7.2 php7.2 php7.2-mysql mysql-server \
                  php-mbstring php-xml php7.2-zip composer php-gettext php-curl
 
-sudo phpenmod mcrypt
+# sudo phpenmod mcrypt # mbcrypt is outdated and should not be used anymore
 sudo phpenmod mbstring
 
 sudo service mysql start
@@ -33,8 +33,9 @@ If phpmyadmin is installed, open http://localhost/phpmyadmin . If it isn't, conn
 ```sql
 sudo mysql -u root -p
 CREATE DATABASE testm4p;
-use testmp4;
+-- warning: do this BEFORE selecting the database!
 CREATE USER IF NOT EXISTS 'felix'@'localhost' IDENTIFIED WITH sha256_password BY 'password2' REQUIRE SSL;
+use testmp4;
 REVOKE ALL PRIVILEGES ON *.* FROM 'felix'@'localhost';
 FLUSH PRIVILEGES;
 GRANT SELECT, INSERT, UPDATE, DELETE on testm4p.* to 'felix'@'localhost' IDENTIFIED BY 'password2';
@@ -124,7 +125,7 @@ Then run this from inside the /website folder:
 
 ```sh
 composer install
-composer update --no-scripts
+# composer update --no-scripts # only for updating
 cp ./.env.example ./env
 php artisan key:generate
 ```
