@@ -126,10 +126,10 @@ function search_event_clicked(place_id) {
             if (results[0] !== undefined) {
                 place_details = results[0];
             } else {
-                console.log('invalid place id');
+                console.error('invalid place id');
             }
         } else {
-            console.log("Geocode failed with status "+ status);
+            console.error("Geocode failed with status "+ status);
         }
 
         if (place_details !== null && place_details !== undefined) {
@@ -142,7 +142,7 @@ function search_event_clicked(place_id) {
             ]);
             clear_search_results();
         } else {
-            console.log("error: null place_ids");
+            console.error("error: null place_ids");
         }
     });
 }
@@ -626,8 +626,10 @@ function check_more_than_one_map() {
                     checkout_maps.push(cur_data);
                 }
             
-                // todo: real URL construction
-                post_json('http://laravel.dev/editor/select-map', JSON.stringify(checkout_maps), 'maps');
+                var site_url = window.location.protocol + '//' + window.location.hostname;
+                var post_json_url = site_url + '/editor/select-map';
+
+                post_json(post_json_url, JSON.stringify(checkout_maps), 'maps');
 
             } else {
                 error_div.innerHTML = ("<p>" + lang_select_one_map_error + "</p>");
@@ -701,7 +703,6 @@ function check_more_than_one_map() {
             ((!e.shiftKey && (e.keyCode >= 48 && e.keyCode <= 57)) || (e.keyCode >= 96 && e.keyCode <= 105))) {
             return true;
         } else {
-            console.log(e.keyCode);
             return false;
         }
     }

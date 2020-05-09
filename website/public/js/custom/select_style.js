@@ -212,10 +212,11 @@ function proceed_checkout() {
             if (cur_data === null || cur_data === undefined) { continue; }
             checkout_styles.push(cur_data);
         }
+                
+        var site_url = window.location.protocol + '//' + window.location.hostname;
+        var post_json_url = site_url + '/editor/select-style';
         
-        console.log(checkout_styles);
-        post_json('http://laravel.dev/editor/select-style', JSON.stringify(checkout_styles), 'maps_with_styles');
-
+        post_json(post_json_url, JSON.stringify(checkout_styles), 'maps_with_styles');
     }
 } 
 
