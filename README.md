@@ -6,12 +6,11 @@ git clone https://github.com/fschutt/maps4print-website.git
 sudo apt install apache2 libapache2-mod-php7.2 php7.2 php7.2-mysql mysql-server \
                  php-mbstring php-xml php7.2-zip composer php-gettext php-curl
 
-# sudo phpenmod mcrypt # mbcrypt is outdated and should not be used anymore
 sudo phpenmod mbstring
-
 sudo service mysql start
 sudo service apache2 start
 ```
+
 ### Install phpmyadmin (optional)
 
 ```sh
@@ -43,7 +42,7 @@ FLUSH PRIVILEGES;
 quit
 # To delete: DROP USER IF EXISTS 'felix'@'localhost';
 ```
-### Configuring SSL
+### Configuring SSL (optional)
 
 Without SSL you can't connect to the database (as a regular user). 
 
@@ -139,6 +138,12 @@ DB_PORT=3306
 DB_DATABASE=DATABASENAME
 DB_USERNAME=USERNAME
 DB_PASSWORD=PASSWORD
+```
+
+Edit the `APP_URL` of the `/website/config/app.php`:
+
+```php
+    'url' => env('APP_URL', 'http://laravel.dev'), // change this to the correct URL
 ```
 
 Then populate the the database
