@@ -111,7 +111,8 @@ main {
         &>div {
             display: flex;
             flex-direction: column;
-
+            flex-shrink: 1;
+            
             h3 {
                 margin-bottom: $offset-regular / 2;
             }

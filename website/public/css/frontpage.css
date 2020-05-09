@@ -93,7 +93,8 @@ main {
     max-width: 1080px; }
     .fp-section > div > div {
       display: flex;
-      flex-direction: column; }
+      flex-direction: column;
+      flex-shrink: 1; }
       .fp-section > div > div h3 {
         margin-bottom: 10px; }
       .fp-section > div > div > section {
