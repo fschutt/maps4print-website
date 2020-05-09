@@ -273,6 +273,7 @@
                                align-items: center;
 
                                input {
+                                    flex-shrink: 1;
                                     border: 1px solid #CCC;
                                }
                            }
