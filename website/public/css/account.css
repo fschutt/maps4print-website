@@ -1,0 +1,201 @@
+/* 48px */
+/* 32px */
+/* 24px */
+/* 20px */
+/* 16px */
+/* 16px */
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0px; }
+
+main > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 1080px;
+  padding: 20px 0px;
+  margin: 0px;
+  padding-bottom: 80px;
+  /* These are technically the same, but use both */
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  -ms-word-break: break-all;
+  /* This is the dangerous one in WebKit, as it breaks things wherever */
+  /* Instead use this non-standard one: */
+  word-break: break-word;
+  /* Adds a hyphen where the word breaks, if supported (No Blink) */
+  -ms-hyphens: auto;
+  -moz-hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphens: auto; }
+  main > div > h1 {
+    margin: 20px 0px; }
+  main > div > section {
+    display: flex;
+    flex-direction: column;
+    color: #ffffff;
+    width: 100%;
+    margin: 20px 0px; }
+    main > div > section > div {
+      display: flex;
+      flex-direction: row;
+      position: relative;
+      align-items: flex-end; }
+      main > div > section > div > span {
+        display: flex;
+        flex-direction: column; }
+        main > div > section > div > span.slanted-right {
+          display: flex;
+          min-height: 100%;
+          height: 100%;
+          position: relative;
+          overflow: hidden;
+          flex: 5;
+          min-height: 300px;
+          z-index: 1; }
+          main > div > section > div > span.slanted-right:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #333333;
+            z-index: 0;
+            -webkit-transform-origin: 100% 100%;
+            -ms-transform-origin: 100% 100%;
+            transform-origin: 100% 100%;
+            -webkit-transform: skewX(3deg);
+            -ms-transform: skewX(3deg);
+            transform: skewX(3deg); }
+          main > div > section > div > span.slanted-right > span {
+            display: flex;
+            flex-direction: row;
+            z-index: 1; }
+            main > div > section > div > span.slanted-right > span.heading {
+              display: flex;
+              flex-direction: row;
+              justify-content: stretch;
+              padding: 10px 20px; }
+            main > div > section > div > span.slanted-right > span.order-process-tracking {
+              background-color: transparent;
+              padding: 0px 20px;
+              display: flex;
+              flex-direction: column; }
+              main > div > section > div > span.slanted-right > span.order-process-tracking > div.progress-bar {
+                display: flex;
+                height: 12px;
+                justify-content: flex-start; }
+                main > div > section > div > span.slanted-right > span.order-process-tracking > div.progress-bar.tracking-fill {
+                  background-color: white; }
+                main > div > section > div > span.slanted-right > span.order-process-tracking > div.progress-bar > span {
+                  display: flex; }
+                  main > div > section > div > span.slanted-right > span.order-process-tracking > div.progress-bar > span.tracking {
+                    display: flex;
+                    justify-content: flex-end;
+                    position: relative;
+                    -webkit-transition: width 1s;
+                    transition: width 1s; }
+                    main > div > section > div > span.slanted-right > span.order-process-tracking > div.progress-bar > span.tracking > p {
+                      position: absolute;
+                      right: -15px;
+                      z-index: 5;
+                      top: -1.1em;
+                      font-size: 1em;
+                      white-space: nowrap; }
+                  main > div > section > div > span.slanted-right > span.order-process-tracking > div.progress-bar > span.bar {
+                    z-index: 3;
+                    width: 0%;
+                    -webkit-transition: width 1s;
+                    transition: width 1s;
+                    background-color: blue;
+                    display: flex;
+                    position: relative;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    background-size: 35px 20px, 100% 100%, 100% 100%;
+                    background-image: -webkit-linear-gradient(-45deg, transparent 33%, rgba(0, 0, 0, 0.1) 33%, rgba(0, 0, 0, 0.1) 66%, transparent 66%), -webkit-linear-gradient(left, #0d47a1, #64b5f6); }
+                    main > div > section > div > span.slanted-right > span.order-process-tracking > div.progress-bar > span.bar p {
+                      font-size: 2em;
+                      position: absolute;
+                      z-index: 5;
+                      text-shadow: 0px 0px 3px #707070;
+                      right: 3px;
+                      right: 3px;
+                      top: -11px; }
+            main > div > section > div > span.slanted-right > span > section {
+              display: flex;
+              flex-direction: column;
+              padding: 20px;
+              width: 100%;
+              z-index: 2; }
+              main > div > section > div > span.slanted-right > span > section.order-information > ul {
+                list-style-type: none; }
+              main > div > section > div > span.slanted-right > span > section.order-information > span {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between; }
+              main > div > section > div > span.slanted-right > span > section.download-links > span {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-end;
+                padding-right: 20px;
+                width: 100%; }
+                main > div > section > div > span.slanted-right > span > section.download-links > span > a {
+                  margin: 0px;
+                  width: 100%;
+                  max-width: 200px;
+                  padding: 5px 10px;
+                  margin-bottom: 10px;
+                  text-decoration: none; }
+        main > div > section > div > span.style-image {
+          margin-left: -30px;
+          z-index: 0;
+          flex-shrink: 0;
+          padding: 0px;
+          width: 100%;
+          max-width: 300px; }
+          main > div > section > div > span.style-image > img {
+            width: 100%;
+            z-index: 0; }
+
+@media screen and (max-width: 837px) {
+  main > div {
+    padding: 10px;
+    padding-bottom: 40px;
+    flex-direction: column; }
+    main > div > section {
+      flex-direction: column; }
+      main > div > section > div {
+        flex-direction: column; }
+        main > div > section > div > span.slanted-right {
+          flex-direction: column;
+          background-color: #333333;
+          margin: 0px;
+          padding: 0px;
+          border: 0px;
+          width: 100%;
+          padding-bottom: 20px; }
+          main > div > section > div > span.slanted-right:before {
+            content: none;
+            margin: 0px;
+            padding: 0px;
+            border: 0px; }
+          main > div > section > div > span.slanted-right > span {
+            flex-direction: column; }
+            main > div > section > div > span.slanted-right > span > section.download-links > span {
+              padding-right: 0px; }
+              main > div > section > div > span.slanted-right > span > section.download-links > span > a {
+                max-width: none; }
+        main > div > section > div > span.style-image {
+          max-height: 40px;
+          overflow-y: hidden;
+          width: 100%; }
+      main > div > section.download-links {
+        flex-direction: row; } }
+
+/*# sourceMappingURL=account.css.map */

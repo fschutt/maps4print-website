@@ -1,0 +1,238 @@
+/* 48px */
+/* 32px */
+/* 24px */
+/* 20px */
+/* 16px */
+/* 16px */
+dd, dt, dl, input {
+  font-family: "Roboto", sans-serif;
+  font-size: 1em; }
+
+#order-switch {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  flex: 1 0 auto;
+  min-height: 100%;
+  height: 100%; }
+  #order-switch .order-switch-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    flex: 1 0 auto;
+    min-height: 100%;
+    height: 100%; }
+    #order-switch .order-switch-page > #m4p-order-map-container {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 1080px; }
+      #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper {
+        display: flex;
+        flex-direction: row; }
+        #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information {
+          display: flex;
+          flex: 1;
+          flex-direction: column;
+          padding-top: 20px; }
+          #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            width: 100%; }
+            #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > #checkout-price-overview {
+              display: flex;
+              flex-direction: column;
+              flex: 1;
+              flex-grow: 3;
+              margin-right: 20px;
+              flex-shrink: 0;
+              max-width: 400px; }
+              #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > #checkout-price-overview > h3 {
+                margin-bottom: 10px; }
+              #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > #checkout-price-overview > section {
+                background-color: #efefef;
+                padding: 20px;
+                margin-bottom: 10px;
+                display: flex;
+                flex-direction: column; }
+                #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > #checkout-price-overview > section > span {
+                  display: flex;
+                  flex-direction: column; }
+                  #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > #checkout-price-overview > section > span > p:first-child {
+                    font-weight: bold; }
+                #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > #checkout-price-overview > section > strong {
+                  align-self: flex-end; }
+              #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > #checkout-price-overview > span#total {
+                background-color: #333333;
+                color: #ffffff;
+                padding: 20px;
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between; }
+                #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > #checkout-price-overview > span#total > h4 {
+                  font-size: 1.4em; }
+            #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form {
+              display: flex;
+              flex-direction: column;
+              max-width: 500px;
+              margin-bottom: 40px;
+              margin-left: 20px;
+              flex-shrink: 0;
+              flex-grow: 5;
+              /* line for choosing payment method*/ }
+              #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > #payment-method-toggle {
+                display: flex;
+                flex-direction: row; }
+                #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > #payment-method-toggle > span {
+                  cursor: pointer;
+                  padding: 4px 8px;
+                  border: 1px solid #0d47a1;
+                  white-space: nowrap; }
+                  #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > #payment-method-toggle > span:hover {
+                    background-color: #0d47a1;
+                    color: #ffffff; }
+                  #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > #payment-method-toggle > span:first-child {
+                    -webkit-border-top-left-radius: 5px;
+                    -webkit-border-bottom-left-radius: 5px;
+                    -moz-border-radius-topleft: 5px;
+                    -moz-border-radius-bottomleft: 5px;
+                    border-top-left-radius: 5px;
+                    border-bottom-left-radius: 5px; }
+                  #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > #payment-method-toggle > span:not(:last-child) {
+                    margin-right: -1px; }
+                  #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > #payment-method-toggle > span:last-child {
+                    -webkit-border-top-right-radius: 5px;
+                    -webkit-border-bottom-right-radius: 5px;
+                    -moz-border-radius-topright: 5px;
+                    -moz-border-radius-bottomright: 5px;
+                    border-top-right-radius: 5px;
+                    border-bottom-right-radius: 5px; }
+              #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form input:not([type="submit"]), #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form select {
+                border: 1px solid #0d47a1;
+                padding: 4px 8px;
+                width: 100%; }
+              #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form input[type="submit"], #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form input[type="submit"]:disabled {
+                cursor: pointer; }
+                #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form input[type="submit"].disabled, #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form input[type="submit"]:disabled.disabled {
+                  cursor: pointer; }
+              #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form select {
+                min-width: 50px; }
+              #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > div {
+                display: flex;
+                flex-direction: column; }
+                #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > div > div {
+                  display: flex;
+                  width: 100%;
+                  flex-direction: column; }
+                  #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > div > div.credit-card-number {
+                    width: 100%; }
+                    #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > div > div.credit-card-number > dl > dd > img#credit-cards-placeholder {
+                      margin-top: 4px;
+                      width: 385px;
+                      height: 25px; }
+                  #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > div > div.credit-card-extras {
+                    flex-direction: row;
+                    width: 100%; }
+                    #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > div > div.credit-card-extras > dl:first-child {
+                      display: flex;
+                      flex-direction: column;
+                      flex: 2; }
+                      #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > div > div.credit-card-extras > dl:first-child > div, #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > div > div.credit-card-extras > dl:first-child > div > dd {
+                        width: 100%; }
+                    #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > div > div.credit-card-extras > dl:last-child {
+                      flex-shrink: 0;
+                      flex: 5;
+                      margin-left: 4px; }
+                  #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > div > div > dl {
+                    display: flex;
+                    flex-direction: column;
+                    width: 100%; }
+                    #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > div > div > dl > dt {
+                      font-size: 1em !important;
+                      display: flex;
+                      flex-direction: row;
+                      font-weight: bold; }
+                      #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > div > div > dl > dt > * {
+                        margin-right: 2px; }
+                      #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > div > div > dl > dt > label {
+                        white-space: nowrap; }
+                        #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > div > div > dl > dt > label > small {
+                          font-size: 0.75em;
+                          color: #555555; }
+                      #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > div > div > dl > dt i.material-icons.red {
+                        font-size: 1em;
+                        line-height: 0.75em;
+                        vertical-align: middle;
+                        color: #FF6347; }
+                    #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > div > div > dl > div {
+                      display: flex;
+                      flex-direction: row; }
+
+@media (max-width: 837px) {
+  #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information {
+    padding: 10px; }
+    #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper {
+      flex-direction: column; }
+      #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > #checkout-price-overview {
+        margin-right: 0px; }
+      #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form {
+        max-width: none;
+        padding: 0px;
+        margin-top: 20px;
+        margin-left: 0px; }
+        #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > #payment-method-toggle {
+          flex-direction: column;
+          cursor: pointer; }
+          #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > #payment-method-toggle > span {
+            cursor: pointer;
+            width: 100%; }
+            #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > #payment-method-toggle > span:not(:last-child) {
+              margin: 0px;
+              margin-bottom: -1px; }
+            #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > #payment-method-toggle > span:first-child {
+              border-radius: 0px;
+              -webkit-border-top-left-radius: 5px;
+              -webkit-border-top-right-radius: 5px;
+              -moz-border-radius-topleft: 5px;
+              -moz-border-radius-topright: 5px;
+              border-top-left-radius: 5px;
+              border-top-right-radius: 5px; }
+            #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > #payment-method-toggle > span:last-child {
+              border-radius: 0px;
+              -webkit-border-bottom-right-radius: 5px;
+              -webkit-border-bottom-left-radius: 5px;
+              -moz-border-radius-bottomright: 5px;
+              -moz-border-radius-bottomleft: 5px;
+              border-bottom-right-radius: 5px;
+              border-bottom-left-radius: 5px; }
+        #order-switch .order-switch-page > #m4p-order-map-container > #m4p-order-billing-wrapper > #m4p-billing-information > #m4p-billing-form-wrapper > form > div.credit-card-number > dl > dd > img#credit-cards-placeholder {
+          width: 100%;
+          max-width: none;
+          height: auto; } }
+.credit-card-vat-notice {
+  margin-top: 0.5em;
+  margin-bottom: 1em; }
+  .credit-card-vat-notice > strong, .credit-card-vat-notice > p {
+    font-size: 1em;
+    line-height: 1.2em;
+    font-family: "Roboto", sans-serif; }
+
+.cvc-hint-questionmark {
+  position: relative;
+  overflow: visible;
+  z-index: 5; }
+  .cvc-hint-questionmark:hover > .cvc-hint {
+    display: flex; }
+  .cvc-hint-questionmark > .cvc-hint {
+    z-index: 4;
+    width: 300px;
+    height: 200px;
+    position: absolute;
+    font-size: 1em !important;
+    top: 0;
+    left: 0;
+    display: none; }
+
+/*# sourceMappingURL=order-map.css.map */

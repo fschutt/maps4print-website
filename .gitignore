@@ -1,5 +1,4 @@
-*.css 
-!./website/public/css/leaflet.css
+*.map
 *.css.map
 .sass-cache
 .sass-cache/*

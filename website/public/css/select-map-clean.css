@@ -1,0 +1,349 @@
+/* 48px */
+/* 32px */
+/* 24px */
+/* 20px */
+/* 16px */
+/* 16px */
+#order-switch {
+  display: flex;
+  flex: 1 0 auto;
+  /* IE 10-100 bug */
+  flex-shrink: 0;
+  width: 100%;
+  flex-direction: column;
+  overflow-y: hidden; }
+  #order-switch .order-switch-page {
+    display: flex;
+    flex: 1 0 auto;
+    /* IE 10-100 bug */
+    flex-shrink: 0;
+    width: 100%;
+    flex-direction: row;
+    height: 100%;
+    overflow-y: hidden; }
+    #order-switch .order-switch-page #mapid {
+      flex: 5;
+      width: 100%;
+      min-height: 50vh;
+      z-index: 0;
+      position: relative;
+      min-height: 300px; }
+      #order-switch .order-switch-page #mapid #m4p-search {
+        flex-shrink: 0;
+        overflow-x: hidden;
+        max-width: 300px;
+        z-index: 410;
+        /*leaflet needs this*/
+        position: absolute;
+        background-color: #ffffff;
+        top: 0.6em;
+        left: 0.6em;
+        border: none;
+        border-color: transparent;
+        border-radius: 2px 2px;
+        font-size: 15px;
+        line-height: 2em;
+        color: #333;
+        /*disable click-through if user selects text*/
+        display: flex;
+        flex-direction: column; }
+        #order-switch .order-switch-page #mapid #m4p-search #m4p-search-box-form {
+          z-index: 411;
+          display: flex;
+          flex-direction: row;
+          flex-wrap: nowrap;
+          padding: 0px;
+          flex-shrink: 0;
+          /* firefox 19+ */
+          /* ie */ }
+          #order-switch .order-switch-page #mapid #m4p-search #m4p-search-box-form::-webkit-input-placeholder {
+            font-size: 18px; }
+          #order-switch .order-switch-page #mapid #m4p-search #m4p-search-box-form::-moz-placeholder {
+            font-size: 18px; }
+          #order-switch .order-switch-page #mapid #m4p-search #m4p-search-box-form:-ms-input-placeholder {
+            font-size: 18px; }
+          #order-switch .order-switch-page #mapid #m4p-search #m4p-search-box-forminput:-moz-placeholder {
+            font-size: 18px; }
+          #order-switch .order-switch-page #mapid #m4p-search #m4p-search-box-form #m4p-search-text {
+            display: flex;
+            padding: 10px 0px;
+            padding-left: 20px;
+            z-index: 403;
+            display: flex;
+            font-size: 1.2em;
+            min-width: 0px; }
+          #order-switch .order-switch-page #mapid #m4p-search #m4p-search-box-form #m4p-search-button {
+            flex-shrink: 0;
+            z-index: 412;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0px 20px;
+            cursor: pointer;
+            background-color: #ffffff; }
+            #order-switch .order-switch-page #mapid #m4p-search #m4p-search-box-form #m4p-search-button:hover {
+              color: #1565c0; }
+            #order-switch .order-switch-page #mapid #m4p-search #m4p-search-box-form #m4p-search-button:focus {
+              color: #0d47a1; }
+        #order-switch .order-switch-page #mapid #m4p-search #m4p-search-results-wrapper {
+          z-index: 404;
+          display: flex; }
+          #order-switch .order-switch-page #mapid #m4p-search #m4p-search-results-wrapper #m4p-search-results {
+            display: flex;
+            flex-direction: column;
+            list-style-type: none;
+            padding: 0px;
+            margin: 0px;
+            z-index: 405;
+            width: 100%; }
+            #order-switch .order-switch-page #mapid #m4p-search #m4p-search-results-wrapper #m4p-search-results li {
+              display: flex;
+              z-index: 406;
+              padding: 10px;
+              padding-left: 20px;
+              overflow: hidden;
+              cursor: pointer;
+              max-width: 100%;
+              flex-direction: column; }
+              #order-switch .order-switch-page #mapid #m4p-search #m4p-search-results-wrapper #m4p-search-results li > p {
+                line-height: 1em;
+                padding: 0px;
+                padding-top: 2px;
+                margin: 0px;
+                font-size: 0.8em;
+                flex-wrap: nowrap;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+                max-width: 100%; }
+                #order-switch .order-switch-page #mapid #m4p-search #m4p-search-results-wrapper #m4p-search-results li > p.main_text {
+                  color: #333333; }
+                #order-switch .order-switch-page #mapid #m4p-search #m4p-search-results-wrapper #m4p-search-results li > p.secondary_text {
+                  color: #555555;
+                  font-size: 0.7em; }
+              #order-switch .order-switch-page #mapid #m4p-search #m4p-search-results-wrapper #m4p-search-results li:hover {
+                background-color: #efefef; }
+              #order-switch .order-switch-page #mapid #m4p-search #m4p-search-results-wrapper #m4p-search-results li:focus {
+                background-color: #eeeeee; }
+      #order-switch .order-switch-page #mapid #m4p-set-marker {
+        z-index: 403;
+        /*leaflet needs this*/
+        background-color: #fff;
+        color: #333;
+        padding: 0.6em;
+        padding-right: 1.2em;
+        bottom: 0.6em;
+        left: 0.6em;
+        border: none;
+        border-color: transparent;
+        border-radius: 2px 2px;
+        line-height: 2em;
+        font-size: 1.2em;
+        display: flex;
+        flex-direction: row;
+        cursor: pointer;
+        position: absolute; }
+        #order-switch .order-switch-page #mapid #m4p-set-marker:hover {
+          background-color: #ddd; }
+        #order-switch .order-switch-page #mapid #m4p-set-marker:active {
+          color: #fff;
+          background-color: #222; }
+        #order-switch .order-switch-page #mapid #m4p-set-marker i {
+          font-size: 2em; }
+      #order-switch .order-switch-page #mapid .m4p-map-attribution {
+        background-color: #333333;
+        -webkit-border-top-left-radius: 5px;
+        -moz-border-radius-topleft: 5px;
+        border-top-left-radius: 5px;
+        -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=80)";
+        filter: alpha(opacity=80);
+        -moz-opacity: 0.8;
+        -khtml-opacity: 0.8;
+        opacity: 0.8;
+        padding: 1px 2px;
+        z-index: 402;
+        font-family: "Roboto";
+        font-weight: bold;
+        position: absolute;
+        bottom: 0px;
+        right: 0px; }
+        #order-switch .order-switch-page #mapid .m4p-map-attribution > a {
+          color: white;
+          line-height: 1em; }
+    #order-switch .order-switch-page #m4p-sidebar {
+      display: flex;
+      flex-direction: column;
+      flex: 1 0 auto;
+      -webkit-flex: 1 0 auto;
+      flex-grow: 1;
+      z-index: 0;
+      padding: 20px;
+      overflow-y: auto;
+      max-width: 400px; }
+      #order-switch .order-switch-page #m4p-sidebar > form {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        flex-shrink: 0; }
+        #order-switch .order-switch-page #m4p-sidebar > form #m4p-map-list-container {
+          display: flex;
+          flex-direction: column-reverse;
+          overflow-x: hidden;
+          overflow-y: auto;
+          flex: 1 0 auto;
+          -webkit-flex: 1 0 auto;
+          flex-grow: 1; }
+          #order-switch .order-switch-page #m4p-sidebar > form #m4p-map-list-container ul#m4p-map-list {
+            list-style-type: none;
+            padding: 0px;
+            -webkit-flex: 1 1 auto;
+            overflow-y: auto;
+            height: 0px; }
+            #order-switch .order-switch-page #m4p-sidebar > form #m4p-map-list-container ul#m4p-map-list li {
+              display: flex;
+              flex-direction: column;
+              margin-top: 0.6em;
+              border: 3px dashed #cfcfcf;
+              padding: 10px;
+              color: #333;
+              font-size: 1em;
+              line-height: 2.2em; }
+              #order-switch .order-switch-page #m4p-sidebar > form #m4p-map-list-container ul#m4p-map-list li.active {
+                border: 3px dashed #1565c0; }
+              #order-switch .order-switch-page #m4p-sidebar > form #m4p-map-list-container ul#m4p-map-list li .m4p-map-name {
+                display: flex;
+                flex-direction: row;
+                margin-bottom: 0.6em; }
+                #order-switch .order-switch-page #m4p-sidebar > form #m4p-map-list-container ul#m4p-map-list li .m4p-map-name input {
+                  min-width: 70px;
+                  margin-right: 0.6em;
+                  flex: 1;
+                  font-family: "Patua One";
+                  font-size: 1.3em;
+                  border-bottom: 2px solid #CCC; }
+              #order-switch .order-switch-page #m4p-sidebar > form #m4p-map-list-container ul#m4p-map-list li .m4p-map-dimension {
+                display: flex;
+                flex-direction: row;
+                margin-bottom: 0.6em;
+                align-items: center; }
+                #order-switch .order-switch-page #m4p-sidebar > form #m4p-map-list-container ul#m4p-map-list li .m4p-map-dimension input {
+                  flex-shrink: 1;
+                  border: 1px solid #CCC; }
+              #order-switch .order-switch-page #m4p-sidebar > form #m4p-map-list-container ul#m4p-map-list li input {
+                color: #333;
+                font-size: 1em;
+                padding: 0px;
+                z-index: 2;
+                min-width: 80px;
+                margin-right: 0.6em;
+                padding-left: 10px; }
+              #order-switch .order-switch-page #m4p-sidebar > form #m4p-map-list-container ul#m4p-map-list li .m4p-map-scale {
+                display: flex;
+                flex-direction: row;
+                margin-left: 0.6em;
+                align-items: center; }
+                #order-switch .order-switch-page #m4p-sidebar > form #m4p-map-list-container ul#m4p-map-list li .m4p-map-scale input {
+                  margin-left: 0.6em;
+                  min-width: 100px;
+                  flex: 1;
+                  border: 1px solid #CCC;
+                  padding-left: 10px; }
+          #order-switch .order-switch-page #m4p-sidebar > form #m4p-map-list-container i {
+            font-style: normal;
+            margin: 0px;
+            padding: 0.3em 0.6em;
+            font-family: 'Material Icons';
+            font-size: 1.2em; }
+            #order-switch .order-switch-page #m4p-sidebar > form #m4p-map-list-container i.m4p-locked {
+              color: #227bd3; }
+            #order-switch .order-switch-page #m4p-sidebar > form #m4p-map-list-container i.m4p-map-remove-map {
+              color: #ff6347; }
+              #order-switch .order-switch-page #m4p-sidebar > form #m4p-map-list-container i.m4p-map-remove-map:hover {
+                background-color: #ff6347;
+                color: #fff; }
+            #order-switch .order-switch-page #m4p-sidebar > form #m4p-map-list-container i a {
+              text-decoration: none; }
+            #order-switch .order-switch-page #m4p-sidebar > form #m4p-map-list-container i input:hover {
+              border: 1px solid #cfcfcf; }
+          #order-switch .order-switch-page #m4p-sidebar > form #m4p-map-list-container #m4p-order-add-map {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #009415;
+            text-decoration: none;
+            border-radius: 5px;
+            color: #ffffff;
+            text-align: center;
+            font-size: 1.2em;
+            padding: 10px 0px;
+            margin: 0px;
+            margin-top: 10px; }
+            #order-switch .order-switch-page #m4p-sidebar > form #m4p-map-list-container #m4p-order-add-map:hover {
+              background-color: #008a0b; }
+            #order-switch .order-switch-page #m4p-sidebar > form #m4p-map-list-container #m4p-order-add-map:active {
+              background-color: #00610e; }
+            #order-switch .order-switch-page #m4p-sidebar > form #m4p-map-list-container #m4p-order-add-map > i {
+              padding: 0px;
+              margin: 0px; }
+        #order-switch .order-switch-page #m4p-sidebar > form #m4p-checkout-errors {
+          background-color: #ec3333;
+          color: #fff;
+          width: 100%;
+          line-height: 1.2em;
+          border-radius: 5px;
+          margin: 10px 0px; }
+          #order-switch .order-switch-page #m4p-sidebar > form #m4p-checkout-errors > p {
+            padding: 5px 20px; }
+        #order-switch .order-switch-page #m4p-sidebar > form #m4p-order-next-step {
+          cursor: pointer; }
+
+@media only screen and (max-width: 1080px) {
+  .leaflet-control-zoom {
+    display: none; }
+
+  #order-switch .order-switch-page {
+    flex-direction: column;
+    width: 100%; }
+    #order-switch .order-switch-page #mapid {
+      min-height: 60vh;
+      width: 100%;
+      flex-shrink: 0;
+      flex: 0;
+      box-shadow: none;
+      margin-bottom: 20px; }
+      #order-switch .order-switch-page #mapid #m4p-search {
+        width: 95%;
+        max-width: none;
+        top: 0.6em;
+        left: 2.5%;
+        min-width: 50px;
+        right: 3.6em; }
+        #order-switch .order-switch-page #mapid #m4p-search #m4p-search-box-form #m4p-search-text {
+          width: 100%;
+          font-size: 1.2em; }
+      #order-switch .order-switch-page #mapid #m4p-set-marker {
+        padding: 2.5px 5px;
+        font-size: 1em; }
+    #order-switch .order-switch-page #m4p-sidebar {
+      max-width: none;
+      padding: 10px;
+      width: 100%;
+      min-height: 200px;
+      flex: 1 0 auto; }
+      #order-switch .order-switch-page #m4p-sidebar > form {
+        display: flex;
+        flex-direction: column; }
+        #order-switch .order-switch-page #m4p-sidebar > form #m4p-map-list-container {
+          flex-direction: column; }
+          #order-switch .order-switch-page #m4p-sidebar > form #m4p-map-list-container ul#m4p-map-list {
+            list-style-type: none;
+            padding: 0px;
+            -webkit-flex: 1 0 auto;
+            overflow-y: auto;
+            height: auto; }
+          #order-switch .order-switch-page #m4p-sidebar > form #m4p-map-list-container #m4p-order-add-map {
+            max-width: none;
+            padding: 10px; } }
+
+/*# sourceMappingURL=select-map-clean.css.map */

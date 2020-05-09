@@ -1,0 +1,137 @@
+/* 48px */
+/* 32px */
+/* 24px */
+/* 20px */
+/* 16px */
+/* 16px */
+.has-error {
+  color: red;
+  text-align: right; }
+  .has-error p, .has-error label {
+    font-size: 1em;
+    text-shadow: none; }
+
+div#register-login-wrapper, div#login-login-wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0px 20px; }
+  div#register-login-wrapper > div#login-forms-wrapper, div#login-login-wrapper > div#login-forms-wrapper {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    max-width: 1080px; }
+    div#register-login-wrapper > div#login-forms-wrapper > div, div#login-login-wrapper > div#login-forms-wrapper > div {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      flex-shrink: 1;
+      padding: 20px 10px; }
+      div#register-login-wrapper > div#login-forms-wrapper > div > h1, div#login-login-wrapper > div#login-forms-wrapper > div > h1 {
+        margin-top: 20px;
+        line-height: 1.2em; }
+      div#register-login-wrapper > div#login-forms-wrapper > div > h3, div#login-login-wrapper > div#login-forms-wrapper > div > h3 {
+        margin-top: 40px;
+        line-height: 1.2em;
+        margin-bottom: 20px; }
+      div#register-login-wrapper > div#login-forms-wrapper > div > a, div#login-login-wrapper > div#login-forms-wrapper > div > a {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+        border-radius: 5px;
+        text-decoration: none;
+        margin-bottom: 10px; }
+        div#register-login-wrapper > div#login-forms-wrapper > div > a > img, div#login-login-wrapper > div#login-forms-wrapper > div > a > img {
+          height: 32px;
+          width: 32px;
+          margin: 8px; }
+        div#register-login-wrapper > div#login-forms-wrapper > div > a > p, div#login-login-wrapper > div#login-forms-wrapper > div > a > p {
+          text-align: center;
+          font-size: 1em; }
+        div#register-login-wrapper > div#login-forms-wrapper > div > a#login-facebook, div#login-login-wrapper > div#login-forms-wrapper > div > a#login-facebook {
+          border: 1px #3c5a99;
+          background-color: #3c5a99;
+          color: #ffffff; }
+        div#register-login-wrapper > div#login-forms-wrapper > div > a#login-twitter, div#login-login-wrapper > div#login-forms-wrapper > div > a#login-twitter {
+          border: 1px solid #1da1f2;
+          background-color: #1da1f2;
+          color: #ffffff; }
+        div#register-login-wrapper > div#login-forms-wrapper > div > a#login-google, div#login-login-wrapper > div#login-forms-wrapper > div > a#login-google {
+          border: 1px solid #4285f4;
+          background-color: #ffffff;
+          color: #4285f4; }
+      div#register-login-wrapper > div#login-forms-wrapper > div > form, div#login-login-wrapper > div#login-forms-wrapper > div > form {
+        display: flex-direction;
+        flex-direction: column;
+        width: 100%;
+        align-items: flex-start;
+        line-height: 2em; }
+        div#register-login-wrapper > div#login-forms-wrapper > div > form div, div#login-login-wrapper > div#login-forms-wrapper > div > form div {
+          display: flex;
+          flex-direction: row;
+          width: 100%;
+          max-width: 700px;
+          justify-content: space-between;
+          padding: 20px 0px; }
+          div#register-login-wrapper > div#login-forms-wrapper > div > form div label, div#login-login-wrapper > div#login-forms-wrapper > div > form div label {
+            white-space: nowrap;
+            margin-right: 40px; }
+          div#register-login-wrapper > div#login-forms-wrapper > div > form div input, div#login-login-wrapper > div#login-forms-wrapper > div > form div input {
+            margin: 0px;
+            color: #333;
+            font-size: 1em;
+            border: 1px solid transparent;
+            border-radius: 2px;
+            padding: 0px;
+            z-index: 2;
+            flex: 1 0 auto;
+            border-bottom: 2px solid #CCC;
+            max-width: 300px;
+            width: auto; }
+            div#register-login-wrapper > div#login-forms-wrapper > div > form div input:focus, div#login-login-wrapper > div#login-forms-wrapper > div > form div input:focus {
+              border-bottom: 2px solid #1565c0; }
+          div#register-login-wrapper > div#login-forms-wrapper > div > form div > span, div#login-login-wrapper > div#login-forms-wrapper > div > form div > span {
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-end;
+            width: 100%; }
+            div#register-login-wrapper > div#login-forms-wrapper > div > form div > span > span, div#login-login-wrapper > div#login-forms-wrapper > div > form div > span > span {
+              display: flex;
+              flex-direction: column; }
+              div#register-login-wrapper > div#login-forms-wrapper > div > form div > span > span > a, div#login-login-wrapper > div#login-forms-wrapper > div > form div > span > span > a {
+                padding: 0px; }
+            div#register-login-wrapper > div#login-forms-wrapper > div > form div > span > button#submit, div#login-login-wrapper > div#login-forms-wrapper > div > form div > span > button#submit {
+              text-transform: uppercase;
+              margin: 0px;
+              margin-left: auto;
+              height: 3em;
+              width: auto;
+              font-size: 1em;
+              padding: 0px 20px; }
+
+@media only screen and (max-width: 1080px) {
+  div#register-login-wrapper > div#login-forms-wrapper {
+    flex-direction: column; }
+    div#register-login-wrapper > div#login-forms-wrapper > div#external-login {
+      flex: 1; }
+    div#register-login-wrapper > div#login-forms-wrapper > div > h3 {
+      margin-top: 0px; }
+    div#register-login-wrapper > div#login-forms-wrapper > div > form > div {
+      flex-direction: column;
+      padding: 0px; }
+      div#register-login-wrapper > div#login-forms-wrapper > div > form > div input {
+        max-width: none; }
+      div#register-login-wrapper > div#login-forms-wrapper > div > form > div > span {
+        flex-direction: column; }
+        div#register-login-wrapper > div#login-forms-wrapper > div > form > div > span > a#forgot-password {
+          margin-bottom: 20px;
+          line-height: 1.2em; }
+        div#register-login-wrapper > div#login-forms-wrapper > div > form > div > span > button#submit {
+          max-width: none;
+          margin-top: 20px; } }
+
+/*# sourceMappingURL=register.css.map */

@@ -1,0 +1,306 @@
+/* 48px */
+/* 32px */
+/* 24px */
+/* 20px */
+/* 16px */
+/* 16px */
+#order-switch {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  flex: 1 0 auto;
+  min-height: 100%; }
+  #order-switch .order-switch-page {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    flex: 1 0 auto;
+    min-height: 100%; }
+    #order-switch .order-switch-page #m4p-select-style {
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      width: 100%;
+      flex: 1 0 auto;
+      min-height: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      margin-top: 20px; }
+      #order-switch .order-switch-page #m4p-select-style > section {
+        display: flex;
+        flex-direction: column;
+        justify-content: stretch;
+        width: 100%;
+        height: 300px;
+        background-color: #333333;
+        color: #ffffff;
+        margin-bottom: 20px;
+        -webkit-box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+        -moz-box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        #order-switch .order-switch-page #m4p-select-style > section > div {
+          display: flex;
+          flex-direction: row;
+          justify-content: stretch;
+          height: 100%; }
+          #order-switch .order-switch-page #m4p-select-style > section > div .image-slider {
+            display: flex;
+            flex-direction: column;
+            flex: 0;
+            position: relative;
+            align-items: center;
+            background-color: #545454;
+            height: 100%; }
+            #order-switch .order-switch-page #m4p-select-style > section > div .image-slider .image-slider-controls > i {
+              position: absolute;
+              z-index: 4;
+              background-color: #ffffff;
+              color: #333333;
+              top: 45%;
+              padding: 10px;
+              -webkit-box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+              -moz-box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+              box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+              transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); }
+              #order-switch .order-switch-page #m4p-select-style > section > div .image-slider .image-slider-controls > i:hover {
+                box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25), 0 6px 6px rgba(0, 0, 0, 0.22); }
+              #order-switch .order-switch-page #m4p-select-style > section > div .image-slider .image-slider-controls > i.left {
+                left: 0px; }
+              #order-switch .order-switch-page #m4p-select-style > section > div .image-slider .image-slider-controls > i.right {
+                right: 0px; }
+            #order-switch .order-switch-page #m4p-select-style > section > div .image-slider .images {
+              display: flex;
+              flex-flow: row nowrap;
+              align-items: center;
+              height: 100%;
+              width: 100%; }
+              #order-switch .order-switch-page #m4p-select-style > section > div .image-slider .images > img {
+                min-height: 100%; }
+            #order-switch .order-switch-page #m4p-select-style > section > div .image-slider .zoom-control {
+              position: absolute;
+              z-index: 4;
+              background-color: #ffffff;
+              color: #333333;
+              padding: 10px;
+              bottom: 10px;
+              left: 10px;
+              -webkit-box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+              -moz-box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+              box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+              transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); }
+              #order-switch .order-switch-page #m4p-select-style > section > div .image-slider .zoom-control:hover {
+                box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25), 0 6px 6px rgba(0, 0, 0, 0.22); }
+            #order-switch .order-switch-page #m4p-select-style > section > div .image-slider .images {
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              overflow: hidden;
+              flex-shrink: 0;
+              z-index: 1;
+              max-width: 300px;
+              max-height: 300px; }
+              #order-switch .order-switch-page #m4p-select-style > section > div .image-slider .images > img {
+                min-width: 100%;
+                min-height: 100%;
+                width: auto;
+                height: auto; }
+          #order-switch .order-switch-page #m4p-select-style > section > div .style-description {
+            padding-top: 20px;
+            display: flex;
+            flex: 5;
+            flex-direction: column;
+            height: 100%;
+            justify-content: space-between;
+            position: relative; }
+            #order-switch .order-switch-page #m4p-select-style > section > div .style-description:before {
+              content: '';
+              position: absolute;
+              top: 0;
+              left: 0;
+              z-index: 2;
+              width: 50%;
+              height: 100%;
+              background-color: #333333;
+              -webkit-transform-origin: 0% 0%;
+              -ms-transform-origin: 0% 0%;
+              transform-origin: 0% 0%;
+              -webkit-transform: skewX(-3deg);
+              -ms-transform: skewX(-3deg);
+              transform: skewX(-3deg);
+              -webkit-box-shadow: -6px 0px 6px -3px rgba(0, 0, 0, 0.16);
+              -moz-box-shadow: -6px 0px 6px -3px rgba(0, 0, 0, 0.16);
+              box-shadow: -6px 0px 6px -3px rgba(0, 0, 0, 0.16); }
+            #order-switch .order-switch-page #m4p-select-style > section > div .style-description .top {
+              z-index: 4;
+              padding: 20px;
+              padding-top: 0px;
+              margin-bottom: 20px; }
+              #order-switch .order-switch-page #m4p-select-style > section > div .style-description .top > h4, #order-switch .order-switch-page #m4p-select-style > section > div .style-description .top > h3 {
+                font-family: 'Raleway', sans-serif;
+                font-weight: bold; }
+              #order-switch .order-switch-page #m4p-select-style > section > div .style-description .top > p {
+                font-size: 1em;
+                line-height: 1.2em;
+                /* These are technically the same, but use both */
+                overflow-wrap: break-word;
+                word-wrap: break-word;
+                -ms-word-break: break-all;
+                /* This is the dangerous one in WebKit, as it breaks things wherever */
+                /* Instead use this non-standard one: */
+                word-break: break-word;
+                /* Adds a hyphen where the word breaks, if supported (No Blink) */
+                -ms-hyphens: auto;
+                -moz-hyphens: auto;
+                -webkit-hyphens: auto;
+                hyphens: auto; }
+            #order-switch .order-switch-page #m4p-select-style > section > div .style-description .bottom {
+              display: flex;
+              flex-direction: row;
+              justify-content: space-between;
+              align-items: flex-start;
+              z-index: 4;
+              margin: 0px;
+              padding-bottom: 20px; }
+              #order-switch .order-switch-page #m4p-select-style > section > div .style-description .bottom > pre {
+                margin-top: auto;
+                margin-bottom: auto;
+                margin-left: 20px;
+                font-family: monospace;
+                font-size: 14px;
+                font-weight: bold;
+                padding: 2px 6px;
+                background-color: #ffffff;
+                color: #333333; }
+              #order-switch .order-switch-page #m4p-select-style > section > div .style-description .bottom > h4 {
+                font-size: 32px;
+                margin-right: 20px; }
+          #order-switch .order-switch-page #m4p-select-style > section > div .style-options {
+            display: flex;
+            flex: 2;
+            width: 100%;
+            max-width: 250px;
+            flex-direction: column;
+            padding-right: 20px;
+            padding-top: 10px; }
+            #order-switch .order-switch-page #m4p-select-style > section > div .style-options > select {
+              border-color: inherit;
+              -webkit-box-shadow: none;
+              box-shadow: none;
+              -webkit-appearance: none;
+              -moz-appearance: none;
+              appearance: none;
+              border: none;
+              border-radius: 3px;
+              font-size: 1em;
+              width: 100%;
+              padding: 5px 5px;
+              box-shadow: 0 2px 1px 0 rgba(0, 0, 0, 0.2);
+              background-color: white;
+              background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAQAAABKfvVzAAAAJUlEQVR4AWMYoWAUNDD8R4MNpGlpIM2WBtIc1kCSX4BwOIFRAACnLhjt0YEV0gAAAABJRU5ErkJggg==");
+              background-position: right;
+              background-repeat: no-repeat;
+              line-height: 1.2em; }
+              #order-switch .order-switch-page #m4p-select-style > section > div .style-options > select > option {
+                background: #ffffff;
+                border: none;
+                outline: none;
+                padding: 2px 5px; }
+              #order-switch .order-switch-page #m4p-select-style > section > div .style-options > select:hover {
+                box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.1); }
+              #order-switch .order-switch-page #m4p-select-style > section > div .style-options > select::-ms-expand {
+                display: none; }
+            #order-switch .order-switch-page #m4p-select-style > section > div .style-options > span {
+              display: flex;
+              flex-direction: row;
+              align-items: center;
+              line-height: 1.2em;
+              font-size: 1em; }
+              #order-switch .order-switch-page #m4p-select-style > section > div .style-options > span > i {
+                margin-top: 2px; }
+              #order-switch .order-switch-page #m4p-select-style > section > div .style-options > span > p {
+                white-space: nowrap;
+                margin-left: 5px; }
+      #order-switch .order-switch-page #m4p-select-style #checkout-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 20px; }
+        #order-switch .order-switch-page #m4p-select-style #checkout-container > a {
+          max-width: 400px;
+          min-width: 200px;
+          width: 100%; }
+        #order-switch .order-switch-page #m4p-select-style #checkout-container > a:first-child {
+          margin-right: 0px; }
+        #order-switch .order-switch-page #m4p-select-style #checkout-container > a:last-child {
+          margin-left: 0px; }
+
+@media only screen and (max-width: 837px) {
+  #order-switch .order-switch-page #m4p-select-style {
+    margin-top: 0px;
+    padding: 10px; }
+    #order-switch .order-switch-page #m4p-select-style > section {
+      height: auto;
+      padding: 0px;
+      margin: 0px;
+      margin-bottom: 20px;
+      overflow: hidden; }
+      #order-switch .order-switch-page #m4p-select-style > section > div {
+        flex-direction: column;
+        padding: 0px; }
+        #order-switch .order-switch-page #m4p-select-style > section > div .image-slider {
+          background-color: #545454;
+          min-height: none; }
+          #order-switch .order-switch-page #m4p-select-style > section > div .image-slider .images {
+            max-width: none;
+            max-height: 300px; }
+        #order-switch .order-switch-page #m4p-select-style > section > div .style-description {
+          padding: 10px; }
+          #order-switch .order-switch-page #m4p-select-style > section > div .style-description .top {
+            padding: 0px; }
+          #order-switch .order-switch-page #m4p-select-style > section > div .style-description .bottom > pre {
+            margin-left: 0px; }
+        #order-switch .order-switch-page #m4p-select-style > section > div .style-options {
+          padding: 10px;
+          max-width: none; }
+    #order-switch .order-switch-page #m4p-select-style #checkout-container {
+      padding: 0px;
+      flex-direction: column; }
+      #order-switch .order-switch-page #m4p-select-style #checkout-container > a {
+        max-width: none;
+        width: 100%; }
+      #order-switch .order-switch-page #m4p-select-style #checkout-container > a:first-child {
+        margin-right: 0px;
+        margin-bottom: 20px; }
+      #order-switch .order-switch-page #m4p-select-style #checkout-container > a:last-child {
+        margin-left: 0px; } }
+#image-popover {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 100;
+  display: flex;
+  justify-content: center; }
+  #image-popover > span#close-icon {
+    position: absolute;
+    width: 100%;
+    height: 54px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; }
+    #image-popover > span#close-icon > i {
+      z-index: 1000;
+      margin-left: 15px;
+      text-shadow: #242424 2px 0px 0px, #242424 1.75517px 0.958851px 0px, #242424 1.0806px 1.68294px 0px, #242424 0.141474px 1.99499px 0px, #242424 -0.832294px 1.81859px 0px, #242424 -1.60229px 1.19694px 0px, #242424 -1.97998px 0.28224px 0px, #242424 -1.87291px -0.701566px 0px, #242424 -1.30729px -1.5136px 0px, #242424 -0.421592px -1.95506px 0px, #242424 0.567324px -1.91785px 0px, #242424 1.41734px -1.41108px 0px, #242424 1.92034px -0.558831px 0px; }
+  #image-popover > div {
+    max-height: 80%;
+    width: auto;
+    overflow: hidden;
+    margin: auto 0px; }
+    #image-popover > div > img {
+      width: auto; }
+
+/*# sourceMappingURL=select-style.css.map */
